@@ -1,0 +1,84 @@
+# Start the whole backend system: docker compose up --build
+# Configuration is read from the .env file in the same folder.
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: changeoil-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD}
+    ports:
+      - "${SQL_PORT}:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - changeoil-network
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: changeoil-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "${RABBITMQ_PORT}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - changeoil-network
+
+  api:
+    build:
+      context: ./ChangeOil
+      dockerfile: ChangeOil.WebAPI/Dockerfile
+    container_name: changeoil-api
+    env_file: .env
+    environment:
+      ASPNETCORE_URLS: http://+:${API_PORT}
+      SQL_HOST: sqlserver
+      SQL_PORT: "1433"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+    ports:
+      - "${API_PORT}:${API_PORT}"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - changeoil-network
+
+  worker:
+    build:
+      context: ./ChangeOil
+      dockerfile: ChangeOil.Worker/Dockerfile
+    container_name: changeoil-worker
+    env_file: .env
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - changeoil-network
+
+volumes:
+  sqlserver_data:
+
+networks:
+  changeoil-network:
+    driver: bridge

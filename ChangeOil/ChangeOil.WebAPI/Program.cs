@@ -1,0 +1,156 @@
+using ChangeOil.Common.Services.Configuration;
+using ChangeOil.Common.Services.CryptoService;
+using ChangeOil.Model.Requests;
+using ChangeOil.Model.Responses;
+using ChangeOil.Services;
+using ChangeOil.Services.Database;
+using ChangeOil.Services.Validators;
+using ChangeOil.WebAPI.Filters;
+using ChangeOil.WebAPI.Services;
+using ChangeOil.WebAPI.Services.AccessManager;
+using ChangeOil.WebAPI.Services.Messaging;
+using FluentValidation;
+using Mapster;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using Scalar.AspNetCore;
+using System.Text;
+
+// All configuration comes from the .env file in the repository root (or from docker-compose.yml inside a container).
+EnvFileLoader.Load();
+
+var builder = WebApplication.CreateBuilder(args);
+var configuration = builder.Configuration;
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IAuthenticatedUserAccessor, HttpAuthenticatedUserAccessor>();
+
+builder.Services.AddControllers(options => options.Filters.Add<ExceptionFilter>());
+
+// Database (Code First, SQL Server)
+var connectionString =
+    $"Server={configuration.GetRequiredValue("SQL_HOST")},{configuration.GetRequiredValue("SQL_PORT")};" +
+    $"Database={configuration.GetRequiredValue("SQL_DATABASE")};" +
+    $"User Id=sa;Password={configuration.GetRequiredValue("SQL_SA_PASSWORD")};TrustServerCertificate=True;";
+builder.Services.AddDbContext<ChangeOilDbContext>(options => options.UseSqlServer(connectionString));
+
+// Mapster: mapping between entities and models
+builder.Services.AddMapster();
+TypeAdapterConfig<User, UserResponse>.NewConfig()
+    .IgnoreNullValues(true)
+    .Map(dest => dest.Role, src => src.UserRoles.Select(ur => ur.Role.Name).FirstOrDefault() ?? string.Empty);
+TypeAdapterConfig<UserUpdateRequest, User>.NewConfig().IgnoreNullValues(true);
+
+// Application services
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+builder.Services.AddScoped<IAccessManager, AccessManager>();
+builder.Services.AddScoped<ICryptoService, CryptoService>();
+
+// Validators
+builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
+builder.Services.AddScoped<IValidator<UserUpdateRequest>, UserUpdateValidator>();
+
+// RabbitMQ: the main service publishes messages and the Worker processes them in the background
+builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));
+builder.Services.AddSingleton<IMessagePublisher, RabbitMqMessagePublisher>();
+
+// Authentication and authorization (JWT)
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+}).AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = configuration.GetRequiredValue("JWT_ISSUER"),
+        ValidAudience = configuration.GetRequiredValue("JWT_AUDIENCE"),
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration.GetRequiredValue("JWT_SECRET_KEY"))),
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ClockSkew = TimeSpan.Zero
+    };
+});
+builder.Services.AddAuthorization();
+
+// Swagger documentation (Scalar renders the same document)
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Version = "v1",
+        Title = "ChangeOil API",
+        Description = "API platforme za zakazivanje termina u automehaničarskim radnjama, praćenje popravki i zamjenska vozila."
+    });
+
+    var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFile));
+
+    var jwtSecurityScheme = new OpenApiSecurityScheme
+    {
+        BearerFormat = "JWT",
+        Name = "JWT Authentication",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http,
+        Scheme = JwtBearerDefaults.AuthenticationScheme,
+        Reference = new OpenApiReference
+        {
+            Id = JwtBearerDefaults.AuthenticationScheme,
+            Type = ReferenceType.SecurityScheme
+        }
+    };
+
+    options.AddSecurityDefinition(jwtSecurityScheme.Reference.Id, jwtSecurityScheme);
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        { jwtSecurityScheme, Array.Empty<string>() }
+    });
+});
+
+var app = builder.Build();
+
+await ApplyMigrationsAsync(app);
+
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapScalarApiReference(options => options.WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
+
+// No HTTPS redirection: the API is used over HTTP during development and submission.
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+
+// Applies migrations on startup. SQL Server in Docker needs a few seconds to become available,
+// so the attempt is retried before giving up.
+static async Task ApplyMigrationsAsync(WebApplication app)
+{
+    const int maxAttempts = 10;
+
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<ChangeOilDbContext>();
+
+    for (var attempt = 1; ; attempt++)
+    {
+        try
+        {
+            await dbContext.Database.MigrateAsync();
+            return;
+        }
+        catch (Exception ex) when (attempt < maxAttempts)
+        {
+            app.Logger.LogWarning(ex, "Baza podataka još nije dostupna (pokušaj {Attempt}/{MaxAttempts}). Ponovni pokušaj za 5 sekundi.", attempt, maxAttempts);
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        }
+    }
+}
