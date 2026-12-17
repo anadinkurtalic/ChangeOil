@@ -39,7 +39,7 @@ namespace ChangeOil.Worker.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning(ex, "Veza s RabbitMQ nije uspostavljena ili je prekinuta. Ponovni pokušaj za {Seconds} s.", RetryDelay.TotalSeconds);
+                    _logger.LogWarning(ex, "Connection to RabbitMQ could not be established or was lost. Retrying in {Seconds} s.", RetryDelay.TotalSeconds);
                     await Task.Delay(RetryDelay, stoppingToken);
                 }
             }
@@ -82,27 +82,27 @@ namespace ChangeOil.Worker.Services
                 try
                 {
                     var message = JsonSerializer.Deserialize<EmailMessage>(args.Body.Span)
-                        ?? throw new InvalidOperationException("Poruka je prazna.");
+                        ?? throw new InvalidOperationException("The message is empty.");
 
                     await _emailSender.SendAsync(message, stoppingToken);
                     await channel.BasicAckAsync(args.DeliveryTag, multiple: false, cancellationToken: stoppingToken);
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    _logger.LogError(ex, "Obrada email poruke nije uspjela. Poruka se odbacuje.");
+                    _logger.LogError(ex, "Processing the email message failed. The message is discarded.");
                     await channel.BasicNackAsync(args.DeliveryTag, multiple: false, requeue: false, cancellationToken: stoppingToken);
                 }
             };
 
             await channel.BasicConsumeAsync(_settings.EmailQueue, autoAck: false, consumer, stoppingToken);
-            _logger.LogInformation("Worker sluša red '{Queue}'.", _settings.EmailQueue);
+            _logger.LogInformation("Worker is listening on queue '{Queue}'.", _settings.EmailQueue);
 
             await using (stoppingToken.Register(() => connectionLost.TrySetCanceled(stoppingToken)))
             {
                 await connectionLost.Task;
             }
 
-            throw new InvalidOperationException("Veza s RabbitMQ je prekinuta.");
+            throw new InvalidOperationException("The connection to RabbitMQ was lost.");
         }
     }
 }

@@ -9,9 +9,9 @@ namespace ChangeOil.WebAPI.Controllers;
 /// <summary>
 /// Base controller for reading data (list and get by Id). All derived controllers require authentication.
 /// </summary>
-/// <typeparam name="TResponse">Model odgovora</typeparam>
-/// <typeparam name="TSearch">Objekat za pretragu i filtriranje</typeparam>
-/// <typeparam name="TService">Servis koji implementira IBaseReadService</typeparam>
+/// <typeparam name="TResponse">Response model</typeparam>
+/// <typeparam name="TSearch">Search and filter object</typeparam>
+/// <typeparam name="TService">Service that implements IBaseReadService</typeparam>
 [Authorize]
 [ApiController]
 [Route("[controller]")]

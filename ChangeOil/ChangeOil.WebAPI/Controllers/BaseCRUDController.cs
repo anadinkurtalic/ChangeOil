@@ -7,11 +7,11 @@ namespace ChangeOil.WebAPI.Controllers;
 /// <summary>
 /// Base controller for inserting, updating and deleting data (extends the read controller).
 /// </summary>
-/// <typeparam name="TResponse">Model odgovora</typeparam>
-/// <typeparam name="TSearch">Objekat za pretragu i filtriranje</typeparam>
-/// <typeparam name="TInsertRequest">Model zahtjeva za dodavanje</typeparam>
-/// <typeparam name="TUpdateRequest">Model zahtjeva za izmjenu</typeparam>
-/// <typeparam name="TService">Servis koji implementira IBaseCRUDService</typeparam>
+/// <typeparam name="TResponse">Response model</typeparam>
+/// <typeparam name="TSearch">Search and filter object</typeparam>
+/// <typeparam name="TInsertRequest">Insert request model</typeparam>
+/// <typeparam name="TUpdateRequest">Update request model</typeparam>
+/// <typeparam name="TService">Service that implements IBaseCRUDService</typeparam>
 [ApiController]
 [Route("[controller]")]
 public abstract class BaseCRUDController<TResponse, TSearch, TInsertRequest, TUpdateRequest, TService>

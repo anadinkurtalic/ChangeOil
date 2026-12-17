@@ -37,12 +37,12 @@ namespace ChangeOil.WebAPI.Services.AccessManager
             // The same message for an unknown username and a wrong password, so existing users are not revealed.
             if (user == null || !_cryptoService.Verify(user.PasswordHash, user.PasswordSalt, request.Password))
             {
-                throw new ClientException("Pogrešno korisničko ime ili lozinka.");
+                throw new ClientException("Wrong username or password.");
             }
 
             if (!user.IsActive)
             {
-                throw new ClientException("Korisnički račun je deaktiviran.");
+                throw new ClientException("The user account is deactivated.");
             }
 
             return await CreateTokensAsync(user);
@@ -52,22 +52,22 @@ namespace ChangeOil.WebAPI.Services.AccessManager
         {
             if (string.IsNullOrEmpty(request.RefreshToken))
             {
-                throw new ClientException("Refresh token je obavezan.");
+                throw new ClientException("Refresh token is required.");
             }
 
             var refreshToken = await _refreshTokenService.GetStoredTokenAsync(request.RefreshToken);
 
             if (refreshToken.ExpiresAt < DateTime.UtcNow)
             {
-                throw new ClientException("Sesija je istekla. Prijavite se ponovo.");
+                throw new ClientException("Your session has expired. Please sign in again.");
             }
 
             var user = await _userService.GetWithRoleByIdAsync(refreshToken.UserId)
-                ?? throw new ClientException("Korisnik nije pronađen.");
+                ?? throw new ClientException("User not found.");
 
             if (!user.IsActive)
             {
-                throw new ClientException("Korisnički račun je deaktiviran.");
+                throw new ClientException("The user account is deactivated.");
             }
 
             await _refreshTokenService.DeleteAllUserRefreshTokensAsync(user.Id);

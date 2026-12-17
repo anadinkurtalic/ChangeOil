@@ -28,6 +28,18 @@ namespace ChangeOil.Services.Database
                 .WithMany(u => u.RefreshTokens)
                 .HasForeignKey(rt => rt.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Country>().HasIndex(c => c.Name).IsUnique();
+
+            // A city name only has to be unique within its country.
+            modelBuilder.Entity<City>().HasIndex(c => new { c.CountryId, c.Name }).IsUnique();
+
+            // A country that still has cities cannot be deleted (the service returns a clear message first).
+            modelBuilder.Entity<City>()
+                .HasOne(c => c.Country)
+                .WithMany(c => c.Cities)
+                .HasForeignKey(c => c.CountryId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

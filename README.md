@@ -79,4 +79,4 @@ flutter run --dart-define=BASE_URL=http://10.0.2.2:5126/
 | Application | Username | Password | Role |
 |---|---|---|---|
 | Desktop | `desktop` | `test` | Admin |
-| Mobile | `mobile` | `test` | Klijent |
+| Mobile | `mobile` | `test` | Client |

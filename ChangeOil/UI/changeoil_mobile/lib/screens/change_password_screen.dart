@@ -51,7 +51,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lozinka je uspješno promijenjena.')),
+        const SnackBar(content: Text('Password changed successfully.')),
       );
       Navigator.pop(context);
     } on ApiClientException catch (e) {
@@ -66,7 +66,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: 'Promjena lozinke',
+      title: 'Change password',
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Card(
@@ -81,32 +81,32 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     name: 'password',
                     obscureText: true,
                     decoration: const InputDecoration(
-                      labelText: 'Trenutna lozinka',
+                      labelText: 'Current password',
                     ),
                     validator: (value) =>
-                        Validators.required(value, 'Trenutna lozinka'),
+                        Validators.required(value, 'Current password'),
                   ),
                   FormBuilderTextField(
                     name: 'newPassword',
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: 'Nova lozinka'),
+                    decoration: const InputDecoration(labelText: 'New password'),
                     validator: (value) =>
-                        Validators.password(value, fieldName: 'Nova lozinka'),
+                        Validators.password(value, fieldName: 'New password'),
                   ),
                   FormBuilderTextField(
                     name: 'confirmPassword',
                     obscureText: true,
                     decoration: const InputDecoration(
-                      labelText: 'Potvrda nove lozinke',
+                      labelText: 'Confirm new password',
                     ),
                     validator: (value) {
                       final missing = Validators.required(
                         value,
-                        'Potvrda nove lozinke',
+                        'Confirm new password',
                       );
                       if (missing != null) return missing;
                       if (value != _formKey.currentState?.fields['newPassword']?.value) {
-                        return 'Potvrda se ne podudara s novom lozinkom.';
+                        return 'The confirmation does not match the new password.';
                       }
                       return null;
                     },
@@ -125,7 +125,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: _isSaving ? null : _save,
-                      child: const Text('Spremi'),
+                      child: const Text('Save'),
                     ),
                   ),
                 ],

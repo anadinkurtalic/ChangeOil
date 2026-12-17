@@ -52,16 +52,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Odjava'),
-        content: const Text('Da li ste sigurni da se želite odjaviti?'),
+        title: const Text('Sign out'),
+        content: const Text('Are you sure you want to sign out?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Otkaži'),
+            child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Odjavi se'),
+            child: const Text('Sign out'),
           ),
         ],
       ),
@@ -141,7 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.edit),
-              title: const Text('Uredi profil'),
+              title: const Text('Edit profile'),
               onTap: () async {
                 final result = await Navigator.push(
                   context,
@@ -157,7 +157,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('Promijeni lozinku'),
+              title: const Text('Change password'),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
@@ -165,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.logout),
-              title: const Text('Odjava'),
+              title: const Text('Sign out'),
               onTap: _logout,
             ),
           ],

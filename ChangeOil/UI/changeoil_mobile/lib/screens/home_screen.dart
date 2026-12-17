@@ -14,7 +14,7 @@ class HomeScreen extends StatelessWidget {
     return SafeArea(
       child: Center(
         child: Text(
-          'Dobrodošli, ${auth.fullName}',
+          'Welcome, ${auth.fullName}',
           style: Theme.of(context).textTheme.headlineSmall,
         ),
       ),

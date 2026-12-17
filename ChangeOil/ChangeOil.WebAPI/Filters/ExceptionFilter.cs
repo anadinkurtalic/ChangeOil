@@ -29,25 +29,25 @@ namespace ChangeOil.WebAPI.Filters
                 }
 
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.BadRequest;
-                _logger.LogWarning(context.Exception, "Validacija zahtjeva nije uspjela.");
+                _logger.LogWarning(context.Exception, "Request validation failed.");
             }
             else if (context.Exception is ClientException clientException)
             {
                 context.ModelState.AddModelError("clientError", clientException.Message);
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.BadRequest;
-                _logger.LogWarning("Poslovno pravilo: {Message}", clientException.Message);
+                _logger.LogWarning("Business rule violated: {Message}", clientException.Message);
             }
             else if (context.Exception is KeyNotFoundException notFoundException)
             {
                 context.ModelState.AddModelError("clientError", notFoundException.Message);
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.NotFound;
-                _logger.LogWarning("Zapis nije pronađen: {Message}", notFoundException.Message);
+                _logger.LogWarning("Record not found: {Message}", notFoundException.Message);
             }
             else
             {
-                context.ModelState.AddModelError("serverError", "Došlo je do greške na serveru. Pokušajte ponovo kasnije.");
+                context.ModelState.AddModelError("serverError", "A server error occurred. Please try again later.");
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                _logger.LogError(context.Exception, "Neobrađena greška.");
+                _logger.LogError(context.Exception, "Unhandled exception.");
             }
 
             var errors = context.ModelState
@@ -59,7 +59,7 @@ namespace ChangeOil.WebAPI.Filters
             var message = errors.Values
                 .SelectMany(v => v)
                 .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m))
-                ?? "Zahtjev nije moguće obraditi.";
+                ?? "The request could not be processed.";
 
             context.Result = new JsonResult(new { message, errors })
             {

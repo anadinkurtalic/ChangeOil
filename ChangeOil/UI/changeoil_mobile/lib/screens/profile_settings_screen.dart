@@ -65,7 +65,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Podaci profila su uspješno spremljeni.')),
+        const SnackBar(content: Text('Profile saved successfully.')),
       );
       Navigator.pop(context, 'reload');
     } on ApiClientException catch (e) {
@@ -80,7 +80,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: 'Uređivanje profila',
+      title: 'Edit profile',
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -108,24 +108,24 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text('Dodirnite sliku za promjenu'),
+                  const Text('Tap the picture to change it'),
                   FormBuilderTextField(
                     name: 'firstName',
-                    decoration: const InputDecoration(labelText: 'Ime'),
-                    validator: (value) => Validators.required(value, 'Ime'),
+                    decoration: const InputDecoration(labelText: 'First name'),
+                    validator: (value) => Validators.required(value, 'First name'),
                   ),
                   FormBuilderTextField(
                     name: 'lastName',
-                    decoration: const InputDecoration(labelText: 'Prezime'),
-                    validator: (value) => Validators.required(value, 'Prezime'),
+                    decoration: const InputDecoration(labelText: 'Last name'),
+                    validator: (value) => Validators.required(value, 'Last name'),
                   ),
                   FormBuilderTextField(
                     name: 'username',
                     decoration: const InputDecoration(
-                      labelText: 'Korisničko ime',
+                      labelText: 'Username',
                     ),
                     validator: (value) =>
-                        Validators.required(value, 'Korisničko ime'),
+                        Validators.required(value, 'Username'),
                   ),
                   FormBuilderTextField(
                     name: 'email',
@@ -136,7 +136,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   FormBuilderTextField(
                     name: 'phoneNumber',
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(labelText: 'Telefon'),
+                    decoration: const InputDecoration(labelText: 'Phone'),
                     validator: Validators.optionalPhone,
                   ),
                   if (_errorMessage != null) ...[
@@ -153,7 +153,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: _isSaving ? null : _save,
-                      child: const Text('Spremi'),
+                      child: const Text('Save'),
                     ),
                   ),
                 ],

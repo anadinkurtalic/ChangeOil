@@ -9,7 +9,7 @@ import '../utils/app_config.dart';
 
 class AuthProvider extends ChangeNotifier {
   /// The mobile application is intended for service clients.
-  static const String requiredRole = 'Klijent';
+  static const String requiredRole = 'Client';
 
   static String? _accesstoken;
   static Map<String, dynamic>? _accessTokenDecoded;
@@ -39,14 +39,14 @@ class AuthProvider extends ChangeNotifier {
       );
     } catch (_) {
       throw ApiClientException(
-        'Server nije dostupan. Provjerite da je API pokrenut i da je adresa ispravna.',
+        'The server is not reachable. Check that the API is running and that the address is correct.',
       );
     }
 
     if (response.statusCode >= 300) {
       throw ApiClientException(
         ApiErrorParser.messageFromBody(response.body) ??
-            'Prijava nije uspjela. Pokušajte ponovo.',
+            'Sign-in failed. Please try again.',
       );
     }
 
@@ -55,7 +55,7 @@ class AuthProvider extends ChangeNotifier {
 
     if (decoded['Role'] != requiredRole) {
       throw ApiClientException(
-        'Ova aplikacija je namijenjena klijentima servisa. Za zaposlenike postoji desktop aplikacija.',
+        'This application is for workshop clients. Employees use the desktop application.',
       );
     }
 

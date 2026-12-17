@@ -1,6 +1,7 @@
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Dynamic.Core;
 
 namespace ChangeOil.Services
@@ -75,10 +76,11 @@ namespace ChangeOil.Services
 
         public virtual async Task<TResponse> GetByIdAsync(int id)
         {
-            var entity = await _dbContext.Set<TEntity>().FindAsync(id);
+            var query = await IncludeRelatedEntitiesAsync(null, _dbContext.Set<TEntity>());
+            var entity = await query.FirstOrDefaultAsync(e => EF.Property<int>(e, "Id") == id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"{typeof(TEntity).Name} s Id-em {id} nije pronađen.");
+                throw new KeyNotFoundException($"{typeof(TEntity).Name} with Id {id} was not found.");
             }
 
             return _mapper.Map<TResponse>(entity);

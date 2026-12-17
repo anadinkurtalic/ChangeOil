@@ -22,6 +22,218 @@ namespace ChangeOil.Services.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ChangeOil.Services.Database.City", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CountryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CountryId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CountryId = 1,
+                            Name = "Mostar"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CountryId = 1,
+                            Name = "Sarajevo"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CountryId = 1,
+                            Name = "Tuzla"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CountryId = 1,
+                            Name = "Zenica"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CountryId = 1,
+                            Name = "Banja Luka"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CountryId = 1,
+                            Name = "Bihać"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CountryId = 1,
+                            Name = "Široki Brijeg"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CountryId = 1,
+                            Name = "Čapljina"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CountryId = 1,
+                            Name = "Konjic"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CountryId = 1,
+                            Name = "Stolac"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CountryId = 1,
+                            Name = "Jablanica"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CountryId = 1,
+                            Name = "Ljubuški"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CountryId = 1,
+                            Name = "Zavidovići"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CountryId = 2,
+                            Name = "Zagreb"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CountryId = 2,
+                            Name = "Split"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CountryId = 2,
+                            Name = "Dubrovnik"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CountryId = 2,
+                            Name = "Metković"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CountryId = 3,
+                            Name = "Beograd"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CountryId = 3,
+                            Name = "Novi Sad"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CountryId = 4,
+                            Name = "Podgorica"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CountryId = 4,
+                            Name = "Nikšić"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CountryId = 5,
+                            Name = "Ljubljana"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CountryId = 5,
+                            Name = "Maribor"
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Country", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Countries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Bosnia and Herzegovina"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Croatia"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Serbia"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Montenegro"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Slovenia"
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -84,7 +296,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Zaposlenik servisa s pristupom administrativnom (desktop) dijelu aplikacije",
+                            Description = "Workshop employee with access to the administration (desktop) application",
                             IsActive = true,
                             Name = "Admin"
                         },
@@ -92,9 +304,9 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Vlasnik vozila koji koristi mobilnu aplikaciju",
+                            Description = "Vehicle owner who uses the mobile application",
                             IsActive = true,
-                            Name = "Klijent"
+                            Name = "Client"
                         });
                 });
 
@@ -171,7 +383,7 @@ namespace ChangeOil.Services.Migrations
                             Email = "desktop@changeoil.ba",
                             FirstName = "Admin",
                             IsActive = true,
-                            LastName = "Servisa",
+                            LastName = "User",
                             PasswordHash = "oYpwuoPoPLLVkOWu/bUIm1po/Uw=",
                             PasswordSalt = "cf3lVMIGdakb1YhPRkrCAg==",
                             Username = "desktop"
@@ -181,9 +393,9 @@ namespace ChangeOil.Services.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "mobile@changeoil.ba",
-                            FirstName = "Klijent",
+                            FirstName = "Client",
                             IsActive = true,
-                            LastName = "Testni",
+                            LastName = "User",
                             PasswordHash = "jwr7/1Dv/Re55iSJWC6bvWc28zU=",
                             PasswordSalt = "hcPbNAvwDAWl0g2Ky8Itgw==",
                             Username = "mobile"
@@ -232,6 +444,17 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.City", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Country", "Country")
+                        .WithMany("Cities")
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Country");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.User", "User")
@@ -260,6 +483,11 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Country", b =>
+                {
+                    b.Navigation("Cities");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>

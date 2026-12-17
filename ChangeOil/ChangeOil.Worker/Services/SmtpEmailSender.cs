@@ -43,7 +43,7 @@ namespace ChangeOil.Worker.Services
 
             await client.SendMailAsync(mail, cancellationToken);
 
-            _logger.LogInformation("Email '{Subject}' je poslan na adresu {To}.", message.Subject, message.To);
+            _logger.LogInformation("Email '{Subject}' was sent to {To}.", message.Subject, message.To);
         }
     }
 }

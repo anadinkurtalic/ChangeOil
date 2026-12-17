@@ -1,0 +1,8 @@
+namespace ChangeOil.Model.SearchObjects
+{
+    public class CountrySearch : BaseSearchObject
+    {
+        /// <summary>Search by name (partial match, case-insensitive).</summary>
+        public string? Name { get; set; }
+    }
+}

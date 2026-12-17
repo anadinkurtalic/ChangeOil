@@ -7,7 +7,7 @@ class Validators {
 
   static String? required(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {
-      return '$fieldName je obavezno polje.';
+      return '$fieldName is required.';
     }
     return null;
   }
@@ -16,7 +16,7 @@ class Validators {
     final missing = required(value, 'Email');
     if (missing != null) return missing;
     if (!_email.hasMatch(value!.trim())) {
-      return 'Unesite validnu email adresu, npr. ime@domena.ba.';
+      return 'Enter a valid email address, e.g. name@domain.com.';
     }
     return null;
   }
@@ -25,16 +25,16 @@ class Validators {
   static String? optionalPhone(String? value) {
     if (value == null || value.trim().isEmpty) return null;
     if (!_phone.hasMatch(value.trim())) {
-      return 'Unesite validan broj telefona, npr. +387 61 123 456 ili 061/123-456.';
+      return 'Enter a valid phone number, e.g. +387 61 123 456 or 061/123-456.';
     }
     return null;
   }
 
-  static String? password(String? value, {String fieldName = 'Lozinka'}) {
+  static String? password(String? value, {String fieldName = 'Password'}) {
     final missing = required(value, fieldName);
     if (missing != null) return missing;
     if (value!.length < 6) {
-      return '$fieldName mora imati najmanje 6 znakova.';
+      return '$fieldName must be at least 6 characters long.';
     }
     return null;
   }

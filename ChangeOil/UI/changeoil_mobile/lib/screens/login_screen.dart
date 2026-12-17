@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   Text(
-                    'Zakažite termin i pratite popravku vašeg vozila',
+                    'Book an appointment and follow the repair of your vehicle',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
@@ -87,12 +87,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _usernameController,
                     decoration: const InputDecoration(
-                      labelText: 'Korisničko ime',
+                      labelText: 'Username',
                       prefixIcon: Icon(Icons.person_outline),
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) => value == null || value.trim().isEmpty
-                        ? 'Unesite korisničko ime.'
+                        ? 'Enter your username.'
                         : null,
                   ),
                   const SizedBox(height: 16),
@@ -101,12 +101,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: true,
                     onFieldSubmitted: (_) => _login(),
                     decoration: const InputDecoration(
-                      labelText: 'Lozinka',
+                      labelText: 'Password',
                       prefixIcon: Icon(Icons.lock_outline),
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) => value == null || value.isEmpty
-                        ? 'Unesite lozinku.'
+                        ? 'Enter your password.'
                         : null,
                   ),
                   if (_errorMessage != null) ...[
@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             width: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Prijavi se'),
+                        : const Text('Sign in'),
                   ),
                 ],
               ),

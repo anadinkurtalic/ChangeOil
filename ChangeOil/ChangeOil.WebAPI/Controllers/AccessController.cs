@@ -54,18 +54,18 @@ namespace ChangeOil.WebAPI.Controllers
                 await _messagePublisher.PublishEmailAsync(new EmailMessage
                 {
                     To = user.Email,
-                    Subject = "Dobrodošli u ChangeOil",
-                    Body = $"Poštovani/a {user.FirstName}, vaš korisnički račun je uspješno kreiran. " +
-                           "Sada možete zakazivati termine u servisima i pratiti status popravke vašeg vozila."
+                    Subject = "Welcome to ChangeOil",
+                    Body = $"Dear {user.FirstName}, your account has been created successfully. " +
+                           "You can now book appointments at workshops and follow the repair status of your vehicle."
                 });
             }
             catch (Exception ex)
             {
                 // The registration succeeded; a failed notification must not roll it back.
-                _logger.LogWarning(ex, "Poruka dobrodošlice nije poslana u RabbitMQ za korisnika {Username}.", user.Username);
+                _logger.LogWarning(ex, "The welcome message for user {Username} was not published to RabbitMQ.", user.Username);
             }
 
-            return Ok(new { message = "Registracija je uspješna. Sada se možete prijaviti." });
+            return Ok(new { message = "Registration was successful. You can now sign in." });
         }
     }
 }

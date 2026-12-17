@@ -70,7 +70,7 @@ public class UsersController : BaseCRUDController<UserResponse, UserSearch, User
         }
 
         await _service.ChangePasswordAsync(request);
-        return Ok(new { message = "Lozinka je uspješno promijenjena." });
+        return Ok(new { message = "Password changed successfully." });
     }
 
     private bool IsAdminOrOwner(int userId)

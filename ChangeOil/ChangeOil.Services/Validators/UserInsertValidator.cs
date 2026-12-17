@@ -8,27 +8,27 @@ namespace ChangeOil.Services.Validators
         public UserInsertValidator()
         {
             RuleFor(x => x.FirstName)
-                .NotEmpty().WithMessage("Ime je obavezno.")
-                .MaximumLength(50).WithMessage("Ime može imati najviše 50 znakova.");
+                .NotEmpty().WithMessage("First name is required.")
+                .MaximumLength(50).WithMessage("First name can be at most 50 characters long.");
 
             RuleFor(x => x.LastName)
-                .NotEmpty().WithMessage("Prezime je obavezno.")
-                .MaximumLength(50).WithMessage("Prezime može imati najviše 50 znakova.");
+                .NotEmpty().WithMessage("Last name is required.")
+                .MaximumLength(50).WithMessage("Last name can be at most 50 characters long.");
 
             RuleFor(x => x.Email)
-                .NotEmpty().WithMessage("Email je obavezan.")
-                .EmailAddress().WithMessage("Unesite validnu email adresu, npr. ime@domena.ba.")
-                .MaximumLength(100).WithMessage("Email može imati najviše 100 znakova.");
+                .NotEmpty().WithMessage("Email is required.")
+                .EmailAddress().WithMessage("Enter a valid email address, e.g. name@domain.com.")
+                .MaximumLength(100).WithMessage("Email can be at most 100 characters long.");
 
             RuleFor(x => x.Username)
-                .NotEmpty().WithMessage("Korisničko ime je obavezno.")
-                .MinimumLength(3).WithMessage("Korisničko ime mora imati najmanje 3 znaka.")
-                .MaximumLength(100).WithMessage("Korisničko ime može imati najviše 100 znakova.");
+                .NotEmpty().WithMessage("Username is required.")
+                .MinimumLength(3).WithMessage("Username must be at least 3 characters long.")
+                .MaximumLength(100).WithMessage("Username can be at most 100 characters long.");
 
             RuleFor(x => x.Password)
-                .NotEmpty().WithMessage("Lozinka je obavezna.")
-                .MinimumLength(6).WithMessage("Lozinka mora imati najmanje 6 znakova.")
-                .MaximumLength(100).WithMessage("Lozinka može imati najviše 100 znakova.");
+                .NotEmpty().WithMessage("Password is required.")
+                .MinimumLength(6).WithMessage("Password must be at least 6 characters long.")
+                .MaximumLength(100).WithMessage("Password can be at most 100 characters long.");
 
             RuleFor(x => x.PhoneNumber)
                 .Matches(UserValidationPatterns.PhoneNumber).WithMessage(UserValidationPatterns.PhoneNumberMessage)

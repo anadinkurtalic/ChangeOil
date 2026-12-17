@@ -48,10 +48,16 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
 builder.Services.AddScoped<IAccessManager, AccessManager>();
 builder.Services.AddScoped<ICryptoService, CryptoService>();
+builder.Services.AddScoped<ICountryService, CountryService>();
+builder.Services.AddScoped<ICityService, CityService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
 builder.Services.AddScoped<IValidator<UserUpdateRequest>, UserUpdateValidator>();
+builder.Services.AddScoped<IValidator<CountryInsertRequest>, CountryInsertValidator>();
+builder.Services.AddScoped<IValidator<CountryUpdateRequest>, CountryUpdateValidator>();
+builder.Services.AddScoped<IValidator<CityInsertRequest>, CityInsertValidator>();
+builder.Services.AddScoped<IValidator<CityUpdateRequest>, CityUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));
@@ -87,7 +93,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Version = "v1",
         Title = "ChangeOil API",
-        Description = "API platforme za zakazivanje termina u automehaničarskim radnjama, praćenje popravki i zamjenska vozila."
+        Description = "API of the platform for booking car repair shop appointments, tracking repairs and replacement vehicles."
     });
 
     var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
@@ -149,7 +155,7 @@ static async Task ApplyMigrationsAsync(WebApplication app)
         }
         catch (Exception ex) when (attempt < maxAttempts)
         {
-            app.Logger.LogWarning(ex, "Baza podataka još nije dostupna (pokušaj {Attempt}/{MaxAttempts}). Ponovni pokušaj za 5 sekundi.", attempt, maxAttempts);
+            app.Logger.LogWarning(ex, "The database is not available yet (attempt {Attempt}/{MaxAttempts}). Retrying in 5 seconds.", attempt, maxAttempts);
             await Task.Delay(TimeSpan.FromSeconds(5));
         }
     }

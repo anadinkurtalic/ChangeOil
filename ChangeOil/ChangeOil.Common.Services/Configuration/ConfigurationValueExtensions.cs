@@ -12,7 +12,7 @@ namespace ChangeOil.Common.Services.Configuration
             var value = configuration[key];
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new InvalidOperationException($"Nedostaje konfiguracijska vrijednost '{key}'. Provjeri .env fajl u korijenu repozitorija.");
+                throw new InvalidOperationException($"Missing configuration value '{key}'. Check the .env file in the repository root.");
             }
 
             return value;

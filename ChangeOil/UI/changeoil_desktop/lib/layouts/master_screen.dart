@@ -16,16 +16,16 @@ class MasterScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Odjava'),
-        content: const Text('Da li ste sigurni da se želite odjaviti?'),
+        title: const Text('Sign out'),
+        content: const Text('Are you sure you want to sign out?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Otkaži'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Odjavi se'),
+            child: const Text('Sign out'),
           ),
         ],
       ),
@@ -72,7 +72,7 @@ class MasterScreen extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.logout),
-              title: const Text('Odjava'),
+              title: const Text('Sign out'),
               onTap: () => _confirmLogout(context),
             ),
           ],

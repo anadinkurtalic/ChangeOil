@@ -77,15 +77,15 @@ namespace ChangeOil.Services
 
             if (await _dbContext.Users.AnyAsync(u => u.Email == request.Email))
             {
-                throw new ClientException($"Email adresa '{request.Email}' je već u upotrebi.");
+                throw new ClientException($"Email address '{request.Email}' is already in use.");
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Username == request.Username))
             {
-                throw new ClientException($"Korisničko ime '{request.Username}' je već zauzeto.");
+                throw new ClientException($"Username '{request.Username}' is already taken.");
             }
 
-            var clientRole = await _dbContext.Roles.FirstAsync(r => r.Name == RoleNames.Klijent);
+            var clientRole = await _dbContext.Roles.FirstAsync(r => r.Name == RoleNames.Client);
 
             var entity = MapInsertRequestToEntity(request);
             entity.CreatedAt = DateTime.UtcNow;
@@ -106,17 +106,17 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Users.FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"Korisnik s Id-em {id} nije pronađen.");
+                throw new KeyNotFoundException($"User with Id {id} was not found.");
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Email == request.Email && u.Id != id))
             {
-                throw new ClientException($"Email adresa '{request.Email}' je već u upotrebi.");
+                throw new ClientException($"Email address '{request.Email}' is already in use.");
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Username == request.Username && u.Id != id))
             {
-                throw new ClientException($"Korisničko ime '{request.Username}' je već zauzeto.");
+                throw new ClientException($"Username '{request.Username}' is already taken.");
             }
 
             MapUpdateRequestToEntity(request, entity);
@@ -132,7 +132,7 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Users.FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"Korisnik s Id-em {id} nije pronađen.");
+                throw new KeyNotFoundException($"User with Id {id} was not found.");
             }
 
             _dbContext.Users.Remove(entity);
@@ -178,27 +178,27 @@ namespace ChangeOil.Services
         public override async Task<UserResponse> GetByIdAsync(int id)
         {
             return await GetWithRoleByIdAsync(id)
-                ?? throw new KeyNotFoundException($"Korisnik s Id-em {id} nije pronađen.");
+                ?? throw new KeyNotFoundException($"User with Id {id} was not found.");
         }
 
         public async Task ChangePasswordAsync(UserPasswordChangeRequest request)
         {
             var user = await _dbContext.Users.FindAsync(request.Id)
-                ?? throw new KeyNotFoundException($"Korisnik s Id-em {request.Id} nije pronađen.");
+                ?? throw new KeyNotFoundException($"User with Id {request.Id} was not found.");
 
             if (!_cryptoService.Verify(user.PasswordHash, user.PasswordSalt, request.Password))
             {
-                throw new ClientException("Trenutna lozinka nije ispravna.");
+                throw new ClientException("The current password is incorrect.");
             }
 
             if (request.NewPassword != request.ConfirmNewPassword)
             {
-                throw new ClientException("Potvrda lozinke se ne podudara s novom lozinkom.");
+                throw new ClientException("The password confirmation does not match the new password.");
             }
 
             if (request.NewPassword.Length < 6)
             {
-                throw new ClientException("Nova lozinka mora imati najmanje 6 znakova.");
+                throw new ClientException("The new password must be at least 6 characters long.");
             }
 
             user.PasswordSalt = _cryptoService.GenerateSalt();

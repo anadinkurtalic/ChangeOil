@@ -13,6 +13,8 @@ namespace ChangeOil.Services.Database
             SeedRoles(modelBuilder);
             SeedUsers(modelBuilder);
             SeedUserRoles(modelBuilder);
+            SeedCountries(modelBuilder);
+            SeedCities(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -22,15 +24,15 @@ namespace ChangeOil.Services.Database
                 {
                     Id = 1,
                     Name = RoleNames.Admin,
-                    Description = "Zaposlenik servisa s pristupom administrativnom (desktop) dijelu aplikacije",
+                    Description = "Workshop employee with access to the administration (desktop) application",
                     IsActive = true,
                     CreatedAt = SeedDate
                 },
                 new
                 {
                     Id = 2,
-                    Name = RoleNames.Klijent,
-                    Description = "Vlasnik vozila koji koristi mobilnu aplikaciju",
+                    Name = RoleNames.Client,
+                    Description = "Vehicle owner who uses the mobile application",
                     IsActive = true,
                     CreatedAt = SeedDate
                 }
@@ -45,7 +47,7 @@ namespace ChangeOil.Services.Database
                 {
                     Id = 1,
                     FirstName = "Admin",
-                    LastName = "Servisa",
+                    LastName = "User",
                     Email = "desktop@changeoil.ba",
                     Username = "desktop",
                     PasswordHash = "oYpwuoPoPLLVkOWu/bUIm1po/Uw=",
@@ -56,8 +58,8 @@ namespace ChangeOil.Services.Database
                 new
                 {
                     Id = 2,
-                    FirstName = "Klijent",
-                    LastName = "Testni",
+                    FirstName = "Client",
+                    LastName = "User",
                     Email = "mobile@changeoil.ba",
                     Username = "mobile",
                     PasswordHash = "jwr7/1Dv/Re55iSJWC6bvWc28zU=",
@@ -73,6 +75,46 @@ namespace ChangeOil.Services.Database
             modelBuilder.Entity<UserRole>().HasData(
                 new { Id = 1, UserId = 1, RoleId = 1, DateAssigned = SeedDate },
                 new { Id = 2, UserId = 2, RoleId = 2, DateAssigned = SeedDate }
+            );
+        }
+
+        private void SeedCountries(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Country>().HasData(
+                new Country { Id = 1, Name = "Bosnia and Herzegovina" },
+                new Country { Id = 2, Name = "Croatia" },
+                new Country { Id = 3, Name = "Serbia" },
+                new Country { Id = 4, Name = "Montenegro" },
+                new Country { Id = 5, Name = "Slovenia" }
+            );
+        }
+
+        private void SeedCities(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<City>().HasData(
+                new City { Id = 1, Name = "Mostar", CountryId = 1 },
+                new City { Id = 2, Name = "Sarajevo", CountryId = 1 },
+                new City { Id = 3, Name = "Tuzla", CountryId = 1 },
+                new City { Id = 4, Name = "Zenica", CountryId = 1 },
+                new City { Id = 5, Name = "Banja Luka", CountryId = 1 },
+                new City { Id = 6, Name = "Bihać", CountryId = 1 },
+                new City { Id = 7, Name = "Široki Brijeg", CountryId = 1 },
+                new City { Id = 8, Name = "Čapljina", CountryId = 1 },
+                new City { Id = 9, Name = "Konjic", CountryId = 1 },
+                new City { Id = 10, Name = "Stolac", CountryId = 1 },
+                new City { Id = 11, Name = "Jablanica", CountryId = 1 },
+                new City { Id = 12, Name = "Ljubuški", CountryId = 1 },
+                new City { Id = 13, Name = "Zavidovići", CountryId = 1 },
+                new City { Id = 14, Name = "Zagreb", CountryId = 2 },
+                new City { Id = 15, Name = "Split", CountryId = 2 },
+                new City { Id = 16, Name = "Dubrovnik", CountryId = 2 },
+                new City { Id = 17, Name = "Metković", CountryId = 2 },
+                new City { Id = 18, Name = "Beograd", CountryId = 3 },
+                new City { Id = 19, Name = "Novi Sad", CountryId = 3 },
+                new City { Id = 20, Name = "Podgorica", CountryId = 4 },
+                new City { Id = 21, Name = "Nikšić", CountryId = 4 },
+                new City { Id = 22, Name = "Ljubljana", CountryId = 5 },
+                new City { Id = 23, Name = "Maribor", CountryId = 5 }
             );
         }
     }

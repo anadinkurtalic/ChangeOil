@@ -16,7 +16,7 @@ class DashboardScreen extends StatelessWidget {
       title: 'Dashboard',
       child: Center(
         child: Text(
-          'Dobrodošli, ${auth.fullName}',
+          'Welcome, ${auth.fullName}',
           style: Theme.of(context).textTheme.headlineSmall,
         ),
       ),

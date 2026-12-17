@@ -78,7 +78,7 @@ abstract class BaseProvider<T> with ChangeNotifier {
   }
 
   T fromJson(dynamic data) {
-    throw UnimplementedError('Provider mora implementirati fromJson.');
+    throw UnimplementedError('The provider must implement fromJson.');
   }
 
   /// Throws [ApiClientException] with the message from the API when the response is not successful.
@@ -88,22 +88,22 @@ abstract class BaseProvider<T> with ChangeNotifier {
     }
 
     if (response.statusCode == 401) {
-      throw ApiClientException('Sesija je istekla. Prijavite se ponovo.');
+      throw ApiClientException('Your session has expired. Please sign in again.');
     }
 
     if (response.statusCode == 403) {
-      throw ApiClientException('Nemate pravo pristupa ovom dijelu aplikacije.');
+      throw ApiClientException('You do not have access to this part of the application.');
     }
 
     final parsed = ApiErrorParser.messageFromBody(response.body);
     if (response.statusCode >= 500) {
       throw ApiClientException(
-        parsed ?? 'Greška na serveru. Pokušajte ponovo kasnije.',
+        parsed ?? 'Server error. Please try again later.',
       );
     }
 
     throw ApiClientException(
-      parsed ?? 'Zahtjev nije moguće izvršiti. Pokušajte ponovo.',
+      parsed ?? 'The request could not be completed. Please try again.',
     );
   }
 

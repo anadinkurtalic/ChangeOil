@@ -1,6 +1,6 @@
 # ChangeOil - mobile (client)
 
-Flutter Android application for service clients (role `Klijent`).
+Flutter Android application for service clients (role `Client`).
 
 ## Running
 

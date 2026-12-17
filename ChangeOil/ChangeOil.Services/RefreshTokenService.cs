@@ -19,7 +19,7 @@ namespace ChangeOil.Services
 
             if (token == null)
             {
-                throw new ClientException("Sesija nije pronađena. Prijavite se ponovo.");
+                throw new ClientException("Session not found. Please sign in again.");
             }
 
             return token;
