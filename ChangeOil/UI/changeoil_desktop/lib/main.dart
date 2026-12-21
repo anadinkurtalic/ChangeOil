@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
+import 'providers/city_provider.dart';
+import 'providers/country_provider.dart';
 import 'providers/user_provider.dart';
 import 'screens/login_screen.dart';
 
@@ -11,6 +13,8 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => CountryProvider()),
+        ChangeNotifierProvider(create: (_) => CityProvider()),
       ],
       child: const ChangeOilDesktopApp(),
     ),

@@ -2,9 +2,13 @@ import 'dart:convert';
 
 /// An error that can be shown to the user (e.g. the message from the API for HTTP 400).
 class ApiClientException implements Exception {
-  ApiClientException(this.message);
+  ApiClientException(this.message, {this.fieldErrors = const {}});
 
   final String message;
+
+  /// Validation messages per form field returned by the API, e.g. `{'name': 'Country name is required.'}`.
+  /// Keys use the same lowerCamelCase names as the JSON request fields.
+  final Map<String, String> fieldErrors;
 
   @override
   String toString() => message;
@@ -58,6 +62,33 @@ class ApiErrorParser {
       return null;
     }
   }
+
+  /// Returns the first validation message of every request field, without `clientError` and `serverError`.
+  static Map<String, String> fieldErrorsFromBody(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is! Map || decoded['errors'] is! Map) {
+        return {};
+      }
+
+      final result = <String, String>{};
+      final errors = Map<String, dynamic>.from(decoded['errors']);
+      for (final entry in errors.entries) {
+        if (entry.key == 'clientError' || entry.key == 'serverError' || entry.key.isEmpty) {
+          continue;
+        }
+        final messages = _messagesFromValue(entry.value);
+        if (messages.isNotEmpty) {
+          result[_toLowerCamelCase(entry.key)] = messages.first;
+        }
+      }
+      return result;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  static String _toLowerCamelCase(String key) => key[0].toLowerCase() + key.substring(1);
 
   static List<String> _messagesFromValue(dynamic v) {
     if (v is List) {

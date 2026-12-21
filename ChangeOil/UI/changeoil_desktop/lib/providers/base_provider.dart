@@ -104,6 +104,7 @@ abstract class BaseProvider<T> with ChangeNotifier {
 
     throw ApiClientException(
       parsed ?? 'The request could not be completed. Please try again.',
+      fieldErrors: ApiErrorParser.fieldErrorsFromBody(response.body),
     );
   }
 

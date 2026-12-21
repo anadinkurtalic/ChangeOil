@@ -1,0 +1,263 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../models/search_result.dart';
+import '../utils/api_client_exception.dart';
+import '../utils/messages.dart';
+import 'confirm_dialog.dart';
+
+/// One column of [PagedListView]: header text and how to show the value of a record.
+class ListColumn<T> {
+  const ListColumn(this.label, this.cell);
+
+  final String label;
+  final Widget Function(T item) cell;
+}
+
+/// Data overview used by every administration module: search filters, an "Add" button,
+/// a table with edit/delete actions and paging. Call [PagedListViewState.reload] (through a
+/// GlobalKey) after the filters change.
+class PagedListView<T> extends StatefulWidget {
+  const PagedListView({
+    super.key,
+    required this.fetch,
+    required this.columns,
+    required this.filters,
+    required this.addLabel,
+    required this.onAdd,
+    required this.onEdit,
+    required this.onDelete,
+    required this.deleteConfirmMessage,
+    this.pageSize = 10,
+  });
+
+  /// Loads one page. Receives the paging parameters and adds its own search parameters.
+  final Future<SearchResult<T>> Function(Map<String, dynamic> paging) fetch;
+  final List<ListColumn<T>> columns;
+  final Widget filters;
+  final String addLabel;
+
+  /// Opens the add form; returns true when a record was saved so the list is reloaded.
+  final Future<bool> Function() onAdd;
+
+  /// Opens the edit form; returns true when the record was saved so the list is reloaded.
+  final Future<bool> Function(T item) onEdit;
+
+  /// Deletes the record and returns the success message to show.
+  final Future<String> Function(T item) onDelete;
+  final String Function(T item) deleteConfirmMessage;
+  final int pageSize;
+
+  @override
+  State<PagedListView<T>> createState() => PagedListViewState<T>();
+}
+
+class PagedListViewState<T> extends State<PagedListView<T>> {
+  List<T> _items = [];
+  int _totalCount = 0;
+  int _page = 1;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  int get _pageCount => max(1, (_totalCount / widget.pageSize).ceil());
+
+  @override
+  void initState() {
+    super.initState();
+    reload();
+  }
+
+  Future<void> reload({bool resetPage = false}) async {
+    if (resetPage) {
+      _page = 1;
+    }
+
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final result = await widget.fetch({
+        'page': _page,
+        'pageSize': widget.pageSize,
+        'includeTotalCount': true,
+      });
+      if (!mounted) return;
+
+      final items = result.items ?? [];
+      // After deleting the last record of a page, show the previous page instead of an empty one.
+      if (items.isEmpty && _page > 1) {
+        _page--;
+        await reload();
+        return;
+      }
+
+      setState(() {
+        _items = items;
+        _totalCount = result.totalCount ?? items.length;
+      });
+    } on ApiClientException catch (e) {
+      if (mounted) {
+        setState(() => _errorMessage = e.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  Future<void> _add() async {
+    if (await widget.onAdd()) {
+      await reload();
+    }
+  }
+
+  Future<void> _edit(T item) async {
+    if (await widget.onEdit(item)) {
+      await reload();
+    }
+  }
+
+  Future<void> _delete(T item) async {
+    final confirmed = await showConfirmDialog(
+      context,
+      title: 'Delete record',
+      message: widget.deleteConfirmMessage(item),
+      confirmLabel: 'Delete',
+      isDestructive: true,
+    );
+    if (!confirmed || !mounted) return;
+
+    try {
+      final message = await widget.onDelete(item);
+      if (!mounted) return;
+      showSuccessMessage(context, message);
+      await reload();
+    } on ApiClientException catch (e) {
+      if (mounted) {
+        showErrorMessage(context, e.message);
+      }
+    }
+  }
+
+  void _goToPage(int page) {
+    _page = page;
+    reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: widget.filters),
+              const SizedBox(width: 16),
+              FilledButton.icon(
+                onPressed: _add,
+                icon: const Icon(Icons.add),
+                label: Text(widget.addLabel),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (_errorMessage != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                _errorMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          Expanded(child: _buildTable()),
+          _buildPagination(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTable() {
+    if (_isLoading && _items.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_items.isEmpty) {
+      return const Center(child: Text('No records found.'));
+    }
+
+    return Card(
+      child: SingleChildScrollView(
+        child: SizedBox(
+          width: double.infinity,
+          child: DataTable(
+            columns: [
+              ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
+              const DataColumn(label: Text('Actions')),
+            ],
+            rows: _items
+                .map(
+                  (item) => DataRow(
+                    cells: [
+                      ...widget.columns.map((c) => DataCell(c.cell(item))),
+                      DataCell(
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Edit',
+                              icon: const Icon(Icons.edit_outlined),
+                              onPressed: () => _edit(item),
+                            ),
+                            IconButton(
+                              tooltip: 'Delete',
+                              icon: Icon(
+                                Icons.delete_outline,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              onPressed: () => _delete(item),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPagination() {
+    final from = _totalCount == 0 ? 0 : (_page - 1) * widget.pageSize + 1;
+    final to = min(_page * widget.pageSize, _totalCount);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text('$from-$to of $_totalCount'),
+          const SizedBox(width: 16),
+          IconButton(
+            tooltip: 'Previous page',
+            icon: const Icon(Icons.chevron_left),
+            onPressed: _page > 1 && !_isLoading ? () => _goToPage(_page - 1) : null,
+          ),
+          Text('Page $_page of $_pageCount'),
+          IconButton(
+            tooltip: 'Next page',
+            icon: const Icon(Icons.chevron_right),
+            onPressed: _page < _pageCount && !_isLoading ? () => _goToPage(_page + 1) : null,
+          ),
+        ],
+      ),
+    );
+  }
+}

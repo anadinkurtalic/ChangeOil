@@ -2,42 +2,53 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
+import '../screens/cities_screen.dart';
+import '../screens/countries_screen.dart';
+import '../screens/dashboard_screen.dart';
 import '../screens/login_screen.dart';
+import '../widgets/confirm_dialog.dart';
 
 /// Common frame of all administration screens: title, side menu and logout.
-/// New modules (appointments, repairs, vehicles...) should be added as menu items below.
+/// New modules (appointments, repairs, vehicles...) are added as menu items in the drawer.
 class MasterScreen extends StatelessWidget {
   const MasterScreen({super.key, required this.title, required this.child});
 
+  /// Screen title; also used to highlight the selected menu item.
   final String title;
   final Widget child;
 
   Future<void> _confirmLogout(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Sign out'),
-        content: const Text('Are you sure you want to sign out?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Sign out'),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: 'Sign out',
+      message: 'Are you sure you want to sign out?',
+      confirmLabel: 'Sign out',
     );
-
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
 
     context.read<AuthProvider>().logout();
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const LoginScreen()),
       (route) => false,
+    );
+  }
+
+  Widget _menuItem(BuildContext context, IconData icon, String label, Widget Function() screen) {
+    final isSelected = label == title;
+
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(label),
+      selected: isSelected,
+      onTap: () {
+        Navigator.pop(context);
+        if (isSelected) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => screen()),
+        );
+      },
     );
   }
 
@@ -70,6 +81,15 @@ class MasterScreen extends StatelessWidget {
                 ],
               ),
             ),
+            _menuItem(context, Icons.dashboard_outlined, 'Dashboard', () => const DashboardScreen()),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: Text('Reference data', style: TextStyle(fontWeight: FontWeight.bold)),
+            ),
+            _menuItem(context, Icons.public, 'Countries', () => const CountriesScreen()),
+            _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
+            const Divider(),
             ListTile(
               leading: const Icon(Icons.logout),
               title: const Text('Sign out'),
