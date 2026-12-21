@@ -15,6 +15,8 @@ namespace ChangeOil.Services.Database
             SeedUserRoles(modelBuilder);
             SeedCountries(modelBuilder);
             SeedCities(modelBuilder);
+            SeedVehicleBrands(modelBuilder);
+            SeedFuelTypes(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -115,6 +117,40 @@ namespace ChangeOil.Services.Database
                 new City { Id = 21, Name = "Nikšić", CountryId = 4 },
                 new City { Id = 22, Name = "Ljubljana", CountryId = 5 },
                 new City { Id = 23, Name = "Maribor", CountryId = 5 }
+            );
+        }
+
+        private void SeedVehicleBrands(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<VehicleBrand>().HasData(
+                new VehicleBrand { Id = 1, Name = "Volkswagen" },
+                new VehicleBrand { Id = 2, Name = "Škoda" },
+                new VehicleBrand { Id = 3, Name = "Audi" },
+                new VehicleBrand { Id = 4, Name = "BMW" },
+                new VehicleBrand { Id = 5, Name = "Mercedes-Benz" },
+                new VehicleBrand { Id = 6, Name = "Opel" },
+                new VehicleBrand { Id = 7, Name = "Renault" },
+                new VehicleBrand { Id = 8, Name = "Peugeot" },
+                new VehicleBrand { Id = 9, Name = "Citroën" },
+                new VehicleBrand { Id = 10, Name = "Ford" },
+                new VehicleBrand { Id = 11, Name = "Toyota" },
+                new VehicleBrand { Id = 12, Name = "Hyundai" },
+                new VehicleBrand { Id = 13, Name = "Kia" },
+                new VehicleBrand { Id = 14, Name = "Fiat" },
+                new VehicleBrand { Id = 15, Name = "Seat" },
+                new VehicleBrand { Id = 16, Name = "Dacia" }
+            );
+        }
+
+        private void SeedFuelTypes(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<FuelType>().HasData(
+                new FuelType { Id = 1, Name = "Petrol" },
+                new FuelType { Id = 2, Name = "Diesel" },
+                new FuelType { Id = 3, Name = "LPG" },
+                new FuelType { Id = 4, Name = "Hybrid" },
+                new FuelType { Id = 5, Name = "Plug-in hybrid" },
+                new FuelType { Id = 6, Name = "Electric" }
             );
         }
     }

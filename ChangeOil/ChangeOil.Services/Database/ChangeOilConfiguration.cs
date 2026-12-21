@@ -40,6 +40,9 @@ namespace ChangeOil.Services.Database
                 .WithMany(c => c.Cities)
                 .HasForeignKey(c => c.CountryId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<VehicleBrand>().HasIndex(b => b.Name).IsUnique();
+            modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
         }
     }
 }

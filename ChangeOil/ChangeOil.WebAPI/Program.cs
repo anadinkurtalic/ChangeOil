@@ -50,6 +50,8 @@ builder.Services.AddScoped<IAccessManager, AccessManager>();
 builder.Services.AddScoped<ICryptoService, CryptoService>();
 builder.Services.AddScoped<ICountryService, CountryService>();
 builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IVehicleBrandService, VehicleBrandService>();
+builder.Services.AddScoped<IFuelTypeService, FuelTypeService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
@@ -58,6 +60,10 @@ builder.Services.AddScoped<IValidator<CountryInsertRequest>, CountryInsertValida
 builder.Services.AddScoped<IValidator<CountryUpdateRequest>, CountryUpdateValidator>();
 builder.Services.AddScoped<IValidator<CityInsertRequest>, CityInsertValidator>();
 builder.Services.AddScoped<IValidator<CityUpdateRequest>, CityUpdateValidator>();
+builder.Services.AddScoped<IValidator<VehicleBrandInsertRequest>, VehicleBrandInsertValidator>();
+builder.Services.AddScoped<IValidator<VehicleBrandUpdateRequest>, VehicleBrandUpdateValidator>();
+builder.Services.AddScoped<IValidator<FuelTypeInsertRequest>, FuelTypeInsertValidator>();
+builder.Services.AddScoped<IValidator<FuelTypeUpdateRequest>, FuelTypeUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));

@@ -234,6 +234,59 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.FuelType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("FuelTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Petrol"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Diesel"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "LPG"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Hybrid"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Plug-in hybrid"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Electric"
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -441,6 +494,109 @@ namespace ChangeOil.Services.Migrations
                             DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             RoleId = 2,
                             UserId = 2
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.VehicleBrand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("VehicleBrands");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Volkswagen"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Škoda"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Audi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "BMW"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Mercedes-Benz"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Opel"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Renault"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Peugeot"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Citroën"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Ford"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Toyota"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Hyundai"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "Kia"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Fiat"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Seat"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "Dacia"
                         });
                 });
 

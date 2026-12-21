@@ -5,7 +5,9 @@ import '../providers/auth_provider.dart';
 import '../screens/cities_screen.dart';
 import '../screens/countries_screen.dart';
 import '../screens/dashboard_screen.dart';
+import '../screens/fuel_types_screen.dart';
 import '../screens/login_screen.dart';
+import '../screens/vehicle_brands_screen.dart';
 import '../widgets/confirm_dialog.dart';
 
 /// Common frame of all administration screens: title, side menu and logout.
@@ -89,6 +91,8 @@ class MasterScreen extends StatelessWidget {
             ),
             _menuItem(context, Icons.public, 'Countries', () => const CountriesScreen()),
             _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
+            _menuItem(context, Icons.directions_car_outlined, 'Vehicle brands', () => const VehicleBrandsScreen()),
+            _menuItem(context, Icons.local_gas_station_outlined, 'Fuel types', () => const FuelTypesScreen()),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.logout),
