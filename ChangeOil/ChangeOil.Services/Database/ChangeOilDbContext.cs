@@ -16,6 +16,8 @@ namespace ChangeOil.Services.Database
         public DbSet<City> Cities { get; set; }
         public DbSet<VehicleBrand> VehicleBrands { get; set; }
         public DbSet<FuelType> FuelTypes { get; set; }
+        public DbSet<ServiceCategory> ServiceCategories { get; set; }
+        public DbSet<Tag> Tags { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -7,6 +7,8 @@ import '../screens/countries_screen.dart';
 import '../screens/dashboard_screen.dart';
 import '../screens/fuel_types_screen.dart';
 import '../screens/login_screen.dart';
+import '../screens/service_categories_screen.dart';
+import '../screens/tags_screen.dart';
 import '../screens/vehicle_brands_screen.dart';
 import '../widgets/confirm_dialog.dart';
 
@@ -93,6 +95,8 @@ class MasterScreen extends StatelessWidget {
             _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
             _menuItem(context, Icons.directions_car_outlined, 'Vehicle brands', () => const VehicleBrandsScreen()),
             _menuItem(context, Icons.local_gas_station_outlined, 'Fuel types', () => const FuelTypesScreen()),
+            _menuItem(context, Icons.build_outlined, 'Service categories', () => const ServiceCategoriesScreen()),
+            _menuItem(context, Icons.sell_outlined, 'Tags', () => const TagsScreen()),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.logout),

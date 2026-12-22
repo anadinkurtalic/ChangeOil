@@ -17,6 +17,8 @@ namespace ChangeOil.Services.Database
             SeedCities(modelBuilder);
             SeedVehicleBrands(modelBuilder);
             SeedFuelTypes(modelBuilder);
+            SeedServiceCategories(modelBuilder);
+            SeedTags(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -151,6 +153,38 @@ namespace ChangeOil.Services.Database
                 new FuelType { Id = 4, Name = "Hybrid" },
                 new FuelType { Id = 5, Name = "Plug-in hybrid" },
                 new FuelType { Id = 6, Name = "Electric" }
+            );
+        }
+
+        private void SeedServiceCategories(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<ServiceCategory>().HasData(
+                new ServiceCategory { Id = 1, Name = "Oil change" },
+                new ServiceCategory { Id = 2, Name = "Minor service" },
+                new ServiceCategory { Id = 3, Name = "Major service" },
+                new ServiceCategory { Id = 4, Name = "Brakes" },
+                new ServiceCategory { Id = 5, Name = "Tyres" },
+                new ServiceCategory { Id = 6, Name = "Diagnostics" },
+                new ServiceCategory { Id = 7, Name = "Air conditioning" },
+                new ServiceCategory { Id = 8, Name = "Suspension" },
+                new ServiceCategory { Id = 9, Name = "Electrical system" },
+                new ServiceCategory { Id = 10, Name = "Bodywork" }
+            );
+        }
+
+        private void SeedTags(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Tag>().HasData(
+                new Tag { Id = 1, Name = "Budget" },
+                new Tag { Id = 2, Name = "Mid-range" },
+                new Tag { Id = 3, Name = "Premium" },
+                new Tag { Id = 4, Name = "Quick service" },
+                new Tag { Id = 5, Name = "VW Group specialist" },
+                new Tag { Id = 6, Name = "German cars" },
+                new Tag { Id = 7, Name = "French cars" },
+                new Tag { Id = 8, Name = "Japanese and Korean cars" },
+                new Tag { Id = 9, Name = "Diesel specialist" },
+                new Tag { Id = 10, Name = "Hybrid and electric" }
             );
         }
     }

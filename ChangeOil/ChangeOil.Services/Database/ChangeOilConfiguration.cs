@@ -43,6 +43,8 @@ namespace ChangeOil.Services.Database
 
             modelBuilder.Entity<VehicleBrand>().HasIndex(b => b.Name).IsUnique();
             modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
+            modelBuilder.Entity<ServiceCategory>().HasIndex(c => c.Name).IsUnique();
+            modelBuilder.Entity<Tag>().HasIndex(t => t.Name).IsUnique();
         }
     }
 }

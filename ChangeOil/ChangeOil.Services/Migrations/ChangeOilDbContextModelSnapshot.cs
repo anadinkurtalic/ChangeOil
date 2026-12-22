@@ -363,6 +363,152 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.ServiceCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("ServiceCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Oil change"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Minor service"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Major service"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Brakes"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Tyres"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Diagnostics"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Air conditioning"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Suspension"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Electrical system"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Bodywork"
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Tag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Budget"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Mid-range"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Premium"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Quick service"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "VW Group specialist"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "German cars"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "French cars"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Japanese and Korean cars"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Diesel specialist"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Hybrid and electric"
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.User", b =>
                 {
                     b.Property<int>("Id")
