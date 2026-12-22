@@ -1,6 +1,6 @@
 # ChangeOil - desktop (administration)
 
-Flutter Windows application for service employees (role `Admin`).
+Flutter Windows application for the platform administrator (role `Admin`) and workshop employees (role `Workshop`).
 
 ## Running
 
@@ -13,4 +13,4 @@ flutter run -d windows --dart-define=BASE_URL=http://localhost:5126/
 
 The API address is set only through `--dart-define=BASE_URL=...`. If the parameter is omitted, `http://localhost:5126/` is used.
 
-Credentials: username `desktop`, password `test`.
+Credentials: `admin` / `test` (platform administrator) and `workshop` / `test` (workshop employee).

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../layouts/master_screen.dart';
 import '../providers/auth_provider.dart';
 import '../utils/api_client_exception.dart';
-import 'dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -38,7 +38,8 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      await context.read<AuthProvider>().login(
+      final auth = context.read<AuthProvider>();
+      await auth.login(
         _usernameController.text.trim(),
         _passwordController.text,
       );
@@ -46,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+        MaterialPageRoute(builder: (_) => MasterScreen.homeScreen(auth)),
       );
     } on ApiClientException catch (e) {
       setState(() => _errorMessage = e.message);
@@ -85,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     Text(
-                      'Sign in for workshop employees',
+                      'Sign in for administrators and workshop employees',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),

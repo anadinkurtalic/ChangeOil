@@ -13,9 +13,15 @@ import '../screens/vehicle_brands_screen.dart';
 import '../widgets/confirm_dialog.dart';
 
 /// Common frame of all administration screens: title, side menu and logout.
-/// New modules (appointments, repairs, vehicles...) are added as menu items in the drawer.
+/// The menu depends on the role: the platform administrator manages reference data,
+/// a workshop employee manages the modules of their own workshop.
 class MasterScreen extends StatelessWidget {
   const MasterScreen({super.key, required this.title, required this.child});
+
+  /// First screen after login for the signed-in role.
+  static Widget homeScreen(AuthProvider auth) {
+    return auth.isAdmin ? const CountriesScreen() : const DashboardScreen();
+  }
 
   /// Screen title; also used to highlight the selected menu item.
   final String title;
@@ -82,21 +88,27 @@ class MasterScreen extends StatelessWidget {
                     auth.fullName,
                     style: const TextStyle(color: Colors.white70),
                   ),
+                  if (auth.workshopName.isNotEmpty)
+                    Text(
+                      auth.workshopName,
+                      style: const TextStyle(color: Colors.white70),
+                    ),
                 ],
               ),
             ),
-            _menuItem(context, Icons.dashboard_outlined, 'Dashboard', () => const DashboardScreen()),
-            const Divider(),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Text('Reference data', style: TextStyle(fontWeight: FontWeight.bold)),
-            ),
-            _menuItem(context, Icons.public, 'Countries', () => const CountriesScreen()),
-            _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
-            _menuItem(context, Icons.directions_car_outlined, 'Vehicle brands', () => const VehicleBrandsScreen()),
-            _menuItem(context, Icons.local_gas_station_outlined, 'Fuel types', () => const FuelTypesScreen()),
-            _menuItem(context, Icons.build_outlined, 'Service categories', () => const ServiceCategoriesScreen()),
-            _menuItem(context, Icons.sell_outlined, 'Tags', () => const TagsScreen()),
+            if (auth.isAdmin) ...[
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Text('Reference data', style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              _menuItem(context, Icons.public, 'Countries', () => const CountriesScreen()),
+              _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
+              _menuItem(context, Icons.directions_car_outlined, 'Vehicle brands', () => const VehicleBrandsScreen()),
+              _menuItem(context, Icons.local_gas_station_outlined, 'Fuel types', () => const FuelTypesScreen()),
+              _menuItem(context, Icons.build_outlined, 'Service categories', () => const ServiceCategoriesScreen()),
+              _menuItem(context, Icons.sell_outlined, 'Tags', () => const TagsScreen()),
+            ] else
+              _menuItem(context, Icons.dashboard_outlined, 'Dashboard', () => const DashboardScreen()),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.logout),

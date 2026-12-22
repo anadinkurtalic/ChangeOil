@@ -1,3 +1,4 @@
+using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
@@ -40,6 +41,14 @@ namespace ChangeOil.Services
         {
             request.Name = request.Name.Trim();
             await EnsureNameIsUniqueAsync(request.Name, entity.Id);
+        }
+
+        protected override async Task BeforeDeleteAsync(Tag entity)
+        {
+            if (await _dbContext.WorkshopTags.AnyAsync(wt => wt.TagId == entity.Id))
+            {
+                throw new ClientException($"Tag '{entity.Name}' cannot be deleted because workshops use it.");
+            }
         }
 
         private async Task EnsureNameIsUniqueAsync(string name, int? currentId)

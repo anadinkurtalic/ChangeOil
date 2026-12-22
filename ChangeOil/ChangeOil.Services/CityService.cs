@@ -1,3 +1,4 @@
+using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
@@ -52,6 +53,14 @@ namespace ChangeOil.Services
             request.Name = request.Name.Trim();
             await EnsureCountryExistsAsync(request.CountryId);
             await EnsureNameIsUniqueAsync(request.Name, request.CountryId, entity.Id);
+        }
+
+        protected override async Task BeforeDeleteAsync(City entity)
+        {
+            if (await _dbContext.Workshops.AnyAsync(w => w.CityId == entity.Id))
+            {
+                throw new ClientException($"City '{entity.Name}' cannot be deleted because workshops are located in it.");
+            }
         }
 
         private async Task EnsureCountryExistsAsync(int countryId)

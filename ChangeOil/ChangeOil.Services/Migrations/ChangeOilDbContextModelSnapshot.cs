@@ -349,7 +349,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Workshop employee with access to the administration (desktop) application",
+                            Description = "Platform administrator who manages reference data and workshops (desktop application)",
                             IsActive = true,
                             Name = "Admin"
                         },
@@ -360,6 +360,14 @@ namespace ChangeOil.Services.Migrations
                             Description = "Vehicle owner who uses the mobile application",
                             IsActive = true,
                             Name = "Client"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Workshop employee who manages appointments, repairs and the replacement fleet of one workshop (desktop application)",
+                            IsActive = true,
+                            Name = "Workshop"
                         });
                 });
 
@@ -564,6 +572,9 @@ namespace ChangeOil.Services.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("WorkshopId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
@@ -572,6 +583,8 @@ namespace ChangeOil.Services.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
+                    b.HasIndex("WorkshopId");
+
                     b.ToTable("Users");
 
                     b.HasData(
@@ -579,13 +592,13 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "desktop@changeoil.ba",
-                            FirstName = "Admin",
+                            Email = "admin@changeoil.ba",
+                            FirstName = "Platform",
                             IsActive = true,
-                            LastName = "User",
+                            LastName = "Admin",
                             PasswordHash = "oYpwuoPoPLLVkOWu/bUIm1po/Uw=",
                             PasswordSalt = "cf3lVMIGdakb1YhPRkrCAg==",
-                            Username = "desktop"
+                            Username = "admin"
                         },
                         new
                         {
@@ -598,6 +611,110 @@ namespace ChangeOil.Services.Migrations
                             PasswordHash = "jwr7/1Dv/Re55iSJWC6bvWc28zU=",
                             PasswordSalt = "hcPbNAvwDAWl0g2Ky8Itgw==",
                             Username = "mobile"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "workshop@changeoil.ba",
+                            FirstName = "Emir",
+                            IsActive = true,
+                            LastName = "Kovač",
+                            PasswordHash = "pKzO5zcLtkIig6KTEEWCiV+yrxY=",
+                            PasswordSalt = "Wp2a0mTIrMISeN4YnO1A0Q==",
+                            Username = "workshop",
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "bijelibrijeg@changeoil.ba",
+                            FirstName = "Lejla",
+                            IsActive = true,
+                            LastName = "Mehić",
+                            PasswordHash = "HJhlfhbNwr8vyxJs8yCCH9A4ZmM=",
+                            PasswordSalt = "lMUPeEuPJngc+a8reAWZ1Q==",
+                            Username = "bijelibrijeg",
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "zalik@changeoil.ba",
+                            FirstName = "Adnan",
+                            IsActive = true,
+                            LastName = "Begić",
+                            PasswordHash = "E0Id0gfmEmxM6M5p0oacXozTe/Q=",
+                            PasswordSalt = "jUT+f8bAFBwxEa0wus3bDw==",
+                            Username = "zalik",
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "rodoc@changeoil.ba",
+                            FirstName = "Jasmin",
+                            IsActive = true,
+                            LastName = "Ćorić",
+                            PasswordHash = "hUa5wGVz2Y4oSXLIFBxGu/ko3iI=",
+                            PasswordSalt = "E8/7nOyN6N3xkyjNSGK35Q==",
+                            Username = "rodoc",
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "premiummotors@changeoil.ba",
+                            FirstName = "Ivan",
+                            IsActive = true,
+                            LastName = "Marić",
+                            PasswordHash = "Vkz0N0U6+txRgK50NzxyLOKDHaA=",
+                            PasswordSalt = "MnvKLBGe7RI3hAL9yVGn2g==",
+                            Username = "premiummotors",
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "capljina@changeoil.ba",
+                            FirstName = "Mario",
+                            IsActive = true,
+                            LastName = "Bošnjak",
+                            PasswordHash = "/C/WFhPzfJExcaLjECWuEOU8Xmc=",
+                            PasswordSalt = "3K7j7FuCaBtpgSvMtuIZuA==",
+                            Username = "capljina",
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "sarajevocity@changeoil.ba",
+                            FirstName = "Selma",
+                            IsActive = true,
+                            LastName = "Hadžić",
+                            PasswordHash = "PhmKN9zWHqh23kDU7RjD+d11Rm8=",
+                            PasswordSalt = "illiYTGP3Tun4rtQaYEpGQ==",
+                            Username = "sarajevocity",
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "zavidovici@changeoil.ba",
+                            FirstName = "Haris",
+                            IsActive = true,
+                            LastName = "Alić",
+                            PasswordHash = "d+fOEfEz4qHYtkVJ5UThmEXThhk=",
+                            PasswordSalt = "68Df6mYQjMKxNAbWqoWvhw==",
+                            Username = "zavidovici",
+                            WorkshopId = 8
                         });
                 });
 
@@ -640,6 +757,62 @@ namespace ChangeOil.Services.Migrations
                             DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             RoleId = 2,
                             UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            DateAssigned = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            RoleId = 3,
+                            UserId = 10
                         });
                 });
 
@@ -746,6 +919,327 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Workshop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("CityId")
+                        .HasColumnType("int");
+
+                    b.Property<TimeOnly>("ClosesAt")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<TimeOnly>("OpensAt")
+                        .HasColumnType("time");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CityId");
+
+                    b.ToTable("Workshops");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Kralja Tvrtka 12",
+                            CityId = 1,
+                            ClosesAt = new TimeOnly(17, 0, 0),
+                            Description = "Full service for all makes, specialised in the Volkswagen Group.",
+                            Email = "info@neretva-auto.ba",
+                            IsActive = true,
+                            Latitude = 43.3446,
+                            Longitude = 17.8079,
+                            Name = "Neretva Auto Service",
+                            OpensAt = new TimeOnly(8, 0, 0),
+                            PhoneNumber = "+387 36 555 101"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Bijeli Brijeg 45",
+                            CityId = 1,
+                            ClosesAt = new TimeOnly(16, 0, 0),
+                            Description = "Fast oil changes and minor services while you wait.",
+                            Email = "contact@bbcarcare.ba",
+                            IsActive = true,
+                            Latitude = 43.3489,
+                            Longitude = 17.797000000000001,
+                            Name = "Bijeli Brijeg Car Care",
+                            OpensAt = new TimeOnly(7, 30, 0),
+                            PhoneNumber = "+387 36 555 102"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "Zalik bb",
+                            CityId = 1,
+                            ClosesAt = new TimeOnly(18, 0, 0),
+                            Description = "Diagnostics and electrical repairs for modern and hybrid vehicles.",
+                            Email = "service@zalik-clinic.ba",
+                            IsActive = true,
+                            Latitude = 43.362000000000002,
+                            Longitude = 17.815000000000001,
+                            Name = "Zalik Auto Clinic",
+                            OpensAt = new TimeOnly(8, 0, 0),
+                            PhoneNumber = "+387 36 555 103"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "Rodoč 7",
+                            CityId = 1,
+                            ClosesAt = new TimeOnly(15, 0, 0),
+                            Description = "Diesel engines, suspension and brakes for cars and vans.",
+                            Email = "rodoc@truckandcar.ba",
+                            IsActive = true,
+                            Latitude = 43.313000000000002,
+                            Longitude = 17.806999999999999,
+                            Name = "Rodoč Truck and Car",
+                            OpensAt = new TimeOnly(7, 0, 0),
+                            PhoneNumber = "+387 36 555 104"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "Fra Didaka Buntića 20",
+                            CityId = 7,
+                            ClosesAt = new TimeOnly(16, 30, 0),
+                            Description = "Premium service for German cars with genuine parts.",
+                            Email = "info@premium-motors.ba",
+                            IsActive = true,
+                            Latitude = 43.383000000000003,
+                            Longitude = 17.594000000000001,
+                            Name = "Premium Motors Široki Brijeg",
+                            OpensAt = new TimeOnly(8, 0, 0),
+                            PhoneNumber = "+387 39 555 105"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Address = "Trg kralja Tomislava 3",
+                            CityId = 8,
+                            ClosesAt = new TimeOnly(17, 0, 0),
+                            Description = "Tyres, brakes and quick checks before a long trip.",
+                            Email = "express@capljina-service.ba",
+                            IsActive = true,
+                            Latitude = 43.119,
+                            Longitude = 17.684000000000001,
+                            Name = "Čapljina Express Service",
+                            OpensAt = new TimeOnly(8, 0, 0),
+                            PhoneNumber = "+387 36 555 106"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Address = "Zmaja od Bosne 50",
+                            CityId = 2,
+                            ClosesAt = new TimeOnly(18, 0, 0),
+                            Description = "Major services and air conditioning for French and Asian cars.",
+                            Email = "garage@sarajevo-city.ba",
+                            IsActive = true,
+                            Latitude = 43.856299999999997,
+                            Longitude = 18.4131,
+                            Name = "Sarajevo City Garage",
+                            OpensAt = new TimeOnly(8, 0, 0),
+                            PhoneNumber = "+387 33 555 107"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Address = "Alije Izetbegovića 15",
+                            CityId = 13,
+                            ClosesAt = new TimeOnly(15, 30, 0),
+                            Description = "Family workshop for everyday repairs at fair prices.",
+                            Email = "info@zavidovici-auto.ba",
+                            IsActive = true,
+                            Latitude = 44.445999999999998,
+                            Longitude = 18.149999999999999,
+                            Name = "Zavidovići Auto Centar",
+                            OpensAt = new TimeOnly(7, 30, 0),
+                            PhoneNumber = "+387 32 555 108"
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.WorkshopTag", b =>
+                {
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WorkshopId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("WorkshopTags");
+
+                    b.HasData(
+                        new
+                        {
+                            WorkshopId = 1,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            TagId = 5
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            TagId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            TagId = 10
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            TagId = 10
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            TagId = 8
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            TagId = 9
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            TagId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            TagId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            TagId = 5
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            TagId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            TagId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            TagId = 8
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            TagId = 9
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            TagId = 7
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.City", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.Country", "Country")
@@ -768,6 +1262,16 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.User", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany("Administrators")
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.UserRole", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.Role", "Role")
@@ -787,6 +1291,36 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Workshop", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.City", "City")
+                        .WithMany()
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("City");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.WorkshopTag", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Tag", "Tag")
+                        .WithMany()
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany("WorkshopTags")
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tag");
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.Country", b =>
                 {
                     b.Navigation("Cities");
@@ -802,6 +1336,13 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("RefreshTokens");
 
                     b.Navigation("UserRoles");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Workshop", b =>
+                {
+                    b.Navigation("Administrators");
+
+                    b.Navigation("WorkshopTags");
                 });
 #pragma warning restore 612, 618
         }

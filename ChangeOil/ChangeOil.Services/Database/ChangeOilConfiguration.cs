@@ -45,6 +45,33 @@ namespace ChangeOil.Services.Database
             modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
             modelBuilder.Entity<ServiceCategory>().HasIndex(c => c.Name).IsUnique();
             modelBuilder.Entity<Tag>().HasIndex(t => t.Name).IsUnique();
+
+            modelBuilder.Entity<Workshop>()
+                .HasOne(w => w.City)
+                .WithMany()
+                .HasForeignKey(w => w.CityId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<WorkshopTag>().HasKey(wt => new { wt.WorkshopId, wt.TagId });
+
+            modelBuilder.Entity<WorkshopTag>()
+                .HasOne(wt => wt.Workshop)
+                .WithMany(w => w.WorkshopTags)
+                .HasForeignKey(wt => wt.WorkshopId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // A tag that is still used by a workshop cannot be deleted (the service returns a clear message first).
+            modelBuilder.Entity<WorkshopTag>()
+                .HasOne(wt => wt.Tag)
+                .WithMany()
+                .HasForeignKey(wt => wt.TagId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Workshop)
+                .WithMany(w => w.Administrators)
+                .HasForeignKey(u => u.WorkshopId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

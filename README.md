@@ -76,7 +76,13 @@ flutter run --dart-define=BASE_URL=http://10.0.2.2:5126/
 
 ## Credentials
 
-| Application | Username | Password | Role |
+The password of every account is `test`.
+
+| Application | Username | Role | Purpose |
 |---|---|---|---|
-| Desktop | `desktop` | `test` | Admin |
-| Mobile | `mobile` | `test` | Client |
+| Desktop | `admin` | Admin | Platform administrator: reference data (countries, cities, vehicle brands, fuel types, service categories, tags) |
+| Desktop | `workshop` | Workshop | Employee of the workshop "Neretva Auto Service": appointments, repairs, replacement vehicles, clients, reviews |
+| Mobile | `mobile` | Client | Vehicle owner |
+
+Additional workshop accounts (role Workshop, password `test`), one per seeded workshop:
+`bijelibrijeg`, `zalik`, `rodoc`, `premiummotors`, `capljina`, `sarajevocity`, `zavidovici`.

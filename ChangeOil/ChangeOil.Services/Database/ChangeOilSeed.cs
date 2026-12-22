@@ -19,6 +19,8 @@ namespace ChangeOil.Services.Database
             SeedFuelTypes(modelBuilder);
             SeedServiceCategories(modelBuilder);
             SeedTags(modelBuilder);
+            SeedWorkshops(modelBuilder);
+            SeedWorkshopTags(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -28,7 +30,7 @@ namespace ChangeOil.Services.Database
                 {
                     Id = 1,
                     Name = RoleNames.Admin,
-                    Description = "Workshop employee with access to the administration (desktop) application",
+                    Description = "Platform administrator who manages reference data and workshops (desktop application)",
                     IsActive = true,
                     CreatedAt = SeedDate
                 },
@@ -39,21 +41,29 @@ namespace ChangeOil.Services.Database
                     Description = "Vehicle owner who uses the mobile application",
                     IsActive = true,
                     CreatedAt = SeedDate
+                },
+                new
+                {
+                    Id = 3,
+                    Name = RoleNames.Workshop,
+                    Description = "Workshop employee who manages appointments, repairs and the replacement fleet of one workshop (desktop application)",
+                    IsActive = true,
+                    CreatedAt = SeedDate
                 }
             );
         }
 
-        // The password for both users is "test". Hash and salt were generated with the PBKDF2 algorithm from CryptoService.
+        // The password of every seeded user is "test". Hash and salt were generated with the PBKDF2 algorithm from CryptoService.
         private void SeedUsers(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>().HasData(
                 new
                 {
                     Id = 1,
-                    FirstName = "Admin",
-                    LastName = "User",
-                    Email = "desktop@changeoil.ba",
-                    Username = "desktop",
+                    FirstName = "Platform",
+                    LastName = "Admin",
+                    Email = "admin@changeoil.ba",
+                    Username = "admin",
                     PasswordHash = "oYpwuoPoPLLVkOWu/bUIm1po/Uw=",
                     PasswordSalt = "cf3lVMIGdakb1YhPRkrCAg==",
                     IsActive = true,
@@ -70,6 +80,110 @@ namespace ChangeOil.Services.Database
                     PasswordSalt = "hcPbNAvwDAWl0g2Ky8Itgw==",
                     IsActive = true,
                     CreatedAt = SeedDate
+                },
+                new
+                {
+                    Id = 3,
+                    FirstName = "Emir",
+                    LastName = "Kovač",
+                    Email = "workshop@changeoil.ba",
+                    Username = "workshop",
+                    PasswordHash = "pKzO5zcLtkIig6KTEEWCiV+yrxY=",
+                    PasswordSalt = "Wp2a0mTIrMISeN4YnO1A0Q==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 1
+                },
+                new
+                {
+                    Id = 4,
+                    FirstName = "Lejla",
+                    LastName = "Mehić",
+                    Email = "bijelibrijeg@changeoil.ba",
+                    Username = "bijelibrijeg",
+                    PasswordHash = "HJhlfhbNwr8vyxJs8yCCH9A4ZmM=",
+                    PasswordSalt = "lMUPeEuPJngc+a8reAWZ1Q==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 2
+                },
+                new
+                {
+                    Id = 5,
+                    FirstName = "Adnan",
+                    LastName = "Begić",
+                    Email = "zalik@changeoil.ba",
+                    Username = "zalik",
+                    PasswordHash = "E0Id0gfmEmxM6M5p0oacXozTe/Q=",
+                    PasswordSalt = "jUT+f8bAFBwxEa0wus3bDw==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 3
+                },
+                new
+                {
+                    Id = 6,
+                    FirstName = "Jasmin",
+                    LastName = "Ćorić",
+                    Email = "rodoc@changeoil.ba",
+                    Username = "rodoc",
+                    PasswordHash = "hUa5wGVz2Y4oSXLIFBxGu/ko3iI=",
+                    PasswordSalt = "E8/7nOyN6N3xkyjNSGK35Q==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 4
+                },
+                new
+                {
+                    Id = 7,
+                    FirstName = "Ivan",
+                    LastName = "Marić",
+                    Email = "premiummotors@changeoil.ba",
+                    Username = "premiummotors",
+                    PasswordHash = "Vkz0N0U6+txRgK50NzxyLOKDHaA=",
+                    PasswordSalt = "MnvKLBGe7RI3hAL9yVGn2g==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 5
+                },
+                new
+                {
+                    Id = 8,
+                    FirstName = "Mario",
+                    LastName = "Bošnjak",
+                    Email = "capljina@changeoil.ba",
+                    Username = "capljina",
+                    PasswordHash = "/C/WFhPzfJExcaLjECWuEOU8Xmc=",
+                    PasswordSalt = "3K7j7FuCaBtpgSvMtuIZuA==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 6
+                },
+                new
+                {
+                    Id = 9,
+                    FirstName = "Selma",
+                    LastName = "Hadžić",
+                    Email = "sarajevocity@changeoil.ba",
+                    Username = "sarajevocity",
+                    PasswordHash = "PhmKN9zWHqh23kDU7RjD+d11Rm8=",
+                    PasswordSalt = "illiYTGP3Tun4rtQaYEpGQ==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 7
+                },
+                new
+                {
+                    Id = 10,
+                    FirstName = "Haris",
+                    LastName = "Alić",
+                    Email = "zavidovici@changeoil.ba",
+                    Username = "zavidovici",
+                    PasswordHash = "d+fOEfEz4qHYtkVJ5UThmEXThhk=",
+                    PasswordSalt = "68Df6mYQjMKxNAbWqoWvhw==",
+                    IsActive = true,
+                    CreatedAt = SeedDate,
+                    WorkshopId = 8
                 }
             );
         }
@@ -78,7 +192,15 @@ namespace ChangeOil.Services.Database
         {
             modelBuilder.Entity<UserRole>().HasData(
                 new { Id = 1, UserId = 1, RoleId = 1, DateAssigned = SeedDate },
-                new { Id = 2, UserId = 2, RoleId = 2, DateAssigned = SeedDate }
+                new { Id = 2, UserId = 2, RoleId = 2, DateAssigned = SeedDate },
+                new { Id = 3, UserId = 3, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 4, UserId = 4, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 5, UserId = 5, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 6, UserId = 6, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 7, UserId = 7, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 8, UserId = 8, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 9, UserId = 9, RoleId = 3, DateAssigned = SeedDate },
+                new { Id = 10, UserId = 10, RoleId = 3, DateAssigned = SeedDate }
             );
         }
 
@@ -185,6 +307,163 @@ namespace ChangeOil.Services.Database
                 new Tag { Id = 8, Name = "Japanese and Korean cars" },
                 new Tag { Id = 9, Name = "Diesel specialist" },
                 new Tag { Id = 10, Name = "Hybrid and electric" }
+            );
+        }
+
+        private void SeedWorkshops(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Workshop>().HasData(
+                new Workshop
+                {
+                    Id = 1,
+                    Name = "Neretva Auto Service",
+                    Description = "Full service for all makes, specialised in the Volkswagen Group.",
+                    Address = "Kralja Tvrtka 12",
+                    CityId = 1,
+                    Latitude = 43.3446,
+                    Longitude = 17.8079,
+                    PhoneNumber = "+387 36 555 101",
+                    Email = "info@neretva-auto.ba",
+                    OpensAt = new TimeOnly(8, 0),
+                    ClosesAt = new TimeOnly(17, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 2,
+                    Name = "Bijeli Brijeg Car Care",
+                    Description = "Fast oil changes and minor services while you wait.",
+                    Address = "Bijeli Brijeg 45",
+                    CityId = 1,
+                    Latitude = 43.3489,
+                    Longitude = 17.797,
+                    PhoneNumber = "+387 36 555 102",
+                    Email = "contact@bbcarcare.ba",
+                    OpensAt = new TimeOnly(7, 30),
+                    ClosesAt = new TimeOnly(16, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 3,
+                    Name = "Zalik Auto Clinic",
+                    Description = "Diagnostics and electrical repairs for modern and hybrid vehicles.",
+                    Address = "Zalik bb",
+                    CityId = 1,
+                    Latitude = 43.362,
+                    Longitude = 17.815,
+                    PhoneNumber = "+387 36 555 103",
+                    Email = "service@zalik-clinic.ba",
+                    OpensAt = new TimeOnly(8, 0),
+                    ClosesAt = new TimeOnly(18, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 4,
+                    Name = "Rodoč Truck and Car",
+                    Description = "Diesel engines, suspension and brakes for cars and vans.",
+                    Address = "Rodoč 7",
+                    CityId = 1,
+                    Latitude = 43.313,
+                    Longitude = 17.807,
+                    PhoneNumber = "+387 36 555 104",
+                    Email = "rodoc@truckandcar.ba",
+                    OpensAt = new TimeOnly(7, 0),
+                    ClosesAt = new TimeOnly(15, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 5,
+                    Name = "Premium Motors Široki Brijeg",
+                    Description = "Premium service for German cars with genuine parts.",
+                    Address = "Fra Didaka Buntića 20",
+                    CityId = 7,
+                    Latitude = 43.383,
+                    Longitude = 17.594,
+                    PhoneNumber = "+387 39 555 105",
+                    Email = "info@premium-motors.ba",
+                    OpensAt = new TimeOnly(8, 0),
+                    ClosesAt = new TimeOnly(16, 30),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 6,
+                    Name = "Čapljina Express Service",
+                    Description = "Tyres, brakes and quick checks before a long trip.",
+                    Address = "Trg kralja Tomislava 3",
+                    CityId = 8,
+                    Latitude = 43.119,
+                    Longitude = 17.684,
+                    PhoneNumber = "+387 36 555 106",
+                    Email = "express@capljina-service.ba",
+                    OpensAt = new TimeOnly(8, 0),
+                    ClosesAt = new TimeOnly(17, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 7,
+                    Name = "Sarajevo City Garage",
+                    Description = "Major services and air conditioning for French and Asian cars.",
+                    Address = "Zmaja od Bosne 50",
+                    CityId = 2,
+                    Latitude = 43.8563,
+                    Longitude = 18.4131,
+                    PhoneNumber = "+387 33 555 107",
+                    Email = "garage@sarajevo-city.ba",
+                    OpensAt = new TimeOnly(8, 0),
+                    ClosesAt = new TimeOnly(18, 0),
+                    IsActive = true
+                },
+                new Workshop
+                {
+                    Id = 8,
+                    Name = "Zavidovići Auto Centar",
+                    Description = "Family workshop for everyday repairs at fair prices.",
+                    Address = "Alije Izetbegovića 15",
+                    CityId = 13,
+                    Latitude = 44.446,
+                    Longitude = 18.15,
+                    PhoneNumber = "+387 32 555 108",
+                    Email = "info@zavidovici-auto.ba",
+                    OpensAt = new TimeOnly(7, 30),
+                    ClosesAt = new TimeOnly(15, 30),
+                    IsActive = true
+                }
+            );
+        }
+
+        private void SeedWorkshopTags(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<WorkshopTag>().HasData(
+                new WorkshopTag { WorkshopId = 1, TagId = 2 },
+                new WorkshopTag { WorkshopId = 1, TagId = 5 },
+                new WorkshopTag { WorkshopId = 1, TagId = 6 },
+                new WorkshopTag { WorkshopId = 1, TagId = 4 },
+                new WorkshopTag { WorkshopId = 2, TagId = 1 },
+                new WorkshopTag { WorkshopId = 2, TagId = 4 },
+                new WorkshopTag { WorkshopId = 2, TagId = 10 },
+                new WorkshopTag { WorkshopId = 3, TagId = 3 },
+                new WorkshopTag { WorkshopId = 3, TagId = 10 },
+                new WorkshopTag { WorkshopId = 3, TagId = 8 },
+                new WorkshopTag { WorkshopId = 4, TagId = 1 },
+                new WorkshopTag { WorkshopId = 4, TagId = 9 },
+                new WorkshopTag { WorkshopId = 4, TagId = 6 },
+                new WorkshopTag { WorkshopId = 5, TagId = 3 },
+                new WorkshopTag { WorkshopId = 5, TagId = 6 },
+                new WorkshopTag { WorkshopId = 5, TagId = 5 },
+                new WorkshopTag { WorkshopId = 6, TagId = 1 },
+                new WorkshopTag { WorkshopId = 6, TagId = 4 },
+                new WorkshopTag { WorkshopId = 6, TagId = 7 },
+                new WorkshopTag { WorkshopId = 7, TagId = 2 },
+                new WorkshopTag { WorkshopId = 7, TagId = 7 },
+                new WorkshopTag { WorkshopId = 7, TagId = 8 },
+                new WorkshopTag { WorkshopId = 8, TagId = 1 },
+                new WorkshopTag { WorkshopId = 8, TagId = 9 },
+                new WorkshopTag { WorkshopId = 8, TagId = 7 }
             );
         }
     }

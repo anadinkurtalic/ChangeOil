@@ -18,6 +18,8 @@ namespace ChangeOil.Services.Database
         public DbSet<FuelType> FuelTypes { get; set; }
         public DbSet<ServiceCategory> ServiceCategories { get; set; }
         public DbSet<Tag> Tags { get; set; }
+        public DbSet<Workshop> Workshops { get; set; }
+        public DbSet<WorkshopTag> WorkshopTags { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

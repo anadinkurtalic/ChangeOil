@@ -98,17 +98,25 @@ namespace ChangeOil.WebAPI.Services.AccessManager
             var secretKey = Encoding.UTF8.GetBytes(_configuration.GetRequiredValue("JWT_SECRET_KEY"));
             var durationInMinutes = int.Parse(_configuration.GetRequiredValue("JWT_DURATION_MINUTES"));
 
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimNames.Id, user.Id.ToString()),
+                new Claim(ClaimNames.FirstName, user.FirstName),
+                new Claim(ClaimNames.LastName, user.LastName),
+                new Claim(ClaimNames.Email, user.Email),
+                new Claim(ClaimNames.Role, user.Role),
+                new Claim(ClaimNames.IsActive, user.IsActive.ToString())
+            };
+
+            // Administrators see the name of their workshop in the desktop application.
+            if (!string.IsNullOrEmpty(user.WorkshopName))
+            {
+                claims.Add(new Claim(ClaimNames.WorkshopName, user.WorkshopName));
+            }
+
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(new[]
-                {
-                    new Claim(ClaimNames.Id, user.Id.ToString()),
-                    new Claim(ClaimNames.FirstName, user.FirstName),
-                    new Claim(ClaimNames.LastName, user.LastName),
-                    new Claim(ClaimNames.Email, user.Email),
-                    new Claim(ClaimNames.Role, user.Role),
-                    new Claim(ClaimNames.IsActive, user.IsActive.ToString())
-                }),
+                Subject = new ClaimsIdentity(claims),
                 Expires = DateTime.UtcNow.AddMinutes(durationInMinutes),
                 Issuer = _configuration.GetRequiredValue("JWT_ISSUER"),
                 Audience = _configuration.GetRequiredValue("JWT_AUDIENCE"),

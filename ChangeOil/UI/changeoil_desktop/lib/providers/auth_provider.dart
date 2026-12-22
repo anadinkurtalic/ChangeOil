@@ -8,8 +8,11 @@ import '../utils/api_client_exception.dart';
 import '../utils/app_config.dart';
 
 class AuthProvider extends ChangeNotifier {
-  /// The desktop application is intended for service employees.
-  static const String requiredRole = 'Admin';
+  /// Platform administrator: manages reference data and workshops.
+  static const String adminRole = 'Admin';
+
+  /// Workshop employee: manages the appointments, repairs and fleet of one workshop.
+  static const String workshopRole = 'Workshop';
 
   static String? _accesstoken;
   static Map<String, dynamic>? _accessTokenDecoded;
@@ -26,6 +29,13 @@ class AuthProvider extends ChangeNotifier {
     final claims = _accessTokenDecoded;
     return '${claims?['FirstName'] ?? ''} ${claims?['LastName'] ?? ''}'.trim();
   }
+
+  String get role => (_accessTokenDecoded?['Role'] ?? '').toString();
+
+  bool get isAdmin => role == adminRole;
+
+  /// Name of the workshop the employee works in, taken from the JWT.
+  String get workshopName => (_accessTokenDecoded?['WorkshopName'] ?? '').toString();
 
   Future<void> login(String username, String password) async {
     final uri = Uri.parse('${AppConfig.baseUrl}Access/Login');
@@ -53,9 +63,9 @@ class AuthProvider extends ChangeNotifier {
     final data = jsonDecode(response.body);
     final decoded = JwtDecoder.decode(data['accesstoken']);
 
-    if (decoded['Role'] != requiredRole) {
+    if (decoded['Role'] != adminRole && decoded['Role'] != workshopRole) {
       throw ApiClientException(
-        'This application is for workshop employees. Clients use the mobile application.',
+        'This application is for administrators and workshop employees. Clients use the mobile application.',
       );
     }
 

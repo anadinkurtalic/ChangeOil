@@ -14,5 +14,7 @@ namespace ChangeOil.Model.Responses
         public string? PhoneNumber { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public string? ProfileImageBase64 { get; set; }
+        public int? WorkshopId { get; set; }
+        public string? WorkshopName { get; set; }
     }
 }

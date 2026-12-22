@@ -58,7 +58,7 @@ namespace ChangeOil.Services
 
         protected override Task<IQueryable<User>> IncludeRelatedEntitiesAsync(UserSearch? search, IQueryable<User> query)
         {
-            return Task.FromResult<IQueryable<User>>(query.Include(u => u.UserRoles).ThenInclude(ur => ur.Role));
+            return Task.FromResult<IQueryable<User>>(query.Include(u => u.UserRoles).ThenInclude(ur => ur.Role).Include(u => u.Workshop));
         }
 
         protected override User MapInsertRequestToEntity(UserInsertRequest request)
@@ -145,6 +145,7 @@ namespace ChangeOil.Services
                 .AsNoTracking()
                 .Include(u => u.UserRoles)
                 .ThenInclude(ur => ur.Role)
+                .Include(u => u.Workshop)
                 .FirstOrDefaultAsync(u => u.Username == username);
 
             if (user == null)
@@ -163,6 +164,7 @@ namespace ChangeOil.Services
                 .AsNoTracking()
                 .Include(u => u.UserRoles)
                 .ThenInclude(ur => ur.Role)
+                .Include(u => u.Workshop)
                 .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user == null)

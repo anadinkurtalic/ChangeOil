@@ -1,10 +1,10 @@
 @ChangeOil.WebAPI_HostAddress = http://localhost:5126
 
-### Login (administrator from the desktop application)
+### Login (platform administrator from the desktop application)
 POST {{ChangeOil.WebAPI_HostAddress}}/Access/Login
 Content-Type: application/json
 
 {
-  "username": "desktop",
+  "username": "admin",
   "password": "test"
 }

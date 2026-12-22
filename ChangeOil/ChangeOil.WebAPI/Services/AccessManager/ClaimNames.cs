@@ -8,5 +8,6 @@ namespace ChangeOil.WebAPI.Services.AccessManager
         public const string Email = "Email";
         public const string Role = "Role";
         public const string IsActive = "IsActive";
+        public const string WorkshopName = "WorkshopName";
     }
 }

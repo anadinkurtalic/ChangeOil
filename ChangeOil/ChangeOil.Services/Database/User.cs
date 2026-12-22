@@ -44,6 +44,11 @@ namespace ChangeOil.Services.Database
 
         public string? ProfileImageBase64 { get; set; }
 
+        /// <summary>The workshop an administrator works in; empty for clients.</summary>
+        public int? WorkshopId { get; set; }
+
+        public Workshop? Workshop { get; set; }
+
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
