@@ -10,6 +10,7 @@ import 'providers/tag_provider.dart';
 import 'providers/vehicle_brand_provider.dart';
 import 'providers/user_provider.dart';
 import 'screens/login_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(
@@ -37,9 +38,7 @@ class ChangeOilDesktopApp extends StatelessWidget {
     return MaterialApp(
       title: 'ChangeOil - administration',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-      ),
+      theme: AppTheme.light(),
       home: const LoginScreen(),
     );
   }

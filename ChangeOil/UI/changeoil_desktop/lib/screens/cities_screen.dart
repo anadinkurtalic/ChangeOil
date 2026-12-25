@@ -123,7 +123,6 @@ class _CitiesScreenState extends State<CitiesScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Country',
                   isDense: true,
-                  border: OutlineInputBorder(),
                 ),
                 items: [
                   const DropdownMenuItem<int?>(value: null, child: Text('All countries')),
@@ -232,7 +231,6 @@ class _CityFormDialogState extends State<CityFormDialog> {
           autofocus: true,
           decoration: const InputDecoration(
             labelText: 'Name',
-            border: OutlineInputBorder(),
           ),
           onChanged: (_) => _serverErrors.clear('name'),
           validator: (value) =>
@@ -248,7 +246,6 @@ class _CityFormDialogState extends State<CityFormDialog> {
             isExpanded: true,
             decoration: const InputDecoration(
               labelText: 'Country',
-              border: OutlineInputBorder(),
             ),
             items: countries
                 .map((c) => DropdownMenuItem<int>(value: c.id, child: Text(c.name ?? '')))

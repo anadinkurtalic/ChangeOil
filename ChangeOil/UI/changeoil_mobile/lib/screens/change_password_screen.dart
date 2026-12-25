@@ -70,7 +70,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Card(
-          elevation: 4,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: FormBuilder(

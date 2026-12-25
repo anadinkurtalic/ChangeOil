@@ -154,7 +154,6 @@ class _VehicleBrandFormDialogState extends State<VehicleBrandFormDialog> {
           autofocus: true,
           decoration: const InputDecoration(
             labelText: 'Name',
-            border: OutlineInputBorder(),
           ),
           onChanged: (_) => _serverErrors.clear('name'),
           validator: (value) =>

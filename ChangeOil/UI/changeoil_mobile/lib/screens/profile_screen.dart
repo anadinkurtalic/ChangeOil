@@ -136,7 +136,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 26),
       child: Card(
-        elevation: 4,
         child: Column(
           children: [
             ListTile(

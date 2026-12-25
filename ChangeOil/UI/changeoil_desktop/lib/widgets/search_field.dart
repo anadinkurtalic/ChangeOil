@@ -23,7 +23,6 @@ class SearchField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           isDense: true,
-          border: const OutlineInputBorder(),
           suffixIcon: IconButton(
             tooltip: 'Search',
             icon: const Icon(Icons.search),

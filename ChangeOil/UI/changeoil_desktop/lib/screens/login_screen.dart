@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../layouts/master_screen.dart';
 import '../providers/auth_provider.dart';
+import '../theme/app_theme.dart';
 import '../utils/api_client_exception.dart';
+import '../widgets/app_logo.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -65,38 +67,27 @@ class _LoginScreenState extends State<LoginScreen> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: Card(
-            elevation: 4,
             child: Padding(
-              padding: const EdgeInsets.all(32),
+              padding: const EdgeInsets.all(40),
               child: Form(
                 key: _formKey,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(
-                      Icons.build_circle,
-                      size: 72,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'ChangeOil',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
+                    const Center(child: AppLogo(size: 48)),
+                    const SizedBox(height: 12),
                     Text(
                       'Sign in for administrators and workshop employees',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
                     TextFormField(
                       controller: _usernameController,
                       decoration: const InputDecoration(
                         labelText: 'Username',
                         prefixIcon: Icon(Icons.person_outline),
-                        border: OutlineInputBorder(),
                       ),
                       validator: (value) =>
                           value == null || value.trim().isEmpty
@@ -111,7 +102,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Password',
                         prefixIcon: Icon(Icons.lock_outline),
-                        border: OutlineInputBorder(),
                       ),
                       validator: (value) => value == null || value.isEmpty
                           ? 'Enter your password.'

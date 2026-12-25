@@ -84,7 +84,6 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
-          elevation: 4,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: FormBuilder(
