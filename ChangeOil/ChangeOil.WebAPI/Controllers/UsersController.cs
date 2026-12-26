@@ -3,6 +3,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services;
+using ChangeOil.Services.Resources;
 using ChangeOil.WebAPI.Filters;
 using Microsoft.AspNetCore.Mvc;
 
@@ -70,7 +71,7 @@ public class UsersController : BaseCRUDController<UserResponse, UserSearch, User
         }
 
         await _service.ChangePasswordAsync(request);
-        return Ok(new { message = "Password changed successfully." });
+        return Ok(new { message = Messages.PasswordChanged });
     }
 
     private bool IsAdminOrOwner(int userId)

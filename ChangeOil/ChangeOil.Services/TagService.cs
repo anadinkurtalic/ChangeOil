@@ -4,6 +4,7 @@ using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
 using ChangeOil.Services.Localization;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +53,7 @@ namespace ChangeOil.Services
         {
             if (await _dbContext.WorkshopTags.AnyAsync(wt => wt.TagId == entity.Id))
             {
-                throw new ClientException($"Tag '{LocalizedText.Pick(entity.NameEn, entity.NameBs)}' cannot be deleted because workshops use it.");
+                throw new ClientException(Messages.TagInUse(LocalizedText.Pick(entity.NameEn, entity.NameBs)));
             }
         }
 
@@ -62,12 +63,12 @@ namespace ChangeOil.Services
 
             if (await _dbContext.Tags.AnyAsync(x => x.NameEn == nameEn && x.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(TagInsertRequest.NameEn), $"Tag '{nameEn}' already exists."));
+                failures.Add(new ValidationFailure(nameof(TagInsertRequest.NameEn), Messages.TagAlreadyExists(nameEn)));
             }
 
             if (await _dbContext.Tags.AnyAsync(x => x.NameBs == nameBs && x.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(TagInsertRequest.NameBs), $"Tag '{nameBs}' already exists."));
+                failures.Add(new ValidationFailure(nameof(TagInsertRequest.NameBs), Messages.TagAlreadyExists(nameBs)));
             }
 
             if (failures.Count > 0)

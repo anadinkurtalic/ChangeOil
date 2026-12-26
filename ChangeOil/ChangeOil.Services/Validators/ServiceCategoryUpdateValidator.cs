@@ -1,4 +1,5 @@
 using ChangeOil.Model.Requests;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 
 namespace ChangeOil.Services.Validators
@@ -7,11 +8,8 @@ namespace ChangeOil.Services.Validators
     {
         public ServiceCategoryUpdateValidator()
         {
-            RuleFor(x => x.NameEn).ValidReferenceName(
-                ReferenceDataRules.EnglishName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Air conditioning");
-
-            RuleFor(x => x.NameBs).ValidReferenceName(
-                ReferenceDataRules.BosnianName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Klima uređaj");
+            RuleFor(x => x.NameEn).ValidReferenceName(() => Messages.FieldNameEn, "Air conditioning");
+            RuleFor(x => x.NameBs).ValidReferenceName(() => Messages.FieldNameBs, "Klima uređaj");
         }
     }
 }

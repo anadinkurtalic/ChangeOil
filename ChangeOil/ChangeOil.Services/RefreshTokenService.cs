@@ -1,5 +1,6 @@
 using ChangeOil.Model.Exceptions;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChangeOil.Services
@@ -19,7 +20,7 @@ namespace ChangeOil.Services
 
             if (token == null)
             {
-                throw new ClientException("Session not found. Please sign in again.");
+                throw new ClientException(Messages.SessionNotFound);
             }
 
             return token;

@@ -1,4 +1,5 @@
 using ChangeOil.Model.Requests;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 
 namespace ChangeOil.Services.Validators
@@ -11,25 +12,25 @@ namespace ChangeOil.Services.Validators
         public UserUpdateValidator()
         {
             RuleFor(x => x.FirstName)
-                .NotEmpty().WithMessage("First name is required.")
-                .MaximumLength(50).WithMessage("First name can be at most 50 characters long.");
+                .NotEmpty().WithMessage(_ => Messages.Required(Messages.FieldFirstName))
+                .MaximumLength(50).WithMessage(_ => Messages.MaxLength(Messages.FieldFirstName, 50));
 
             RuleFor(x => x.LastName)
-                .NotEmpty().WithMessage("Last name is required.")
-                .MaximumLength(50).WithMessage("Last name can be at most 50 characters long.");
+                .NotEmpty().WithMessage(_ => Messages.Required(Messages.FieldLastName))
+                .MaximumLength(50).WithMessage(_ => Messages.MaxLength(Messages.FieldLastName, 50));
 
             RuleFor(x => x.Email)
-                .NotEmpty().WithMessage("Email is required.")
-                .EmailAddress().WithMessage("Enter a valid email address, e.g. name@domain.com.")
-                .MaximumLength(100).WithMessage("Email can be at most 100 characters long.");
+                .NotEmpty().WithMessage(_ => Messages.Required(Messages.FieldEmail))
+                .EmailAddress().WithMessage(_ => Messages.InvalidEmail)
+                .MaximumLength(100).WithMessage(_ => Messages.MaxLength(Messages.FieldEmail, 100));
 
             RuleFor(x => x.Username)
-                .NotEmpty().WithMessage("Username is required.")
-                .MinimumLength(3).WithMessage("Username must be at least 3 characters long.")
-                .MaximumLength(100).WithMessage("Username can be at most 100 characters long.");
+                .NotEmpty().WithMessage(_ => Messages.Required(Messages.FieldUsername))
+                .MinimumLength(3).WithMessage(_ => Messages.MinLength(Messages.FieldUsername, 3))
+                .MaximumLength(100).WithMessage(_ => Messages.MaxLength(Messages.FieldUsername, 100));
 
             RuleFor(x => x.PhoneNumber)
-                .Matches(UserValidationPatterns.PhoneNumber).WithMessage(UserValidationPatterns.PhoneNumberMessage)
+                .Matches(UserValidationPatterns.PhoneNumber).WithMessage(_ => Messages.InvalidPhone)
                 .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber));
         }
     }

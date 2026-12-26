@@ -8,6 +8,7 @@ using ChangeOil.Model.Access;
 using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Responses;
 using ChangeOil.Services;
+using ChangeOil.Services.Resources;
 using ChangeOil.Services.Database;
 using Microsoft.IdentityModel.Tokens;
 
@@ -37,12 +38,12 @@ namespace ChangeOil.WebAPI.Services.AccessManager
             // The same message for an unknown username and a wrong password, so existing users are not revealed.
             if (user == null || !_cryptoService.Verify(user.PasswordHash, user.PasswordSalt, request.Password))
             {
-                throw new ClientException("Wrong username or password.");
+                throw new ClientException(Messages.WrongCredentials);
             }
 
             if (!user.IsActive)
             {
-                throw new ClientException("The user account is deactivated.");
+                throw new ClientException(Messages.AccountDeactivated);
             }
 
             return await CreateTokensAsync(user);
@@ -52,22 +53,22 @@ namespace ChangeOil.WebAPI.Services.AccessManager
         {
             if (string.IsNullOrEmpty(request.RefreshToken))
             {
-                throw new ClientException("Refresh token is required.");
+                throw new ClientException(Messages.RefreshTokenRequired);
             }
 
             var refreshToken = await _refreshTokenService.GetStoredTokenAsync(request.RefreshToken);
 
             if (refreshToken.ExpiresAt < DateTime.UtcNow)
             {
-                throw new ClientException("Your session has expired. Please sign in again.");
+                throw new ClientException(Messages.SessionExpired);
             }
 
             var user = await _userService.GetWithRoleByIdAsync(refreshToken.UserId)
-                ?? throw new ClientException("User not found.");
+                ?? throw new ClientException(Messages.UserNotFound);
 
             if (!user.IsActive)
             {
-                throw new ClientException("The user account is deactivated.");
+                throw new ClientException(Messages.AccountDeactivated);
             }
 
             await _refreshTokenService.DeleteAllUserRefreshTokensAsync(user.Id);

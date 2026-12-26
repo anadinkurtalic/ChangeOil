@@ -1,6 +1,7 @@
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Dynamic.Core;
 
@@ -80,7 +81,7 @@ namespace ChangeOil.Services
             var entity = await query.FirstOrDefaultAsync(e => EF.Property<int>(e, "Id") == id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"{typeof(TEntity).Name} with Id {id} was not found.");
+                throw new KeyNotFoundException(Messages.RecordNotFound(id));
             }
 
             return _mapper.Map<TResponse>(entity);

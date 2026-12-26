@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Required" xml:space="preserve">
+    <value>Polje '{0}' je obavezno.</value>
+  </data>
+  <data name="MinLength" xml:space="preserve">
+    <value>Polje '{0}' mora imati najmanje {1} znaka.</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>Polje '{0}' može imati najviše {1} znakova.</value>
+  </data>
+  <data name="LettersOnly" xml:space="preserve">
+    <value>Polje '{0}' smije sadržavati samo slova, razmake i crtice, npr. {1}.</value>
+  </data>
+  <data name="LettersAndDigits" xml:space="preserve">
+    <value>Polje '{0}' smije sadržavati samo slova, cifre, razmake i crtice, npr. {1}.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Unesite ispravnu email adresu, npr. ime@domena.ba.</value>
+  </data>
+  <data name="InvalidPhone" xml:space="preserve">
+    <value>Unesite ispravan broj telefona, npr. +387 61 123 456 ili 061/123-456.</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>Odaberite državu.</value>
+  </data>
+  <data name="FieldFirstName" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="FieldLastName" xml:space="preserve">
+    <value>Prezime</value>
+  </data>
+  <data name="FieldEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="FieldUsername" xml:space="preserve">
+    <value>Korisničko ime</value>
+  </data>
+  <data name="FieldPassword" xml:space="preserve">
+    <value>Lozinka</value>
+  </data>
+  <data name="FieldCityName" xml:space="preserve">
+    <value>Naziv grada</value>
+  </data>
+  <data name="FieldVehicleBrandName" xml:space="preserve">
+    <value>Naziv marke</value>
+  </data>
+  <data name="FieldNameEn" xml:space="preserve">
+    <value>Naziv (engleski)</value>
+  </data>
+  <data name="FieldNameBs" xml:space="preserve">
+    <value>Naziv (bosanski)</value>
+  </data>
+  <data name="RecordNotFound" xml:space="preserve">
+    <value>Zapis s Id-em {0} nije pronađen.</value>
+  </data>
+  <data name="UserNotFoundById" xml:space="preserve">
+    <value>Korisnik s Id-em {0} nije pronađen.</value>
+  </data>
+  <data name="SelectedCountryNotFound" xml:space="preserve">
+    <value>Odabrana država ne postoji.</value>
+  </data>
+  <data name="CityAlreadyExists" xml:space="preserve">
+    <value>Grad '{0}' već postoji u odabranoj državi.</value>
+  </data>
+  <data name="CityInUse" xml:space="preserve">
+    <value>Grad '{0}' nije moguće obrisati jer se u njemu nalaze servisi.</value>
+  </data>
+  <data name="CountryAlreadyExists" xml:space="preserve">
+    <value>Država '{0}' već postoji.</value>
+  </data>
+  <data name="CountryInUse" xml:space="preserve">
+    <value>Državu '{0}' nije moguće obrisati jer joj pripadaju gradovi. Prvo obrišite ili premjestite te gradove.</value>
+  </data>
+  <data name="VehicleBrandAlreadyExists" xml:space="preserve">
+    <value>Marka vozila '{0}' već postoji.</value>
+  </data>
+  <data name="FuelTypeAlreadyExists" xml:space="preserve">
+    <value>Vrsta goriva '{0}' već postoji.</value>
+  </data>
+  <data name="ServiceCategoryAlreadyExists" xml:space="preserve">
+    <value>Kategorija usluge '{0}' već postoji.</value>
+  </data>
+  <data name="TagAlreadyExists" xml:space="preserve">
+    <value>Oznaka '{0}' već postoji.</value>
+  </data>
+  <data name="TagInUse" xml:space="preserve">
+    <value>Oznaku '{0}' nije moguće obrisati jer je koriste servisi.</value>
+  </data>
+  <data name="EmailInUse" xml:space="preserve">
+    <value>Email adresa '{0}' je već u upotrebi.</value>
+  </data>
+  <data name="UsernameTaken" xml:space="preserve">
+    <value>Korisničko ime '{0}' je već zauzeto.</value>
+  </data>
+  <data name="CurrentPasswordIncorrect" xml:space="preserve">
+    <value>Trenutna lozinka nije ispravna.</value>
+  </data>
+  <data name="PasswordConfirmationMismatch" xml:space="preserve">
+    <value>Potvrda lozinke se ne podudara s novom lozinkom.</value>
+  </data>
+  <data name="NewPasswordTooShort" xml:space="preserve">
+    <value>Nova lozinka mora imati najmanje 6 znakova.</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>Lozinka je uspješno promijenjena.</value>
+  </data>
+  <data name="WrongCredentials" xml:space="preserve">
+    <value>Pogrešno korisničko ime ili lozinka.</value>
+  </data>
+  <data name="AccountDeactivated" xml:space="preserve">
+    <value>Korisnički račun je deaktiviran.</value>
+  </data>
+  <data name="RefreshTokenRequired" xml:space="preserve">
+    <value>Refresh token je obavezan.</value>
+  </data>
+  <data name="SessionNotFound" xml:space="preserve">
+    <value>Sesija nije pronađena. Prijavite se ponovo.</value>
+  </data>
+  <data name="SessionExpired" xml:space="preserve">
+    <value>Vaša sesija je istekla. Prijavite se ponovo.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Korisnik nije pronađen.</value>
+  </data>
+  <data name="RegistrationSuccessful" xml:space="preserve">
+    <value>Registracija je uspješna. Sada se možete prijaviti.</value>
+  </data>
+  <data name="WelcomeEmailSubject" xml:space="preserve">
+    <value>Dobro došli u ChangeOil</value>
+  </data>
+  <data name="WelcomeEmailBody" xml:space="preserve">
+    <value>Poštovani/a {0}, vaš korisnički račun je uspješno kreiran. Sada možete zakazivati termine u servisima i pratiti status popravke vašeg vozila.</value>
+  </data>
+  <data name="ServerError" xml:space="preserve">
+    <value>Došlo je do greške na serveru. Pokušajte ponovo kasnije.</value>
+  </data>
+  <data name="RequestNotProcessed" xml:space="preserve">
+    <value>Zahtjev nije moguće obraditi.</value>
+  </data>
+</root>

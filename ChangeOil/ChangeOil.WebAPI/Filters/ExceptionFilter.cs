@@ -1,5 +1,6 @@
 using System.Net;
 using ChangeOil.Model.Exceptions;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -45,7 +46,7 @@ namespace ChangeOil.WebAPI.Filters
             }
             else
             {
-                context.ModelState.AddModelError("serverError", "A server error occurred. Please try again later.");
+                context.ModelState.AddModelError("serverError", Messages.ServerError);
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 _logger.LogError(context.Exception, "Unhandled exception.");
             }
@@ -59,7 +60,7 @@ namespace ChangeOil.WebAPI.Filters
             var message = errors.Values
                 .SelectMany(v => v)
                 .FirstOrDefault(m => !string.IsNullOrWhiteSpace(m))
-                ?? "The request could not be processed.";
+                ?? Messages.RequestNotProcessed;
 
             context.Result = new JsonResult(new { message, errors })
             {

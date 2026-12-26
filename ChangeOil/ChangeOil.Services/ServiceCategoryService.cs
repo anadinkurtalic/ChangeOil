@@ -3,6 +3,7 @@ using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
 using ChangeOil.Services.Localization;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -53,12 +54,12 @@ namespace ChangeOil.Services
 
             if (await _dbContext.ServiceCategories.AnyAsync(x => x.NameEn == nameEn && x.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameEn), $"Service category '{nameEn}' already exists."));
+                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameEn), Messages.ServiceCategoryAlreadyExists(nameEn)));
             }
 
             if (await _dbContext.ServiceCategories.AnyAsync(x => x.NameBs == nameBs && x.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameBs), $"Service category '{nameBs}' already exists."));
+                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameBs), Messages.ServiceCategoryAlreadyExists(nameBs)));
             }
 
             if (failures.Count > 0)

@@ -4,6 +4,7 @@ using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
 using ChangeOil.Services.Localization;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -52,8 +53,7 @@ namespace ChangeOil.Services
         {
             if (await _dbContext.Cities.AnyAsync(c => c.CountryId == entity.Id))
             {
-                throw new ClientException(
-                    $"Country '{LocalizedText.Pick(entity.NameEn, entity.NameBs)}' cannot be deleted because it still has cities. Delete or move those cities first.");
+                throw new ClientException(Messages.CountryInUse(LocalizedText.Pick(entity.NameEn, entity.NameBs)));
             }
         }
 
@@ -63,12 +63,12 @@ namespace ChangeOil.Services
 
             if (await _dbContext.Countries.AnyAsync(c => c.NameEn == nameEn && c.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(CountryInsertRequest.NameEn), $"Country '{nameEn}' already exists."));
+                failures.Add(new ValidationFailure(nameof(CountryInsertRequest.NameEn), Messages.CountryAlreadyExists(nameEn)));
             }
 
             if (await _dbContext.Countries.AnyAsync(c => c.NameBs == nameBs && c.Id != currentId))
             {
-                failures.Add(new ValidationFailure(nameof(CountryInsertRequest.NameBs), $"Country '{nameBs}' already exists."));
+                failures.Add(new ValidationFailure(nameof(CountryInsertRequest.NameBs), Messages.CountryAlreadyExists(nameBs)));
             }
 
             if (failures.Count > 0)

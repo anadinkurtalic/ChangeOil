@@ -2,6 +2,7 @@ using ChangeOil.Model.Access;
 using ChangeOil.Model.Messages;
 using ChangeOil.Model.Requests;
 using ChangeOil.Services;
+using ChangeOil.Services.Resources;
 using ChangeOil.WebAPI.Services.AccessManager;
 using ChangeOil.WebAPI.Services.Messaging;
 using Microsoft.AspNetCore.Mvc;
@@ -54,9 +55,8 @@ namespace ChangeOil.WebAPI.Controllers
                 await _messagePublisher.PublishEmailAsync(new EmailMessage
                 {
                     To = user.Email,
-                    Subject = "Welcome to ChangeOil",
-                    Body = $"Dear {user.FirstName}, your account has been created successfully. " +
-                           "You can now book appointments at workshops and follow the repair status of your vehicle."
+                    Subject = Messages.WelcomeEmailSubject,
+                    Body = Messages.WelcomeEmailBody(user.FirstName)
                 });
             }
             catch (Exception ex)
@@ -65,7 +65,7 @@ namespace ChangeOil.WebAPI.Controllers
                 _logger.LogWarning(ex, "The welcome message for user {Username} was not published to RabbitMQ.", user.Username);
             }
 
-            return Ok(new { message = "Registration was successful. You can now sign in." });
+            return Ok(new { message = Messages.RegistrationSuccessful });
         }
     }
 }

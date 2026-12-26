@@ -1,4 +1,5 @@
 using ChangeOil.Model.Requests;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 
 namespace ChangeOil.Services.Validators
@@ -7,11 +8,8 @@ namespace ChangeOil.Services.Validators
     {
         public TagInsertValidator()
         {
-            RuleFor(x => x.NameEn).ValidReferenceName(
-                ReferenceDataRules.EnglishName, ReferenceDataPatterns.BrandName, "letters, digits, spaces and dashes", "VW Group specialist");
-
-            RuleFor(x => x.NameBs).ValidReferenceName(
-                ReferenceDataRules.BosnianName, ReferenceDataPatterns.BrandName, "letters, digits, spaces and dashes", "Specijalist za VW grupu");
+            RuleFor(x => x.NameEn).ValidReferenceName(() => Messages.FieldNameEn, "VW Group specialist", allowDigits: true);
+            RuleFor(x => x.NameBs).ValidReferenceName(() => Messages.FieldNameBs, "Specijalist za VW grupu", allowDigits: true);
         }
     }
 }

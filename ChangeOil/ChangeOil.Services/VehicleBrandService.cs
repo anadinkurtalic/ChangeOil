@@ -2,6 +2,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -48,7 +49,7 @@ namespace ChangeOil.Services
             {
                 throw new ValidationException(new[]
                 {
-                    new ValidationFailure(nameof(VehicleBrandInsertRequest.Name), $"Vehicle brand '{name}' already exists.")
+                    new ValidationFailure(nameof(VehicleBrandInsertRequest.Name), Messages.VehicleBrandAlreadyExists(name))
                 });
             }
         }

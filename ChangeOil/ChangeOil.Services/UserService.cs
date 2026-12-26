@@ -5,6 +5,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
@@ -77,12 +78,12 @@ namespace ChangeOil.Services
 
             if (await _dbContext.Users.AnyAsync(u => u.Email == request.Email))
             {
-                throw new ClientException($"Email address '{request.Email}' is already in use.");
+                throw new ClientException(Messages.EmailInUse(request.Email));
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Username == request.Username))
             {
-                throw new ClientException($"Username '{request.Username}' is already taken.");
+                throw new ClientException(Messages.UsernameTaken(request.Username));
             }
 
             var clientRole = await _dbContext.Roles.FirstAsync(r => r.Name == RoleNames.Client);
@@ -106,17 +107,17 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Users.FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"User with Id {id} was not found.");
+                throw new KeyNotFoundException(Messages.UserNotFoundById(id));
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Email == request.Email && u.Id != id))
             {
-                throw new ClientException($"Email address '{request.Email}' is already in use.");
+                throw new ClientException(Messages.EmailInUse(request.Email));
             }
 
             if (await _dbContext.Users.AnyAsync(u => u.Username == request.Username && u.Id != id))
             {
-                throw new ClientException($"Username '{request.Username}' is already taken.");
+                throw new ClientException(Messages.UsernameTaken(request.Username));
             }
 
             MapUpdateRequestToEntity(request, entity);
@@ -132,7 +133,7 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Users.FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"User with Id {id} was not found.");
+                throw new KeyNotFoundException(Messages.UserNotFoundById(id));
             }
 
             _dbContext.Users.Remove(entity);
@@ -180,27 +181,27 @@ namespace ChangeOil.Services
         public override async Task<UserResponse> GetByIdAsync(int id)
         {
             return await GetWithRoleByIdAsync(id)
-                ?? throw new KeyNotFoundException($"User with Id {id} was not found.");
+                ?? throw new KeyNotFoundException(Messages.UserNotFoundById(id));
         }
 
         public async Task ChangePasswordAsync(UserPasswordChangeRequest request)
         {
             var user = await _dbContext.Users.FindAsync(request.Id)
-                ?? throw new KeyNotFoundException($"User with Id {request.Id} was not found.");
+                ?? throw new KeyNotFoundException(Messages.UserNotFoundById(request.Id));
 
             if (!_cryptoService.Verify(user.PasswordHash, user.PasswordSalt, request.Password))
             {
-                throw new ClientException("The current password is incorrect.");
+                throw new ClientException(Messages.CurrentPasswordIncorrect);
             }
 
             if (request.NewPassword != request.ConfirmNewPassword)
             {
-                throw new ClientException("The password confirmation does not match the new password.");
+                throw new ClientException(Messages.PasswordConfirmationMismatch);
             }
 
             if (request.NewPassword.Length < 6)
             {
-                throw new ClientException("The new password must be at least 6 characters long.");
+                throw new ClientException(Messages.NewPasswordTooShort);
             }
 
             user.PasswordSalt = _cryptoService.GenerateSalt();

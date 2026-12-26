@@ -1,28 +1,28 @@
+using ChangeOil.Services.Resources;
 using FluentValidation;
 
 namespace ChangeOil.Services.Validators
 {
     /// <summary>
-    /// Shared rules for the English and Bosnian names of translated reference data (countries, fuel types,
-    /// service categories, tags).
+    /// Shared rules for names of reference data. Messages are created when the request is validated,
+    /// so they are in the language of that request.
     /// </summary>
     internal static class ReferenceDataRules
     {
-        public const string EnglishName = "Name (English)";
-        public const string BosnianName = "Name (Bosnian)";
-
         public static IRuleBuilderOptions<T, string> ValidReferenceName<T>(
             this IRuleBuilder<T, string> rule,
-            string fieldName,
-            string pattern,
-            string allowedCharacters,
-            string example)
+            Func<string> fieldName,
+            string example,
+            bool allowDigits = false)
         {
             return rule
-                .NotEmpty().WithMessage($"{fieldName} is required.")
-                .MinimumLength(2).WithMessage($"{fieldName} must be at least 2 characters long.")
-                .MaximumLength(100).WithMessage($"{fieldName} can be at most 100 characters long.")
-                .Matches(pattern).WithMessage($"{fieldName} can only contain {allowedCharacters}, e.g. {example}.");
+                .NotEmpty().WithMessage(_ => Messages.Required(fieldName()))
+                .MinimumLength(2).WithMessage(_ => Messages.MinLength(fieldName(), 2))
+                .MaximumLength(100).WithMessage(_ => Messages.MaxLength(fieldName(), 100))
+                .Matches(allowDigits ? ReferenceDataPatterns.BrandName : ReferenceDataPatterns.Name)
+                .WithMessage(_ => allowDigits
+                    ? Messages.LettersAndDigits(fieldName(), example)
+                    : Messages.LettersOnly(fieldName(), example));
         }
     }
 }

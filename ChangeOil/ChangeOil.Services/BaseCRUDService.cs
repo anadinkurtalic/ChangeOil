@@ -1,5 +1,6 @@
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 
 namespace ChangeOil.Services
@@ -92,7 +93,7 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Set<TEntity>().FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"{typeof(TEntity).Name} with Id {id} was not found.");
+                throw new KeyNotFoundException(Messages.RecordNotFound(id));
             }
 
             await BeforeUpdateAsync(request, entity);
@@ -114,7 +115,7 @@ namespace ChangeOil.Services
             var entity = await _dbContext.Set<TEntity>().FindAsync(id);
             if (entity == null)
             {
-                throw new KeyNotFoundException($"{typeof(TEntity).Name} with Id {id} was not found.");
+                throw new KeyNotFoundException(Messages.RecordNotFound(id));
             }
 
             await BeforeDeleteAsync(entity);

@@ -3,6 +3,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -59,7 +60,7 @@ namespace ChangeOil.Services
         {
             if (await _dbContext.Workshops.AnyAsync(w => w.CityId == entity.Id))
             {
-                throw new ClientException($"City '{entity.Name}' cannot be deleted because workshops are located in it.");
+                throw new ClientException(Messages.CityInUse(entity.Name));
             }
         }
 
@@ -69,7 +70,7 @@ namespace ChangeOil.Services
             {
                 throw new ValidationException(new[]
                 {
-                    new ValidationFailure(nameof(CityInsertRequest.CountryId), "The selected country does not exist.")
+                    new ValidationFailure(nameof(CityInsertRequest.CountryId), Messages.SelectedCountryNotFound)
                 });
             }
         }
@@ -80,7 +81,7 @@ namespace ChangeOil.Services
             {
                 throw new ValidationException(new[]
                 {
-                    new ValidationFailure(nameof(CityInsertRequest.Name), $"City '{name}' already exists in the selected country.")
+                    new ValidationFailure(nameof(CityInsertRequest.Name), Messages.CityAlreadyExists(name))
                 });
             }
         }
