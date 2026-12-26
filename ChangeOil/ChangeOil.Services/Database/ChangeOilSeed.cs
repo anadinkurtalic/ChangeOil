@@ -207,11 +207,11 @@ namespace ChangeOil.Services.Database
         private void SeedCountries(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Country>().HasData(
-                new Country { Id = 1, Name = "Bosnia and Herzegovina" },
-                new Country { Id = 2, Name = "Croatia" },
-                new Country { Id = 3, Name = "Serbia" },
-                new Country { Id = 4, Name = "Montenegro" },
-                new Country { Id = 5, Name = "Slovenia" }
+                new Country { Id = 1, NameEn = "Bosnia and Herzegovina", NameBs = "Bosna i Hercegovina" },
+                new Country { Id = 2, NameEn = "Croatia", NameBs = "Hrvatska" },
+                new Country { Id = 3, NameEn = "Serbia", NameBs = "Srbija" },
+                new Country { Id = 4, NameEn = "Montenegro", NameBs = "Crna Gora" },
+                new Country { Id = 5, NameEn = "Slovenia", NameBs = "Slovenija" }
             );
         }
 
@@ -269,44 +269,44 @@ namespace ChangeOil.Services.Database
         private void SeedFuelTypes(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<FuelType>().HasData(
-                new FuelType { Id = 1, Name = "Petrol" },
-                new FuelType { Id = 2, Name = "Diesel" },
-                new FuelType { Id = 3, Name = "LPG" },
-                new FuelType { Id = 4, Name = "Hybrid" },
-                new FuelType { Id = 5, Name = "Plug-in hybrid" },
-                new FuelType { Id = 6, Name = "Electric" }
+                new FuelType { Id = 1, NameEn = "Petrol", NameBs = "Benzin" },
+                new FuelType { Id = 2, NameEn = "Diesel", NameBs = "Dizel" },
+                new FuelType { Id = 3, NameEn = "LPG", NameBs = "Autoplin" },
+                new FuelType { Id = 4, NameEn = "Hybrid", NameBs = "Hibrid" },
+                new FuelType { Id = 5, NameEn = "Plug-in hybrid", NameBs = "Plug-in hibrid" },
+                new FuelType { Id = 6, NameEn = "Electric", NameBs = "Električni" }
             );
         }
 
         private void SeedServiceCategories(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ServiceCategory>().HasData(
-                new ServiceCategory { Id = 1, Name = "Oil change" },
-                new ServiceCategory { Id = 2, Name = "Minor service" },
-                new ServiceCategory { Id = 3, Name = "Major service" },
-                new ServiceCategory { Id = 4, Name = "Brakes" },
-                new ServiceCategory { Id = 5, Name = "Tyres" },
-                new ServiceCategory { Id = 6, Name = "Diagnostics" },
-                new ServiceCategory { Id = 7, Name = "Air conditioning" },
-                new ServiceCategory { Id = 8, Name = "Suspension" },
-                new ServiceCategory { Id = 9, Name = "Electrical system" },
-                new ServiceCategory { Id = 10, Name = "Bodywork" }
+                new ServiceCategory { Id = 1, NameEn = "Oil change", NameBs = "Zamjena ulja" },
+                new ServiceCategory { Id = 2, NameEn = "Minor service", NameBs = "Mali servis" },
+                new ServiceCategory { Id = 3, NameEn = "Major service", NameBs = "Veliki servis" },
+                new ServiceCategory { Id = 4, NameEn = "Brakes", NameBs = "Kočnice" },
+                new ServiceCategory { Id = 5, NameEn = "Tyres", NameBs = "Gume" },
+                new ServiceCategory { Id = 6, NameEn = "Diagnostics", NameBs = "Dijagnostika" },
+                new ServiceCategory { Id = 7, NameEn = "Air conditioning", NameBs = "Klima uređaj" },
+                new ServiceCategory { Id = 8, NameEn = "Suspension", NameBs = "Ovjes" },
+                new ServiceCategory { Id = 9, NameEn = "Electrical system", NameBs = "Elektrika" },
+                new ServiceCategory { Id = 10, NameEn = "Bodywork", NameBs = "Limarija" }
             );
         }
 
         private void SeedTags(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Tag>().HasData(
-                new Tag { Id = 1, Name = "Budget" },
-                new Tag { Id = 2, Name = "Mid-range" },
-                new Tag { Id = 3, Name = "Premium" },
-                new Tag { Id = 4, Name = "Quick service" },
-                new Tag { Id = 5, Name = "VW Group specialist" },
-                new Tag { Id = 6, Name = "German cars" },
-                new Tag { Id = 7, Name = "French cars" },
-                new Tag { Id = 8, Name = "Japanese and Korean cars" },
-                new Tag { Id = 9, Name = "Diesel specialist" },
-                new Tag { Id = 10, Name = "Hybrid and electric" }
+                new Tag { Id = 1, NameEn = "Budget", NameBs = "Povoljno" },
+                new Tag { Id = 2, NameEn = "Mid-range", NameBs = "Srednji rang" },
+                new Tag { Id = 3, NameEn = "Premium", NameBs = "Premium" },
+                new Tag { Id = 4, NameEn = "Quick service", NameBs = "Brza usluga" },
+                new Tag { Id = 5, NameEn = "VW Group specialist", NameBs = "Specijalist za VW grupu" },
+                new Tag { Id = 6, NameEn = "German cars", NameBs = "Njemačka vozila" },
+                new Tag { Id = 7, NameEn = "French cars", NameBs = "Francuska vozila" },
+                new Tag { Id = 8, NameEn = "Japanese and Korean cars", NameBs = "Japanska i korejska vozila" },
+                new Tag { Id = 9, NameEn = "Diesel specialist", NameBs = "Specijalist za dizel motore" },
+                new Tag { Id = 10, NameEn = "Hybrid and electric", NameBs = "Hibridna i električna vozila" }
             );
         }
 

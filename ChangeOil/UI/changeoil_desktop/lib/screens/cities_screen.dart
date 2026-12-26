@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/city.dart';
 import '../models/country.dart';
@@ -35,11 +36,23 @@ class _CitiesScreenState extends State<CitiesScreen> {
   List<Country> _countries = [];
   int? _countryId;
 
+  Locale? _locale;
+
   @override
   void initState() {
     super.initState();
     _provider = context.read<CityProvider>();
-    _loadCountryFilter();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Country names are translated by the API, so the filter is loaded again when the language changes.
+    final locale = Localizations.localeOf(context);
+    if (_locale != locale) {
+      _locale = locale;
+      _loadCountryFilter();
+    }
   }
 
   @override
@@ -82,36 +95,38 @@ class _CitiesScreenState extends State<CitiesScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
     showSuccessMessage(
       context,
-      city == null
-          ? "City '${saved.name}' added successfully."
-          : "City '${saved.name}' updated successfully.",
+      city == null ? l10n.cityAdded(saved.name ?? '') : l10n.cityUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(City city) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(city.id!);
-    return "City '${city.name}' deleted successfully.";
+    return l10n.cityDeleted(city.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Cities',
+      title: l10n.cityListTitle,
       child: PagedListView<City>(
         key: _listKey,
         fetch: _fetch,
         columns: [
-          ListColumn('Name', (c) => Text(c.name ?? '')),
-          ListColumn('Country', (c) => Text(c.countryName ?? '')),
+          ListColumn(l10n.name, (c) => Text(c.name ?? '')),
+          ListColumn(l10n.country, (c) => Text(c.countryName ?? '')),
         ],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
             const SizedBox(width: 16),
@@ -120,12 +135,12 @@ class _CitiesScreenState extends State<CitiesScreen> {
               child: DropdownButtonFormField<int?>(
                 initialValue: _countryId,
                 isExpanded: true,
-                decoration: const InputDecoration(
-                  labelText: 'Country',
+                decoration: InputDecoration(
+                  labelText: l10n.country,
                   isDense: true,
                 ),
                 items: [
-                  const DropdownMenuItem<int?>(value: null, child: Text('All countries')),
+                  DropdownMenuItem<int?>(value: null, child: Text(l10n.allCountries)),
                   ..._countries.map(
                     (c) => DropdownMenuItem<int?>(value: c.id, child: Text(c.name ?? '')),
                   ),
@@ -138,11 +153,11 @@ class _CitiesScreenState extends State<CitiesScreen> {
             ),
           ],
         ),
-        addLabel: 'Add city',
+        addLabel: l10n.cityAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete city '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.cityDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -219,9 +234,10 @@ class _CityFormDialogState extends State<CityFormDialog> {
   @override
   Widget build(BuildContext context) {
     final countries = _countries;
+    final l10n = AppLocalizations.of(context);
 
     return FormDialog<City>(
-      title: widget.city == null ? 'Add city' : 'Edit city',
+      title: widget.city == null ? l10n.cityAdd : l10n.cityEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
@@ -229,12 +245,15 @@ class _CityFormDialogState extends State<CityFormDialog> {
         TextFormField(
           controller: _nameController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
+          decoration: InputDecoration(labelText: l10n.name),
           onChanged: (_) => _serverErrors.clear('name'),
           validator: (value) =>
-              Validators.name(value, 'City name', example: 'Široki Brijeg') ??
+              Validators.name(
+                l10n,
+                value,
+                l10n.cityNameLabel,
+                example: l10n.cityExample,
+              ) ??
               _serverErrors.of('name'),
         ),
         const SizedBox(height: 16),
@@ -244,9 +263,7 @@ class _CityFormDialogState extends State<CityFormDialog> {
           DropdownButtonFormField<int>(
             initialValue: _countryId,
             isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Country',
-            ),
+            decoration: InputDecoration(labelText: l10n.country),
             items: countries
                 .map((c) => DropdownMenuItem<int>(value: c.id, child: Text(c.name ?? '')))
                 .toList(),
@@ -255,7 +272,7 @@ class _CityFormDialogState extends State<CityFormDialog> {
               _serverErrors.clear('countryId');
             },
             validator: (value) =>
-                value == null ? 'Select a country.' : _serverErrors.of('countryId'),
+                value == null ? l10n.selectCountry : _serverErrors.of('countryId'),
           ),
       ],
     );

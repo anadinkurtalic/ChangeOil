@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/user.dart';
 import '../providers/user_provider.dart';
@@ -65,7 +66,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile saved successfully.')),
+        SnackBar(content: Text(AppLocalizations.of(context).profileSaved)),
       );
       Navigator.pop(context, 'reload');
     } on ApiClientException catch (e) {
@@ -79,8 +80,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Edit profile',
+      title: l10n.editProfile,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -107,36 +110,34 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text('Tap the picture to change it'),
+                  Text(l10n.tapPictureToChange),
                   FormBuilderTextField(
                     name: 'firstName',
-                    decoration: const InputDecoration(labelText: 'First name'),
-                    validator: (value) => Validators.required(value, 'First name'),
+                    decoration: InputDecoration(labelText: l10n.firstName),
+                    validator: (value) => Validators.required(l10n, value, l10n.firstName),
                   ),
                   FormBuilderTextField(
                     name: 'lastName',
-                    decoration: const InputDecoration(labelText: 'Last name'),
-                    validator: (value) => Validators.required(value, 'Last name'),
+                    decoration: InputDecoration(labelText: l10n.lastName),
+                    validator: (value) => Validators.required(l10n, value, l10n.lastName),
                   ),
                   FormBuilderTextField(
                     name: 'username',
-                    decoration: const InputDecoration(
-                      labelText: 'Username',
-                    ),
+                    decoration: InputDecoration(labelText: l10n.username),
                     validator: (value) =>
-                        Validators.required(value, 'Username'),
+                        Validators.required(l10n, value, l10n.username),
                   ),
                   FormBuilderTextField(
                     name: 'email',
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(labelText: 'Email'),
-                    validator: Validators.email,
+                    decoration: InputDecoration(labelText: l10n.email),
+                    validator: (value) => Validators.email(l10n, value),
                   ),
                   FormBuilderTextField(
                     name: 'phoneNumber',
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(labelText: 'Phone'),
-                    validator: Validators.optionalPhone,
+                    decoration: InputDecoration(labelText: l10n.phone),
+                    validator: (value) => Validators.optionalPhone(l10n, value),
                   ),
                   if (_errorMessage != null) ...[
                     const SizedBox(height: 12),
@@ -152,7 +153,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: _isSaving ? null : _save,
-                      child: const Text('Save'),
+                      child: Text(l10n.save),
                     ),
                   ),
                 ],

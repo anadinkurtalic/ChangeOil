@@ -7,12 +7,11 @@ namespace ChangeOil.Services.Validators
     {
         public CountryUpdateValidator()
         {
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Country name is required.")
-                .MinimumLength(2).WithMessage("Country name must be at least 2 characters long.")
-                .MaximumLength(100).WithMessage("Country name can be at most 100 characters long.")
-                .Matches(ReferenceDataPatterns.Name)
-                .WithMessage("Country name can only contain letters, spaces and dashes, e.g. Bosnia and Herzegovina.");
+            RuleFor(x => x.NameEn).ValidReferenceName(
+                ReferenceDataRules.EnglishName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Bosnia and Herzegovina");
+
+            RuleFor(x => x.NameBs).ValidReferenceName(
+                ReferenceDataRules.BosnianName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Bosna i Hercegovina");
         }
     }
 }

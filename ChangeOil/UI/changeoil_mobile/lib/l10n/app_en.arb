@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out",
+  "signOutConfirm": "Are you sure you want to sign out?",
+  "cancel": "Cancel",
+  "save": "Save",
+  "username": "Username",
+  "password": "Password",
+  "enterUsername": "Enter your username.",
+  "enterPassword": "Enter your password.",
+  "welcome": "Welcome, {name}",
+  "@welcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "serverNotReachable": "The server is not reachable. Check that the API is running and that the address is correct.",
+  "signInFailed": "Sign-in failed. Please try again.",
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "noAccess": "You do not have access to this part of the application.",
+  "serverError": "Server error. Please try again later.",
+  "requestFailed": "The request could not be completed. Please try again.",
+  "validationRequired": "{field} is required.",
+  "@validationRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationMinLength": "{field} must be at least {min} characters long.",
+  "@validationMinLength": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "appTitle": "ChangeOil",
+  "loginSubtitle": "Book an appointment and follow the repair of your vehicle",
+  "homeBanner": "Book an appointment and follow the repair of your vehicle.",
+  "wrongApplication": "This application is for workshop clients. Employees use the desktop application.",
+  "home": "Home",
+  "profile": "Profile",
+  "editProfile": "Edit profile",
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "passwordMismatch": "The confirmation does not match the new password.",
+  "passwordChanged": "Password changed successfully.",
+  "profileSaved": "Profile saved successfully.",
+  "tapPictureToChange": "Tap the picture to change it",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "email": "Email",
+  "phone": "Phone",
+  "validationEmail": "Enter a valid email address, e.g. name@domain.com.",
+  "validationPhone": "Enter a valid phone number, e.g. +387 61 123 456 or 061/123-456."
+}

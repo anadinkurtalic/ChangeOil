@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'l10n/app_localizations.dart';
 import 'providers/auth_provider.dart';
 import 'providers/city_provider.dart';
 import 'providers/country_provider.dart';
 import 'providers/fuel_type_provider.dart';
+import 'providers/locale_provider.dart';
 import 'providers/service_category_provider.dart';
 import 'providers/tag_provider.dart';
 import 'providers/vehicle_brand_provider.dart';
@@ -12,10 +14,14 @@ import 'providers/user_provider.dart';
 import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocaleProvider.loadSaved();
+
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => CountryProvider()),
@@ -36,7 +42,10 @@ class ChangeOilDesktopApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ChangeOil - administration',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      locale: context.watch<LocaleProvider>().locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: const LoginScreen(),

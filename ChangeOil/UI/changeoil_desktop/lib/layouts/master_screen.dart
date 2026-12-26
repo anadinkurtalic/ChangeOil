@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../screens/cities_screen.dart';
 import '../screens/countries_screen.dart';
@@ -13,6 +14,7 @@ import '../screens/vehicle_brands_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/confirm_dialog.dart';
+import '../widgets/language_selector.dart';
 
 /// Common frame of all administration screens: fixed side menu (as in the mockups), page title and logout.
 /// The menu depends on the role: the platform administrator manages reference data,
@@ -30,11 +32,12 @@ class MasterScreen extends StatelessWidget {
   final Widget child;
 
   Future<void> _confirmLogout(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await showConfirmDialog(
       context,
-      title: 'Sign out',
-      message: 'Are you sure you want to sign out?',
-      confirmLabel: 'Sign out',
+      title: l10n.signOutTitle,
+      message: l10n.signOutConfirm,
+      confirmLabel: l10n.signOut,
     );
     if (!confirmed || !context.mounted) return;
 
@@ -80,6 +83,8 @@ class MasterScreen extends StatelessWidget {
   }
 
   Widget _buildSidebar(BuildContext context, AuthProvider auth) {
+    final l10n = AppLocalizations.of(context);
+
     return Container(
       width: 250,
       color: AppColors.sidebar,
@@ -93,7 +98,7 @@ class MasterScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             child: Text(
-              auth.isAdmin ? 'Platform administration' : auth.workshopName,
+              auth.isAdmin ? l10n.platformAdministration : auth.workshopName,
               style: const TextStyle(color: Colors.white60, fontSize: 13),
             ),
           ),
@@ -102,17 +107,21 @@ class MasterScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 if (auth.isAdmin) ...[
-                  _sectionTitle('Reference data'),
-                  _menuItem(context, Icons.public, 'Countries', () => const CountriesScreen()),
-                  _menuItem(context, Icons.location_city, 'Cities', () => const CitiesScreen()),
-                  _menuItem(context, Icons.directions_car_outlined, 'Vehicle brands', () => const VehicleBrandsScreen()),
-                  _menuItem(context, Icons.local_gas_station_outlined, 'Fuel types', () => const FuelTypesScreen()),
-                  _menuItem(context, Icons.build_outlined, 'Service categories', () => const ServiceCategoriesScreen()),
-                  _menuItem(context, Icons.sell_outlined, 'Tags', () => const TagsScreen()),
+                  _sectionTitle(l10n.referenceData),
+                  _menuItem(context, Icons.public, l10n.countryListTitle, () => const CountriesScreen()),
+                  _menuItem(context, Icons.location_city, l10n.cityListTitle, () => const CitiesScreen()),
+                  _menuItem(context, Icons.directions_car_outlined, l10n.vehicleBrandListTitle, () => const VehicleBrandsScreen()),
+                  _menuItem(context, Icons.local_gas_station_outlined, l10n.fuelTypeListTitle, () => const FuelTypesScreen()),
+                  _menuItem(context, Icons.build_outlined, l10n.serviceCategoryListTitle, () => const ServiceCategoriesScreen()),
+                  _menuItem(context, Icons.sell_outlined, l10n.tagListTitle, () => const TagsScreen()),
                 ] else
-                  _menuItem(context, Icons.dashboard_outlined, 'Dashboard', () => const DashboardScreen()),
+                  _menuItem(context, Icons.dashboard_outlined, l10n.dashboard, () => const DashboardScreen()),
               ],
             ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: LanguageSelector(onDark: true),
           ),
           const Divider(color: Colors.white24, height: 1),
           Padding(
@@ -136,7 +145,7 @@ class MasterScreen extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Sign out',
+                  tooltip: l10n.signOut,
                   icon: const Icon(Icons.logout, color: Colors.white70),
                   onPressed: () => _confirmLogout(context),
                 ),

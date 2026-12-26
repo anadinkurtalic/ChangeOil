@@ -2,6 +2,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Localization;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
@@ -24,32 +25,45 @@ namespace ChangeOil.Services
         {
             if (!string.IsNullOrWhiteSpace(search?.Name))
             {
-                query = query.Where(x => x.Name.Contains(search.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+                var name = search.Name.Trim();
+                query = query.Where(x => x.NameEn.Contains(name, StringComparison.OrdinalIgnoreCase)
+                                      || x.NameBs.Contains(name, StringComparison.OrdinalIgnoreCase));
             }
 
-            return query.OrderBy(x => x.Name);
+            return query.OrderBy(x => LocalizedText.Pick(x.NameEn, x.NameBs));
         }
 
         protected override async Task BeforeInsertAsync(ServiceCategoryInsertRequest request)
         {
-            request.Name = request.Name.Trim();
-            await EnsureNameIsUniqueAsync(request.Name, null);
+            request.NameEn = request.NameEn.Trim();
+            request.NameBs = request.NameBs.Trim();
+            await EnsureNamesAreUniqueAsync(request.NameEn, request.NameBs, null);
         }
 
         protected override async Task BeforeUpdateAsync(ServiceCategoryUpdateRequest request, ServiceCategory entity)
         {
-            request.Name = request.Name.Trim();
-            await EnsureNameIsUniqueAsync(request.Name, entity.Id);
+            request.NameEn = request.NameEn.Trim();
+            request.NameBs = request.NameBs.Trim();
+            await EnsureNamesAreUniqueAsync(request.NameEn, request.NameBs, entity.Id);
         }
 
-        private async Task EnsureNameIsUniqueAsync(string name, int? currentId)
+        private async Task EnsureNamesAreUniqueAsync(string nameEn, string nameBs, int? currentId)
         {
-            if (await _dbContext.ServiceCategories.AnyAsync(x => x.Name == name && x.Id != currentId))
+            var failures = new List<ValidationFailure>();
+
+            if (await _dbContext.ServiceCategories.AnyAsync(x => x.NameEn == nameEn && x.Id != currentId))
             {
-                throw new ValidationException(new[]
-                {
-                    new ValidationFailure(nameof(ServiceCategoryInsertRequest.Name), $"Service category '{name}' already exists.")
-                });
+                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameEn), $"Service category '{nameEn}' already exists."));
+            }
+
+            if (await _dbContext.ServiceCategories.AnyAsync(x => x.NameBs == nameBs && x.Id != currentId))
+            {
+                failures.Add(new ValidationFailure(nameof(ServiceCategoryInsertRequest.NameBs), $"Service category '{nameBs}' already exists."));
+            }
+
+            if (failures.Count > 0)
+            {
+                throw new ValidationException(failures);
             }
         }
     }

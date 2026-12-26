@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/vehicle_brand.dart';
 import '../models/search_result.dart';
@@ -52,42 +53,47 @@ class _VehicleBrandsScreenState extends State<VehicleBrandsScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
+
     showSuccessMessage(
       context,
       item == null
-          ? "Vehicle brand '${saved.name}' added successfully."
-          : "Vehicle brand '${saved.name}' updated successfully.",
+          ? l10n.vehicleBrandAdded(saved.name ?? '')
+          : l10n.vehicleBrandUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(VehicleBrand item) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(item.id!);
-    return "Vehicle brand '${item.name}' deleted successfully.";
+    return l10n.vehicleBrandDeleted(item.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Vehicle brands',
+      title: l10n.vehicleBrandListTitle,
       child: PagedListView<VehicleBrand>(
         key: _listKey,
         fetch: _fetch,
-        columns: [ListColumn('Name', (c) => Text(c.name ?? ''))],
+        columns: [ListColumn(l10n.name, (c) => Text(c.name ?? ''))],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
           ],
         ),
-        addLabel: 'Add vehicle brand',
+        addLabel: l10n.vehicleBrandAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete vehicle brand '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.vehicleBrandDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -143,8 +149,10 @@ class _VehicleBrandFormDialogState extends State<VehicleBrandFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return FormDialog<VehicleBrand>(
-      title: widget.vehicleBrand == null ? 'Add vehicle brand' : 'Edit vehicle brand',
+      title: widget.vehicleBrand == null ? l10n.vehicleBrandAdd : l10n.vehicleBrandEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
@@ -152,12 +160,16 @@ class _VehicleBrandFormDialogState extends State<VehicleBrandFormDialog> {
         TextFormField(
           controller: _nameController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
+          decoration: InputDecoration(labelText: l10n.name),
           onChanged: (_) => _serverErrors.clear('name'),
           validator: (value) =>
-              Validators.name(value, 'Vehicle brand name', example: 'Mercedes-Benz', allowDigits: true) ??
+              Validators.name(
+                l10n,
+                value,
+                l10n.vehicleBrandNameLabel,
+                example: l10n.vehicleBrandExample,
+                allowDigits: true,
+              ) ??
               _serverErrors.of('name'),
         ),
       ],

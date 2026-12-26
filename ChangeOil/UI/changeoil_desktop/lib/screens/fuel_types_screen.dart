@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/fuel_type.dart';
 import '../models/search_result.dart';
@@ -52,42 +53,50 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
+
     showSuccessMessage(
       context,
       item == null
-          ? "Fuel type '${saved.name}' added successfully."
-          : "Fuel type '${saved.name}' updated successfully.",
+          ? l10n.fuelTypeAdded(saved.name ?? '')
+          : l10n.fuelTypeUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(FuelType item) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(item.id!);
-    return "Fuel type '${item.name}' deleted successfully.";
+    return l10n.fuelTypeDeleted(item.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Fuel types',
+      title: l10n.fuelTypeListTitle,
       child: PagedListView<FuelType>(
         key: _listKey,
         fetch: _fetch,
-        columns: [ListColumn('Name', (c) => Text(c.name ?? ''))],
+        columns: [
+          ListColumn(l10n.nameEn, (c) => Text(c.nameEn ?? '')),
+          ListColumn(l10n.nameBs, (c) => Text(c.nameBs ?? '')),
+        ],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
           ],
         ),
-        addLabel: 'Add fuel type',
+        addLabel: l10n.fuelTypeAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete fuel type '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.fuelTypeDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -106,25 +115,31 @@ class FuelTypeFormDialog extends StatefulWidget {
 class _FuelTypeFormDialogState extends State<FuelTypeFormDialog> {
   final _formKey = GlobalKey<FormState>();
   final _serverErrors = ServerFieldErrors();
-  late final TextEditingController _nameController;
+  late final TextEditingController _nameEnController;
+  late final TextEditingController _nameBsController;
   String? _generalError;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.fuelType?.name ?? '');
+    _nameEnController = TextEditingController(text: widget.fuelType?.nameEn ?? '');
+    _nameBsController = TextEditingController(text: widget.fuelType?.nameBs ?? '');
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _nameEnController.dispose();
+    _nameBsController.dispose();
     super.dispose();
   }
 
   Future<FuelType?> _save() async {
     setState(() => _generalError = null);
 
-    final request = {'name': _nameController.text.trim()};
+    final request = {
+      'nameEn': _nameEnController.text.trim(),
+      'nameBs': _nameBsController.text.trim(),
+    };
     final provider = context.read<FuelTypeProvider>();
 
     try {
@@ -143,22 +158,41 @@ class _FuelTypeFormDialogState extends State<FuelTypeFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return FormDialog<FuelType>(
-      title: widget.fuelType == null ? 'Add fuel type' : 'Edit fuel type',
+      title: widget.fuelType == null ? l10n.fuelTypeAdd : l10n.fuelTypeEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
       children: [
         TextFormField(
-          controller: _nameController,
+          controller: _nameEnController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
-          onChanged: (_) => _serverErrors.clear('name'),
+          decoration: InputDecoration(labelText: l10n.nameEn),
+          onChanged: (_) => _serverErrors.clear('nameEn'),
           validator: (value) =>
-              Validators.name(value, 'Fuel type name', example: 'Plug-in hybrid') ??
-              _serverErrors.of('name'),
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameEn,
+                example: l10n.fuelTypeExampleEn,
+              ) ??
+              _serverErrors.of('nameEn'),
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: _nameBsController,
+          decoration: InputDecoration(labelText: l10n.nameBs),
+          onChanged: (_) => _serverErrors.clear('nameBs'),
+          validator: (value) =>
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameBs,
+                example: l10n.fuelTypeExampleBs,
+              ) ??
+              _serverErrors.of('nameBs'),
         ),
       ],
     );

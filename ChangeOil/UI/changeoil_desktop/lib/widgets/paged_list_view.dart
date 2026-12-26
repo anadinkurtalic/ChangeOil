@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/search_result.dart';
 import '../utils/api_client_exception.dart';
 import '../utils/messages.dart';
@@ -62,10 +63,23 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
 
   int get _pageCount => max(1, (_totalCount / widget.pageSize).ceil());
 
+  Locale? _locale;
+
   @override
   void initState() {
     super.initState();
     reload();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Translated values (e.g. country names) come from the API, so they are loaded again in the new language.
+    final locale = Localizations.localeOf(context);
+    if (_locale != null && _locale != locale) {
+      reload();
+    }
+    _locale = locale;
   }
 
   Future<void> reload({bool resetPage = false}) async {
@@ -124,9 +138,9 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   Future<void> _delete(T item) async {
     final confirmed = await showConfirmDialog(
       context,
-      title: 'Delete record',
+      title: AppLocalizations.of(context).deleteRecordTitle,
       message: widget.deleteConfirmMessage(item),
-      confirmLabel: 'Delete',
+      confirmLabel: AppLocalizations.of(context).delete,
       isDestructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -183,11 +197,13 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   }
 
   Widget _buildTable() {
+    final l10n = AppLocalizations.of(context);
+
     if (_isLoading && _items.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
     if (_items.isEmpty) {
-      return const Center(child: Text('No records found.'));
+      return Center(child: Text(AppLocalizations.of(context).noRecordsFound));
     }
 
     return Card(
@@ -197,7 +213,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
           child: DataTable(
             columns: [
               ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
-              const DataColumn(label: Text('Actions')),
+              DataColumn(label: Text(l10n.actions)),
             ],
             rows: _items
                 .map(
@@ -209,12 +225,12 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: 'Edit',
+                              tooltip: l10n.edit,
                               icon: const Icon(Icons.edit_outlined),
                               onPressed: () => _edit(item),
                             ),
                             IconButton(
-                              tooltip: 'Delete',
+                              tooltip: l10n.delete,
                               icon: Icon(
                                 Icons.delete_outline,
                                 color: Theme.of(context).colorScheme.error,
@@ -237,22 +253,23 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   Widget _buildPagination() {
     final from = _totalCount == 0 ? 0 : (_page - 1) * widget.pageSize + 1;
     final to = min(_page * widget.pageSize, _totalCount);
+    final l10n = AppLocalizations.of(context);
 
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Text('$from-$to of $_totalCount'),
+          Text(l10n.rangeOf(from, to, _totalCount)),
           const SizedBox(width: 16),
           IconButton(
-            tooltip: 'Previous page',
+            tooltip: l10n.previousPage,
             icon: const Icon(Icons.chevron_left),
             onPressed: _page > 1 && !_isLoading ? () => _goToPage(_page - 1) : null,
           ),
-          Text('Page $_page of $_pageCount'),
+          Text(l10n.pageOf(_page, _pageCount)),
           IconButton(
-            tooltip: 'Next page',
+            tooltip: l10n.nextPage,
             icon: const Icon(Icons.chevron_right),
             onPressed: _page < _pageCount && !_isLoading ? () => _goToPage(_page + 1) : null,
           ),

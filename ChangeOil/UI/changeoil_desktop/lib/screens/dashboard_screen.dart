@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
@@ -12,9 +13,10 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final l10n = AppLocalizations.of(context);
 
     return MasterScreen(
-      title: 'Dashboard',
+      title: l10n.dashboard,
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Align(
@@ -27,7 +29,7 @@ class DashboardScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Welcome, ${auth.fullName}',
+                    l10n.welcome(auth.fullName),
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 4),

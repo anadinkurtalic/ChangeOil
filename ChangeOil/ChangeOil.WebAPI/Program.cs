@@ -4,6 +4,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Services;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Localization;
 using ChangeOil.Services.Validators;
 using ChangeOil.WebAPI.Filters;
 using ChangeOil.WebAPI.Services;
@@ -42,8 +43,19 @@ TypeAdapterConfig<User, UserResponse>.NewConfig()
     .IgnoreNullValues(true)
     .Map(dest => dest.Role, src => src.UserRoles.Select(ur => ur.Role.Name).FirstOrDefault() ?? string.Empty);
 TypeAdapterConfig<UserUpdateRequest, User>.NewConfig().IgnoreNullValues(true);
+// Translated reference data: "Name" is returned in the language of the request
+TypeAdapterConfig<Country, CountryResponse>.NewConfig()
+    .Map(dest => dest.Name, src => LocalizedText.Pick(src.NameEn, src.NameBs));
+TypeAdapterConfig<FuelType, FuelTypeResponse>.NewConfig()
+    .Map(dest => dest.Name, src => LocalizedText.Pick(src.NameEn, src.NameBs));
+TypeAdapterConfig<ServiceCategory, ServiceCategoryResponse>.NewConfig()
+    .Map(dest => dest.Name, src => LocalizedText.Pick(src.NameEn, src.NameBs));
+TypeAdapterConfig<Tag, TagResponse>.NewConfig()
+    .Map(dest => dest.Name, src => LocalizedText.Pick(src.NameEn, src.NameBs));
+TypeAdapterConfig<City, CityResponse>.NewConfig()
+    .Map(dest => dest.CountryName, src => LocalizedText.Pick(src.Country.NameEn, src.Country.NameBs));
 TypeAdapterConfig<Workshop, WorkshopResponse>.NewConfig()
-    .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => t.Name));
+    .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)));
 
 // Application services
 builder.Services.AddScoped<IUserService, UserService>();
@@ -144,6 +156,12 @@ app.UseSwaggerUI();
 app.MapScalarApiReference(options => options.WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
 
 // No HTTPS redirection: the API is used over HTTP during development and submission.
+
+// The applications send the selected language in the Accept-Language header (English is the default).
+app.UseRequestLocalization(new RequestLocalizationOptions()
+    .SetDefaultCulture("en")
+    .AddSupportedCultures("en", LocalizedText.Bosnian)
+    .AddSupportedUICultures("en", LocalizedText.Bosnian));
 
 app.UseAuthentication();
 app.UseAuthorization();

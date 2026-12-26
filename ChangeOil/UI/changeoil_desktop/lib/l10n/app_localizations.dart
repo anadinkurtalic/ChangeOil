@@ -1,0 +1,731 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bs.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('bs'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out?'**
+  String get signOutConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @enterUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username.'**
+  String get enterUsername;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get enterPassword;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String welcome(String name);
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @serverNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not reachable. Check that the API is running and that the address is correct.'**
+  String get serverNotReachable;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please try again.'**
+  String get signInFailed;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpired;
+
+  /// No description provided for @noAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this part of the application.'**
+  String get noAccess;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later.'**
+  String get serverError;
+
+  /// No description provided for @requestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed. Please try again.'**
+  String get requestFailed;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is required.'**
+  String validationRequired(String field);
+
+  /// No description provided for @validationMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at least {min} characters long.'**
+  String validationMinLength(String field, int min);
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ChangeOil - administration'**
+  String get appTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in for administrators and workshop employees'**
+  String get loginSubtitle;
+
+  /// No description provided for @wrongApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'This application is for administrators and workshop employees. Clients use the mobile application.'**
+  String get wrongApplication;
+
+  /// No description provided for @platformAdministration.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform administration'**
+  String get platformAdministration;
+
+  /// No description provided for @referenceData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference data'**
+  String get referenceData;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get searchByName;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @noRecordsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No records found.'**
+  String get noRecordsFound;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String pageOf(int page, int count);
+
+  /// No description provided for @rangeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}-{to} of {total}'**
+  String rangeOf(int from, int to, int total);
+
+  /// No description provided for @deleteRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete record'**
+  String get deleteRecordTitle;
+
+  /// No description provided for @validationMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} can be at most {max} characters long.'**
+  String validationMaxLength(String field, int max);
+
+  /// No description provided for @validationLettersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} can only contain letters, spaces and dashes, e.g. {example}.'**
+  String validationLettersOnly(String field, String example);
+
+  /// No description provided for @validationLettersAndDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} can only contain letters, digits, spaces and dashes, e.g. {example}.'**
+  String validationLettersAndDigits(String field, String example);
+
+  /// No description provided for @country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// No description provided for @allCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'All countries'**
+  String get allCountries;
+
+  /// No description provided for @selectCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a country.'**
+  String get selectCountry;
+
+  /// No description provided for @countryListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries'**
+  String get countryListTitle;
+
+  /// No description provided for @countryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add country'**
+  String get countryAdd;
+
+  /// No description provided for @countryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit country'**
+  String get countryEdit;
+
+  /// No description provided for @countryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Country \'{name}\' added successfully.'**
+  String countryAdded(String name);
+
+  /// No description provided for @countryUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Country \'{name}\' updated successfully.'**
+  String countryUpdated(String name);
+
+  /// No description provided for @countryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Country \'{name}\' deleted successfully.'**
+  String countryDeleted(String name);
+
+  /// No description provided for @countryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete country \'{name}\'?'**
+  String countryDeleteConfirm(String name);
+
+  /// No description provided for @cityListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get cityListTitle;
+
+  /// No description provided for @cityAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add city'**
+  String get cityAdd;
+
+  /// No description provided for @cityEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit city'**
+  String get cityEdit;
+
+  /// No description provided for @cityNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City name'**
+  String get cityNameLabel;
+
+  /// No description provided for @cityExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Široki Brijeg'**
+  String get cityExample;
+
+  /// No description provided for @cityAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'City \'{name}\' added successfully.'**
+  String cityAdded(String name);
+
+  /// No description provided for @cityUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'City \'{name}\' updated successfully.'**
+  String cityUpdated(String name);
+
+  /// No description provided for @cityDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'City \'{name}\' deleted successfully.'**
+  String cityDeleted(String name);
+
+  /// No description provided for @cityDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete city \'{name}\'?'**
+  String cityDeleteConfirm(String name);
+
+  /// No description provided for @vehicleBrandListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle brands'**
+  String get vehicleBrandListTitle;
+
+  /// No description provided for @vehicleBrandAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle brand'**
+  String get vehicleBrandAdd;
+
+  /// No description provided for @vehicleBrandEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vehicle brand'**
+  String get vehicleBrandEdit;
+
+  /// No description provided for @vehicleBrandNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle brand name'**
+  String get vehicleBrandNameLabel;
+
+  /// No description provided for @vehicleBrandExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercedes-Benz'**
+  String get vehicleBrandExample;
+
+  /// No description provided for @vehicleBrandAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle brand \'{name}\' added successfully.'**
+  String vehicleBrandAdded(String name);
+
+  /// No description provided for @vehicleBrandUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle brand \'{name}\' updated successfully.'**
+  String vehicleBrandUpdated(String name);
+
+  /// No description provided for @vehicleBrandDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle brand \'{name}\' deleted successfully.'**
+  String vehicleBrandDeleted(String name);
+
+  /// No description provided for @vehicleBrandDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete vehicle brand \'{name}\'?'**
+  String vehicleBrandDeleteConfirm(String name);
+
+  /// No description provided for @fuelTypeListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel types'**
+  String get fuelTypeListTitle;
+
+  /// No description provided for @fuelTypeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add fuel type'**
+  String get fuelTypeAdd;
+
+  /// No description provided for @fuelTypeEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit fuel type'**
+  String get fuelTypeEdit;
+
+  /// No description provided for @fuelTypeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel type \'{name}\' added successfully.'**
+  String fuelTypeAdded(String name);
+
+  /// No description provided for @fuelTypeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel type \'{name}\' updated successfully.'**
+  String fuelTypeUpdated(String name);
+
+  /// No description provided for @fuelTypeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel type \'{name}\' deleted successfully.'**
+  String fuelTypeDeleted(String name);
+
+  /// No description provided for @fuelTypeDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete fuel type \'{name}\'?'**
+  String fuelTypeDeleteConfirm(String name);
+
+  /// No description provided for @serviceCategoryListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get serviceCategoryListTitle;
+
+  /// No description provided for @serviceCategoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service category'**
+  String get serviceCategoryAdd;
+
+  /// No description provided for @serviceCategoryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service category'**
+  String get serviceCategoryEdit;
+
+  /// No description provided for @serviceCategoryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Service category \'{name}\' added successfully.'**
+  String serviceCategoryAdded(String name);
+
+  /// No description provided for @serviceCategoryUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Service category \'{name}\' updated successfully.'**
+  String serviceCategoryUpdated(String name);
+
+  /// No description provided for @serviceCategoryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Service category \'{name}\' deleted successfully.'**
+  String serviceCategoryDeleted(String name);
+
+  /// No description provided for @serviceCategoryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete service category \'{name}\'?'**
+  String serviceCategoryDeleteConfirm(String name);
+
+  /// No description provided for @tagListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagListTitle;
+
+  /// No description provided for @tagAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get tagAdd;
+
+  /// No description provided for @tagEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tag'**
+  String get tagEdit;
+
+  /// No description provided for @tagAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag \'{name}\' added successfully.'**
+  String tagAdded(String name);
+
+  /// No description provided for @tagUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag \'{name}\' updated successfully.'**
+  String tagUpdated(String name);
+
+  /// No description provided for @tagDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag \'{name}\' deleted successfully.'**
+  String tagDeleted(String name);
+
+  /// No description provided for @tagDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete tag \'{name}\'?'**
+  String tagDeleteConfirm(String name);
+
+  /// No description provided for @nameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (English)'**
+  String get nameEn;
+
+  /// No description provided for @nameBs.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (Bosnian)'**
+  String get nameBs;
+
+  /// No description provided for @countryExampleEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bosnia and Herzegovina'**
+  String get countryExampleEn;
+
+  /// No description provided for @countryExampleBs.
+  ///
+  /// In en, this message translates to:
+  /// **'Bosna i Hercegovina'**
+  String get countryExampleBs;
+
+  /// No description provided for @fuelTypeExampleEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug-in hybrid'**
+  String get fuelTypeExampleEn;
+
+  /// No description provided for @fuelTypeExampleBs.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug-in hibrid'**
+  String get fuelTypeExampleBs;
+
+  /// No description provided for @serviceCategoryExampleEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Air conditioning'**
+  String get serviceCategoryExampleEn;
+
+  /// No description provided for @serviceCategoryExampleBs.
+  ///
+  /// In en, this message translates to:
+  /// **'Klima uređaj'**
+  String get serviceCategoryExampleBs;
+
+  /// No description provided for @tagExampleEn.
+  ///
+  /// In en, this message translates to:
+  /// **'VW Group specialist'**
+  String get tagExampleEn;
+
+  /// No description provided for @tagExampleBs.
+  ///
+  /// In en, this message translates to:
+  /// **'Specijalist za VW grupu'**
+  String get tagExampleBs;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bs', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bs':
+      return AppLocalizationsBs();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

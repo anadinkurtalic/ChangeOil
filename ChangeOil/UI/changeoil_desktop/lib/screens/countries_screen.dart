@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/country.dart';
 import '../models/search_result.dart';
@@ -52,42 +53,50 @@ class _CountriesScreenState extends State<CountriesScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
+
     showSuccessMessage(
       context,
       country == null
-          ? "Country '${saved.name}' added successfully."
-          : "Country '${saved.name}' updated successfully.",
+          ? l10n.countryAdded(saved.name ?? '')
+          : l10n.countryUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(Country country) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(country.id!);
-    return "Country '${country.name}' deleted successfully.";
+    return l10n.countryDeleted(country.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Countries',
+      title: l10n.countryListTitle,
       child: PagedListView<Country>(
         key: _listKey,
         fetch: _fetch,
-        columns: [ListColumn('Name', (c) => Text(c.name ?? ''))],
+        columns: [
+          ListColumn(l10n.nameEn, (c) => Text(c.nameEn ?? '')),
+          ListColumn(l10n.nameBs, (c) => Text(c.nameBs ?? '')),
+        ],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
           ],
         ),
-        addLabel: 'Add country',
+        addLabel: l10n.countryAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete country '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.countryDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -106,25 +115,31 @@ class CountryFormDialog extends StatefulWidget {
 class _CountryFormDialogState extends State<CountryFormDialog> {
   final _formKey = GlobalKey<FormState>();
   final _serverErrors = ServerFieldErrors();
-  late final TextEditingController _nameController;
+  late final TextEditingController _nameEnController;
+  late final TextEditingController _nameBsController;
   String? _generalError;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.country?.name ?? '');
+    _nameEnController = TextEditingController(text: widget.country?.nameEn ?? '');
+    _nameBsController = TextEditingController(text: widget.country?.nameBs ?? '');
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _nameEnController.dispose();
+    _nameBsController.dispose();
     super.dispose();
   }
 
   Future<Country?> _save() async {
     setState(() => _generalError = null);
 
-    final request = {'name': _nameController.text.trim()};
+    final request = {
+      'nameEn': _nameEnController.text.trim(),
+      'nameBs': _nameBsController.text.trim(),
+    };
     final provider = context.read<CountryProvider>();
 
     try {
@@ -143,22 +158,41 @@ class _CountryFormDialogState extends State<CountryFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return FormDialog<Country>(
-      title: widget.country == null ? 'Add country' : 'Edit country',
+      title: widget.country == null ? l10n.countryAdd : l10n.countryEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
       children: [
         TextFormField(
-          controller: _nameController,
+          controller: _nameEnController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
-          onChanged: (_) => _serverErrors.clear('name'),
+          decoration: InputDecoration(labelText: l10n.nameEn),
+          onChanged: (_) => _serverErrors.clear('nameEn'),
           validator: (value) =>
-              Validators.name(value, 'Country name', example: 'Bosnia and Herzegovina') ??
-              _serverErrors.of('name'),
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameEn,
+                example: l10n.countryExampleEn,
+              ) ??
+              _serverErrors.of('nameEn'),
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: _nameBsController,
+          decoration: InputDecoration(labelText: l10n.nameBs),
+          onChanged: (_) => _serverErrors.clear('nameBs'),
+          validator: (value) =>
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameBs,
+                example: l10n.countryExampleBs,
+              ) ??
+              _serverErrors.of('nameBs'),
         ),
       ],
     );

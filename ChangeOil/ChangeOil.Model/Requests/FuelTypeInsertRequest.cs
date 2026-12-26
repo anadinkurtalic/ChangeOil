@@ -2,6 +2,8 @@ namespace ChangeOil.Model.Requests
 {
     public class FuelTypeInsertRequest
     {
-        public string Name { get; set; } = string.Empty;
+        public string NameEn { get; set; } = string.Empty;
+
+        public string NameBs { get; set; } = string.Empty;
     }
 }

@@ -7,6 +7,7 @@ import '../models/search_result.dart';
 import '../utils/api_client_exception.dart';
 import '../utils/app_config.dart';
 import 'auth_provider.dart';
+import 'locale_provider.dart';
 
 /// Base provider for communicating with the API. Concrete providers only supply the resource name
 /// (e.g. `Users`) and how to convert JSON into a model (`fromJson`).
@@ -88,22 +89,22 @@ abstract class BaseProvider<T> with ChangeNotifier {
     }
 
     if (response.statusCode == 401) {
-      throw ApiClientException('Your session has expired. Please sign in again.');
+      throw ApiClientException(currentL10n.sessionExpired);
     }
 
     if (response.statusCode == 403) {
-      throw ApiClientException('You do not have access to this part of the application.');
+      throw ApiClientException(currentL10n.noAccess);
     }
 
     final parsed = ApiErrorParser.messageFromBody(response.body);
     if (response.statusCode >= 500) {
       throw ApiClientException(
-        parsed ?? 'Server error. Please try again later.',
+        parsed ?? currentL10n.serverError,
       );
     }
 
     throw ApiClientException(
-      parsed ?? 'The request could not be completed. Please try again.',
+      parsed ?? currentL10n.requestFailed,
       fieldErrors: ApiErrorParser.fieldErrorsFromBody(response.body),
     );
   }
@@ -112,6 +113,8 @@ abstract class BaseProvider<T> with ChangeNotifier {
     return {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${AuthProvider.accesstoken ?? ''}',
+      // The API returns translated reference data in the selected language.
+      'Accept-Language': LocaleProvider.current.languageCode,
     };
   }
 

@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 /// Client-side form validators. They mirror the API rules so most mistakes are shown before saving.
 class Validators {
   Validators._();
@@ -11,28 +13,28 @@ class Validators {
   /// Validates a name of reference data (country, city...): required, 2-100 characters, letters only.
   /// With [allowDigits] the brand-name rules are used (letters, digits, spaces, dashes and "&").
   static String? name(
+    AppLocalizations l10n,
     String? value,
     String fieldName, {
-    String example = '',
+    required String example,
     bool allowDigits = false,
   }) {
     final text = value?.trim() ?? '';
     if (text.isEmpty) {
-      return '$fieldName is required.';
+      return l10n.validationRequired(fieldName);
     }
     if (text.length < 2) {
-      return '$fieldName must be at least 2 characters long.';
+      return l10n.validationMinLength(fieldName, 2);
     }
     if (text.length > 100) {
-      return '$fieldName can be at most 100 characters long.';
+      return l10n.validationMaxLength(fieldName, 100);
     }
-    final hint = example.isEmpty ? '' : ', e.g. $example';
     if (allowDigits) {
       if (!_brandNamePattern.hasMatch(text)) {
-        return '$fieldName can only contain letters, digits, spaces and dashes$hint.';
+        return l10n.validationLettersAndDigits(fieldName, example);
       }
     } else if (!_namePattern.hasMatch(text)) {
-      return '$fieldName can only contain letters, spaces and dashes$hint.';
+      return l10n.validationLettersOnly(fieldName, example);
     }
     return null;
   }

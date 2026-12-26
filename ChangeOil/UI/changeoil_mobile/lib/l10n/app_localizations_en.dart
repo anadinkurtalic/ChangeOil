@@ -1,0 +1,149 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out';
+
+  @override
+  String get signOutConfirm => 'Are you sure you want to sign out?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterUsername => 'Enter your username.';
+
+  @override
+  String get enterPassword => 'Enter your password.';
+
+  @override
+  String welcome(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get serverNotReachable =>
+      'The server is not reachable. Check that the API is running and that the address is correct.';
+
+  @override
+  String get signInFailed => 'Sign-in failed. Please try again.';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get noAccess =>
+      'You do not have access to this part of the application.';
+
+  @override
+  String get serverError => 'Server error. Please try again later.';
+
+  @override
+  String get requestFailed =>
+      'The request could not be completed. Please try again.';
+
+  @override
+  String validationRequired(String field) {
+    return '$field is required.';
+  }
+
+  @override
+  String validationMinLength(String field, int min) {
+    return '$field must be at least $min characters long.';
+  }
+
+  @override
+  String get appTitle => 'ChangeOil';
+
+  @override
+  String get loginSubtitle =>
+      'Book an appointment and follow the repair of your vehicle';
+
+  @override
+  String get homeBanner =>
+      'Book an appointment and follow the repair of your vehicle.';
+
+  @override
+  String get wrongApplication =>
+      'This application is for workshop clients. Employees use the desktop application.';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmNewPassword => 'Confirm new password';
+
+  @override
+  String get passwordMismatch =>
+      'The confirmation does not match the new password.';
+
+  @override
+  String get passwordChanged => 'Password changed successfully.';
+
+  @override
+  String get profileSaved => 'Profile saved successfully.';
+
+  @override
+  String get tapPictureToChange => 'Tap the picture to change it';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get validationEmail =>
+      'Enter a valid email address, e.g. name@domain.com.';
+
+  @override
+  String get validationPhone =>
+      'Enter a valid phone number, e.g. +387 61 123 456 or 061/123-456.';
+}

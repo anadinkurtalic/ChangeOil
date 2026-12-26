@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
@@ -12,6 +13,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final l10n = AppLocalizations.of(context);
 
     return SafeArea(
       child: ListView(
@@ -31,7 +33,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Welcome, ${auth.fullName}',
+                  l10n.welcome(auth.fullName),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -39,9 +41,9 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'Book an appointment and follow the repair of your vehicle.',
-                  style: TextStyle(color: Colors.white70),
+                Text(
+                  l10n.homeBanner,
+                  style: const TextStyle(color: Colors.white70),
                 ),
               ],
             ),

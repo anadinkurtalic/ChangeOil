@@ -194,14 +194,22 @@ namespace ChangeOil.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("NameBs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("NameBs")
+                        .IsUnique();
+
+                    b.HasIndex("NameEn")
                         .IsUnique();
 
                     b.ToTable("Countries");
@@ -210,27 +218,32 @@ namespace ChangeOil.Services.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Bosnia and Herzegovina"
+                            NameBs = "Bosna i Hercegovina",
+                            NameEn = "Bosnia and Herzegovina"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Croatia"
+                            NameBs = "Hrvatska",
+                            NameEn = "Croatia"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Serbia"
+                            NameBs = "Srbija",
+                            NameEn = "Serbia"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Montenegro"
+                            NameBs = "Crna Gora",
+                            NameEn = "Montenegro"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Slovenia"
+                            NameBs = "Slovenija",
+                            NameEn = "Slovenia"
                         });
                 });
 
@@ -242,14 +255,22 @@ namespace ChangeOil.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("NameBs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("NameBs")
+                        .IsUnique();
+
+                    b.HasIndex("NameEn")
                         .IsUnique();
 
                     b.ToTable("FuelTypes");
@@ -258,32 +279,38 @@ namespace ChangeOil.Services.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Petrol"
+                            NameBs = "Benzin",
+                            NameEn = "Petrol"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Diesel"
+                            NameBs = "Dizel",
+                            NameEn = "Diesel"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "LPG"
+                            NameBs = "Autoplin",
+                            NameEn = "LPG"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Hybrid"
+                            NameBs = "Hibrid",
+                            NameEn = "Hybrid"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Plug-in hybrid"
+                            NameBs = "Plug-in hibrid",
+                            NameEn = "Plug-in hybrid"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Electric"
+                            NameBs = "Električni",
+                            NameEn = "Electric"
                         });
                 });
 
@@ -379,14 +406,22 @@ namespace ChangeOil.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("NameBs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("NameBs")
+                        .IsUnique();
+
+                    b.HasIndex("NameEn")
                         .IsUnique();
 
                     b.ToTable("ServiceCategories");
@@ -395,52 +430,62 @@ namespace ChangeOil.Services.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Oil change"
+                            NameBs = "Zamjena ulja",
+                            NameEn = "Oil change"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Minor service"
+                            NameBs = "Mali servis",
+                            NameEn = "Minor service"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Major service"
+                            NameBs = "Veliki servis",
+                            NameEn = "Major service"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Brakes"
+                            NameBs = "Kočnice",
+                            NameEn = "Brakes"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Tyres"
+                            NameBs = "Gume",
+                            NameEn = "Tyres"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Diagnostics"
+                            NameBs = "Dijagnostika",
+                            NameEn = "Diagnostics"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Air conditioning"
+                            NameBs = "Klima uređaj",
+                            NameEn = "Air conditioning"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Suspension"
+                            NameBs = "Ovjes",
+                            NameEn = "Suspension"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Electrical system"
+                            NameBs = "Elektrika",
+                            NameEn = "Electrical system"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Bodywork"
+                            NameBs = "Limarija",
+                            NameEn = "Bodywork"
                         });
                 });
 
@@ -452,14 +497,22 @@ namespace ChangeOil.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Name")
+                    b.Property<string>("NameBs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("NameBs")
+                        .IsUnique();
+
+                    b.HasIndex("NameEn")
                         .IsUnique();
 
                     b.ToTable("Tags");
@@ -468,52 +521,62 @@ namespace ChangeOil.Services.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Budget"
+                            NameBs = "Povoljno",
+                            NameEn = "Budget"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Mid-range"
+                            NameBs = "Srednji rang",
+                            NameEn = "Mid-range"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Premium"
+                            NameBs = "Premium",
+                            NameEn = "Premium"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Quick service"
+                            NameBs = "Brza usluga",
+                            NameEn = "Quick service"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "VW Group specialist"
+                            NameBs = "Specijalist za VW grupu",
+                            NameEn = "VW Group specialist"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "German cars"
+                            NameBs = "Njemačka vozila",
+                            NameEn = "German cars"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "French cars"
+                            NameBs = "Francuska vozila",
+                            NameEn = "French cars"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Japanese and Korean cars"
+                            NameBs = "Japanska i korejska vozila",
+                            NameEn = "Japanese and Korean cars"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Diesel specialist"
+                            NameBs = "Specijalist za dizel motore",
+                            NameEn = "Diesel specialist"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Hybrid and electric"
+                            NameBs = "Hibridna i električna vozila",
+                            NameEn = "Hybrid and electric"
                         });
                 });
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Frame for add/edit forms: title, fields, an optional general error and Cancel/Save buttons.
 /// [onSave] runs after the form is valid and returns the saved record, or null when saving failed;
 /// the dialog then closes and returns the saved record to the caller.
@@ -71,7 +73,7 @@ class _FormDialogState<T> extends State<FormDialog<T>> {
       actions: [
         TextButton(
           onPressed: _isSaving ? null : () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         FilledButton(
           onPressed: _isSaving ? null : _save,
@@ -81,7 +83,7 @@ class _FormDialogState<T> extends State<FormDialog<T>> {
                   width: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Save'),
+              : Text(AppLocalizations.of(context).save),
         ),
       ],
     );

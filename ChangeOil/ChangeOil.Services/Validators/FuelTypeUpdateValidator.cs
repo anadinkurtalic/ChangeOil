@@ -7,12 +7,11 @@ namespace ChangeOil.Services.Validators
     {
         public FuelTypeUpdateValidator()
         {
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Fuel type name is required.")
-                .MinimumLength(2).WithMessage("Fuel type name must be at least 2 characters long.")
-                .MaximumLength(100).WithMessage("Fuel type name can be at most 100 characters long.")
-                .Matches(ReferenceDataPatterns.Name)
-                .WithMessage("Fuel type name can only contain letters, spaces and dashes, e.g. Plug-in hybrid.");
+            RuleFor(x => x.NameEn).ValidReferenceName(
+                ReferenceDataRules.EnglishName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Plug-in hybrid");
+
+            RuleFor(x => x.NameBs).ValidReferenceName(
+                ReferenceDataRules.BosnianName, ReferenceDataPatterns.Name, "letters, spaces and dashes", "Plug-in hibrid");
         }
     }
 }

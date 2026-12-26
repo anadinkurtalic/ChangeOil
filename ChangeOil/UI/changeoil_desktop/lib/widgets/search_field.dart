@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Text search used in the filter row of data overviews. Searches on Enter or with the search button.
 class SearchField extends StatelessWidget {
   const SearchField({
@@ -24,7 +26,7 @@ class SearchField extends StatelessWidget {
           labelText: label,
           isDense: true,
           suffixIcon: IconButton(
-            tooltip: 'Search',
+            tooltip: AppLocalizations.of(context).search,
             icon: const Icon(Icons.search),
             onPressed: onSearch,
           ),

@@ -29,7 +29,8 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(rt => rt.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder.Entity<Country>().HasIndex(c => c.Name).IsUnique();
+            modelBuilder.Entity<Country>().HasIndex(c => c.NameEn).IsUnique();
+            modelBuilder.Entity<Country>().HasIndex(c => c.NameBs).IsUnique();
 
             // A city name only has to be unique within its country.
             modelBuilder.Entity<City>().HasIndex(c => new { c.CountryId, c.Name }).IsUnique();
@@ -42,9 +43,12 @@ namespace ChangeOil.Services.Database
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<VehicleBrand>().HasIndex(b => b.Name).IsUnique();
-            modelBuilder.Entity<FuelType>().HasIndex(f => f.Name).IsUnique();
-            modelBuilder.Entity<ServiceCategory>().HasIndex(c => c.Name).IsUnique();
-            modelBuilder.Entity<Tag>().HasIndex(t => t.Name).IsUnique();
+            modelBuilder.Entity<FuelType>().HasIndex(f => f.NameEn).IsUnique();
+            modelBuilder.Entity<FuelType>().HasIndex(f => f.NameBs).IsUnique();
+            modelBuilder.Entity<ServiceCategory>().HasIndex(c => c.NameEn).IsUnique();
+            modelBuilder.Entity<ServiceCategory>().HasIndex(c => c.NameBs).IsUnique();
+            modelBuilder.Entity<Tag>().HasIndex(t => t.NameEn).IsUnique();
+            modelBuilder.Entity<Tag>().HasIndex(t => t.NameBs).IsUnique();
 
             modelBuilder.Entity<Workshop>()
                 .HasOne(w => w.City)

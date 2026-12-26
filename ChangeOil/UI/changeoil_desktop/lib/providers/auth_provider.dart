@@ -6,6 +6,7 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 
 import '../utils/api_client_exception.dart';
 import '../utils/app_config.dart';
+import 'locale_provider.dart';
 
 class AuthProvider extends ChangeNotifier {
   /// Platform administrator: manages reference data and workshops.
@@ -44,19 +45,22 @@ class AuthProvider extends ChangeNotifier {
     try {
       response = await http.post(
         uri,
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept-Language': LocaleProvider.current.languageCode,
+        },
         body: jsonEncode({'username': username, 'password': password}),
       );
     } catch (_) {
       throw ApiClientException(
-        'The server is not reachable. Check that the API is running and that the address is correct.',
+        currentL10n.serverNotReachable,
       );
     }
 
     if (response.statusCode >= 300) {
       throw ApiClientException(
         ApiErrorParser.messageFromBody(response.body) ??
-            'Sign-in failed. Please try again.',
+            currentL10n.signInFailed,
       );
     }
 
@@ -65,7 +69,7 @@ class AuthProvider extends ChangeNotifier {
 
     if (decoded['Role'] != adminRole && decoded['Role'] != workshopRole) {
       throw ApiClientException(
-        'This application is for administrators and workshop employees. Clients use the mobile application.',
+        currentL10n.wrongApplication,
       );
     }
 

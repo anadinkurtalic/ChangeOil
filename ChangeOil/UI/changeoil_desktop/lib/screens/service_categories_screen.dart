@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/service_category.dart';
 import '../models/search_result.dart';
@@ -52,42 +53,50 @@ class _ServiceCategoriesScreenState extends State<ServiceCategoriesScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
+
     showSuccessMessage(
       context,
       item == null
-          ? "Service category '${saved.name}' added successfully."
-          : "Service category '${saved.name}' updated successfully.",
+          ? l10n.serviceCategoryAdded(saved.name ?? '')
+          : l10n.serviceCategoryUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(ServiceCategory item) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(item.id!);
-    return "Service category '${item.name}' deleted successfully.";
+    return l10n.serviceCategoryDeleted(item.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Service categories',
+      title: l10n.serviceCategoryListTitle,
       child: PagedListView<ServiceCategory>(
         key: _listKey,
         fetch: _fetch,
-        columns: [ListColumn('Name', (c) => Text(c.name ?? ''))],
+        columns: [
+          ListColumn(l10n.nameEn, (c) => Text(c.nameEn ?? '')),
+          ListColumn(l10n.nameBs, (c) => Text(c.nameBs ?? '')),
+        ],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
           ],
         ),
-        addLabel: 'Add service category',
+        addLabel: l10n.serviceCategoryAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete service category '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.serviceCategoryDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -106,25 +115,31 @@ class ServiceCategoryFormDialog extends StatefulWidget {
 class _ServiceCategoryFormDialogState extends State<ServiceCategoryFormDialog> {
   final _formKey = GlobalKey<FormState>();
   final _serverErrors = ServerFieldErrors();
-  late final TextEditingController _nameController;
+  late final TextEditingController _nameEnController;
+  late final TextEditingController _nameBsController;
   String? _generalError;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.serviceCategory?.name ?? '');
+    _nameEnController = TextEditingController(text: widget.serviceCategory?.nameEn ?? '');
+    _nameBsController = TextEditingController(text: widget.serviceCategory?.nameBs ?? '');
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _nameEnController.dispose();
+    _nameBsController.dispose();
     super.dispose();
   }
 
   Future<ServiceCategory?> _save() async {
     setState(() => _generalError = null);
 
-    final request = {'name': _nameController.text.trim()};
+    final request = {
+      'nameEn': _nameEnController.text.trim(),
+      'nameBs': _nameBsController.text.trim(),
+    };
     final provider = context.read<ServiceCategoryProvider>();
 
     try {
@@ -143,22 +158,41 @@ class _ServiceCategoryFormDialogState extends State<ServiceCategoryFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return FormDialog<ServiceCategory>(
-      title: widget.serviceCategory == null ? 'Add service category' : 'Edit service category',
+      title: widget.serviceCategory == null ? l10n.serviceCategoryAdd : l10n.serviceCategoryEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
       children: [
         TextFormField(
-          controller: _nameController,
+          controller: _nameEnController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
-          onChanged: (_) => _serverErrors.clear('name'),
+          decoration: InputDecoration(labelText: l10n.nameEn),
+          onChanged: (_) => _serverErrors.clear('nameEn'),
           validator: (value) =>
-              Validators.name(value, 'Service category name', example: 'Air conditioning') ??
-              _serverErrors.of('name'),
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameEn,
+                example: l10n.serviceCategoryExampleEn,
+              ) ??
+              _serverErrors.of('nameEn'),
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: _nameBsController,
+          decoration: InputDecoration(labelText: l10n.nameBs),
+          onChanged: (_) => _serverErrors.clear('nameBs'),
+          validator: (value) =>
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameBs,
+                example: l10n.serviceCategoryExampleBs,
+              ) ??
+              _serverErrors.of('nameBs'),
         ),
       ],
     );

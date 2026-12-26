@@ -7,12 +7,11 @@ namespace ChangeOil.Services.Validators
     {
         public TagInsertValidator()
         {
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Tag name is required.")
-                .MinimumLength(2).WithMessage("Tag name must be at least 2 characters long.")
-                .MaximumLength(100).WithMessage("Tag name can be at most 100 characters long.")
-                .Matches(ReferenceDataPatterns.BrandName)
-                .WithMessage("Tag name can only contain letters, digits, spaces and dashes, e.g. VW Group specialist.");
+            RuleFor(x => x.NameEn).ValidReferenceName(
+                ReferenceDataRules.EnglishName, ReferenceDataPatterns.BrandName, "letters, digits, spaces and dashes", "VW Group specialist");
+
+            RuleFor(x => x.NameBs).ValidReferenceName(
+                ReferenceDataRules.BosnianName, ReferenceDataPatterns.BrandName, "letters, digits, spaces and dashes", "Specijalist za VW grupu");
         }
     }
 }

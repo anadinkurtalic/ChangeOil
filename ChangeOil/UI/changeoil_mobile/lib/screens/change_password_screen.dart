@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../providers/auth_provider.dart';
 import '../providers/user_provider.dart';
@@ -51,7 +52,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password changed successfully.')),
+        SnackBar(content: Text(AppLocalizations.of(context).passwordChanged)),
       );
       Navigator.pop(context);
     } on ApiClientException catch (e) {
@@ -65,8 +66,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Change password',
+      title: l10n.changePassword,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Card(
@@ -79,33 +82,30 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   FormBuilderTextField(
                     name: 'password',
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Current password',
-                    ),
+                    decoration: InputDecoration(labelText: l10n.currentPassword),
                     validator: (value) =>
-                        Validators.required(value, 'Current password'),
+                        Validators.required(l10n, value, l10n.currentPassword),
                   ),
                   FormBuilderTextField(
                     name: 'newPassword',
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: 'New password'),
+                    decoration: InputDecoration(labelText: l10n.newPassword),
                     validator: (value) =>
-                        Validators.password(value, fieldName: 'New password'),
+                        Validators.password(l10n, value, l10n.newPassword),
                   ),
                   FormBuilderTextField(
                     name: 'confirmPassword',
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Confirm new password',
-                    ),
+                    decoration: InputDecoration(labelText: l10n.confirmNewPassword),
                     validator: (value) {
                       final missing = Validators.required(
+                        l10n,
                         value,
-                        'Confirm new password',
+                        l10n.confirmNewPassword,
                       );
                       if (missing != null) return missing;
                       if (value != _formKey.currentState?.fields['newPassword']?.value) {
-                        return 'The confirmation does not match the new password.';
+                        return l10n.passwordMismatch;
                       }
                       return null;
                     },
@@ -124,7 +124,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: _isSaving ? null : _save,
-                      child: const Text('Save'),
+                      child: Text(l10n.save),
                     ),
                   ),
                 ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/tag.dart';
 import '../models/search_result.dart';
@@ -52,42 +53,50 @@ class _TagsScreenState extends State<TagsScreen> {
     );
     if (saved == null || !mounted) return false;
 
+    final l10n = AppLocalizations.of(context);
+
     showSuccessMessage(
       context,
       item == null
-          ? "Tag '${saved.name}' added successfully."
-          : "Tag '${saved.name}' updated successfully.",
+          ? l10n.tagAdded(saved.name ?? '')
+          : l10n.tagUpdated(saved.name ?? ''),
     );
     return true;
   }
 
   Future<String> _delete(Tag item) async {
+    final l10n = AppLocalizations.of(context);
     await _provider.remove(item.id!);
-    return "Tag '${item.name}' deleted successfully.";
+    return l10n.tagDeleted(item.name ?? '');
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return MasterScreen(
-      title: 'Tags',
+      title: l10n.tagListTitle,
       child: PagedListView<Tag>(
         key: _listKey,
         fetch: _fetch,
-        columns: [ListColumn('Name', (c) => Text(c.name ?? ''))],
+        columns: [
+          ListColumn(l10n.nameEn, (c) => Text(c.nameEn ?? '')),
+          ListColumn(l10n.nameBs, (c) => Text(c.nameBs ?? '')),
+        ],
         filters: Row(
           children: [
             SearchField(
               controller: _nameController,
-              label: 'Search by name',
+              label: l10n.searchByName,
               onSearch: _search,
             ),
           ],
         ),
-        addLabel: 'Add tag',
+        addLabel: l10n.tagAdd,
         onAdd: _openForm,
         onEdit: _openForm,
         onDelete: _delete,
-        deleteConfirmMessage: (c) => "Are you sure you want to delete tag '${c.name}'?",
+        deleteConfirmMessage: (c) => l10n.tagDeleteConfirm(c.name ?? ''),
       ),
     );
   }
@@ -106,25 +115,31 @@ class TagFormDialog extends StatefulWidget {
 class _TagFormDialogState extends State<TagFormDialog> {
   final _formKey = GlobalKey<FormState>();
   final _serverErrors = ServerFieldErrors();
-  late final TextEditingController _nameController;
+  late final TextEditingController _nameEnController;
+  late final TextEditingController _nameBsController;
   String? _generalError;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.tag?.name ?? '');
+    _nameEnController = TextEditingController(text: widget.tag?.nameEn ?? '');
+    _nameBsController = TextEditingController(text: widget.tag?.nameBs ?? '');
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _nameEnController.dispose();
+    _nameBsController.dispose();
     super.dispose();
   }
 
   Future<Tag?> _save() async {
     setState(() => _generalError = null);
 
-    final request = {'name': _nameController.text.trim()};
+    final request = {
+      'nameEn': _nameEnController.text.trim(),
+      'nameBs': _nameBsController.text.trim(),
+    };
     final provider = context.read<TagProvider>();
 
     try {
@@ -143,22 +158,43 @@ class _TagFormDialogState extends State<TagFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return FormDialog<Tag>(
-      title: widget.tag == null ? 'Add tag' : 'Edit tag',
+      title: widget.tag == null ? l10n.tagAdd : l10n.tagEdit,
       formKey: _formKey,
       generalError: _generalError,
       onSave: _save,
       children: [
         TextFormField(
-          controller: _nameController,
+          controller: _nameEnController,
           autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Name',
-          ),
-          onChanged: (_) => _serverErrors.clear('name'),
+          decoration: InputDecoration(labelText: l10n.nameEn),
+          onChanged: (_) => _serverErrors.clear('nameEn'),
           validator: (value) =>
-              Validators.name(value, 'Tag name', example: 'VW Group specialist', allowDigits: true) ??
-              _serverErrors.of('name'),
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameEn,
+                example: l10n.tagExampleEn,
+            allowDigits: true,
+              ) ??
+              _serverErrors.of('nameEn'),
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: _nameBsController,
+          decoration: InputDecoration(labelText: l10n.nameBs),
+          onChanged: (_) => _serverErrors.clear('nameBs'),
+          validator: (value) =>
+              Validators.name(
+                l10n,
+                value,
+                l10n.nameBs,
+                example: l10n.tagExampleBs,
+            allowDigits: true,
+              ) ??
+              _serverErrors.of('nameBs'),
         ),
       ],
     );

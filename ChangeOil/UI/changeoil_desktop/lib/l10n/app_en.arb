@@ -1,0 +1,348 @@
+{
+  "@@locale": "en",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out",
+  "signOutConfirm": "Are you sure you want to sign out?",
+  "cancel": "Cancel",
+  "save": "Save",
+  "username": "Username",
+  "password": "Password",
+  "enterUsername": "Enter your username.",
+  "enterPassword": "Enter your password.",
+  "welcome": "Welcome, {name}",
+  "@welcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "serverNotReachable": "The server is not reachable. Check that the API is running and that the address is correct.",
+  "signInFailed": "Sign-in failed. Please try again.",
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "noAccess": "You do not have access to this part of the application.",
+  "serverError": "Server error. Please try again later.",
+  "requestFailed": "The request could not be completed. Please try again.",
+  "validationRequired": "{field} is required.",
+  "@validationRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "validationMinLength": "{field} must be at least {min} characters long.",
+  "@validationMinLength": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "appTitle": "ChangeOil - administration",
+  "loginSubtitle": "Sign in for administrators and workshop employees",
+  "wrongApplication": "This application is for administrators and workshop employees. Clients use the mobile application.",
+  "platformAdministration": "Platform administration",
+  "referenceData": "Reference data",
+  "dashboard": "Dashboard",
+  "delete": "Delete",
+  "edit": "Edit",
+  "actions": "Actions",
+  "search": "Search",
+  "searchByName": "Search by name",
+  "name": "Name",
+  "noRecordsFound": "No records found.",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "pageOf": "Page {page} of {count}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rangeOf": "{from}-{to} of {total}",
+  "@rangeOf": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteRecordTitle": "Delete record",
+  "validationMaxLength": "{field} can be at most {max} characters long.",
+  "@validationMaxLength": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationLettersOnly": "{field} can only contain letters, spaces and dashes, e.g. {example}.",
+  "@validationLettersOnly": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "validationLettersAndDigits": "{field} can only contain letters, digits, spaces and dashes, e.g. {example}.",
+  "@validationLettersAndDigits": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "country": "Country",
+  "allCountries": "All countries",
+  "selectCountry": "Select a country.",
+  "countryListTitle": "Countries",
+  "countryAdd": "Add country",
+  "countryEdit": "Edit country",
+  "countryAdded": "Country '{name}' added successfully.",
+  "@countryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countryUpdated": "Country '{name}' updated successfully.",
+  "@countryUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countryDeleted": "Country '{name}' deleted successfully.",
+  "@countryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countryDeleteConfirm": "Are you sure you want to delete country '{name}'?",
+  "@countryDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cityListTitle": "Cities",
+  "cityAdd": "Add city",
+  "cityEdit": "Edit city",
+  "cityNameLabel": "City name",
+  "cityExample": "Široki Brijeg",
+  "cityAdded": "City '{name}' added successfully.",
+  "@cityAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cityUpdated": "City '{name}' updated successfully.",
+  "@cityUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cityDeleted": "City '{name}' deleted successfully.",
+  "@cityDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cityDeleteConfirm": "Are you sure you want to delete city '{name}'?",
+  "@cityDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleBrandListTitle": "Vehicle brands",
+  "vehicleBrandAdd": "Add vehicle brand",
+  "vehicleBrandEdit": "Edit vehicle brand",
+  "vehicleBrandNameLabel": "Vehicle brand name",
+  "vehicleBrandExample": "Mercedes-Benz",
+  "vehicleBrandAdded": "Vehicle brand '{name}' added successfully.",
+  "@vehicleBrandAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleBrandUpdated": "Vehicle brand '{name}' updated successfully.",
+  "@vehicleBrandUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleBrandDeleted": "Vehicle brand '{name}' deleted successfully.",
+  "@vehicleBrandDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleBrandDeleteConfirm": "Are you sure you want to delete vehicle brand '{name}'?",
+  "@vehicleBrandDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelTypeListTitle": "Fuel types",
+  "fuelTypeAdd": "Add fuel type",
+  "fuelTypeEdit": "Edit fuel type",
+  "fuelTypeAdded": "Fuel type '{name}' added successfully.",
+  "@fuelTypeAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelTypeUpdated": "Fuel type '{name}' updated successfully.",
+  "@fuelTypeUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelTypeDeleted": "Fuel type '{name}' deleted successfully.",
+  "@fuelTypeDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelTypeDeleteConfirm": "Are you sure you want to delete fuel type '{name}'?",
+  "@fuelTypeDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceCategoryListTitle": "Service categories",
+  "serviceCategoryAdd": "Add service category",
+  "serviceCategoryEdit": "Edit service category",
+  "serviceCategoryAdded": "Service category '{name}' added successfully.",
+  "@serviceCategoryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceCategoryUpdated": "Service category '{name}' updated successfully.",
+  "@serviceCategoryUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceCategoryDeleted": "Service category '{name}' deleted successfully.",
+  "@serviceCategoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceCategoryDeleteConfirm": "Are you sure you want to delete service category '{name}'?",
+  "@serviceCategoryDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagListTitle": "Tags",
+  "tagAdd": "Add tag",
+  "tagEdit": "Edit tag",
+  "tagAdded": "Tag '{name}' added successfully.",
+  "@tagAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagUpdated": "Tag '{name}' updated successfully.",
+  "@tagUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagDeleted": "Tag '{name}' deleted successfully.",
+  "@tagDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagDeleteConfirm": "Are you sure you want to delete tag '{name}'?",
+  "@tagDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameEn": "Name (English)",
+  "nameBs": "Name (Bosnian)",
+  "countryExampleEn": "Bosnia and Herzegovina",
+  "countryExampleBs": "Bosna i Hercegovina",
+  "fuelTypeExampleEn": "Plug-in hybrid",
+  "fuelTypeExampleBs": "Plug-in hibrid",
+  "serviceCategoryExampleEn": "Air conditioning",
+  "serviceCategoryExampleBs": "Klima uređaj",
+  "tagExampleEn": "VW Group specialist",
+  "tagExampleBs": "Specijalist za VW grupu"
+}
