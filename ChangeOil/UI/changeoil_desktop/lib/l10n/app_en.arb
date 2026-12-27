@@ -344,5 +344,59 @@
   "serviceCategoryExampleEn": "Air conditioning",
   "serviceCategoryExampleBs": "Klima uređaj",
   "tagExampleEn": "VW Group specialist",
-  "tagExampleBs": "Specijalist za VW grupu"
+  "tagExampleBs": "Specijalist za VW grupu",
+  "workshopListTitle": "Workshops",
+  "workshopAdd": "Add workshop",
+  "workshopEdit": "Edit workshop",
+  "workshopAdded": "Workshop '{name}' added successfully. The employee can now sign in as '{username}'.",
+  "@workshopAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopUpdated": "Workshop '{name}' updated successfully.",
+  "@workshopUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "city": "City",
+  "allCities": "All cities",
+  "selectCity": "Select a city.",
+  "status": "Status",
+  "allStatuses": "All",
+  "active": "Active",
+  "inactive": "Inactive",
+  "address": "Address",
+  "description": "Description",
+  "phone": "Phone",
+  "email": "Email",
+  "tags": "Tags",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "opensAt": "Opens at",
+  "closesAt": "Closes at",
+  "workshopDetailsSection": "Workshop details",
+  "locationSection": "Location",
+  "contactSection": "Contact and working hours",
+  "employeeAccountSection": "Employee account",
+  "employeeAccountHint": "The employee signs in to this application with this account and manages the workshop.",
+  "workshopActive": "Workshop is active",
+  "workshopActiveHint": "Inactive workshops are hidden in the mobile app and their employees cannot sign in.",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "validationEmail": "Enter a valid email address, e.g. name@domain.com.",
+  "validationPhone": "Enter a valid phone number, e.g. +387 36 123 456 or 036/123-456.",
+  "latitudeRange": "Latitude must be between -90 and 90, e.g. 43.3438.",
+  "longitudeRange": "Longitude must be between -180 and 180, e.g. 17.8078.",
+  "selectTime": "Select a time.",
+  "openingBeforeClosing": "The opening time must be earlier than the closing time.",
+  "selectAtLeastOneTag": "Select at least one tag."
 }

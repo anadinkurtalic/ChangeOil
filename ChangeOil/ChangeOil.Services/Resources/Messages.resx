@@ -150,4 +150,46 @@
   <data name="RequestNotProcessed" xml:space="preserve">
     <value>The request could not be processed.</value>
   </data>
+  <data name="FieldName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="FieldDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="FieldAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="FieldPhone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="SelectCity" xml:space="preserve">
+    <value>Select a city.</value>
+  </data>
+  <data name="SelectedCityNotFound" xml:space="preserve">
+    <value>The selected city does not exist.</value>
+  </data>
+  <data name="LatitudeRange" xml:space="preserve">
+    <value>Latitude must be between -90 and 90, e.g. 43.3438.</value>
+  </data>
+  <data name="LongitudeRange" xml:space="preserve">
+    <value>Longitude must be between -180 and 180, e.g. 17.8078.</value>
+  </data>
+  <data name="OpeningBeforeClosing" xml:space="preserve">
+    <value>The opening time must be earlier than the closing time.</value>
+  </data>
+  <data name="SelectAtLeastOneTag" xml:space="preserve">
+    <value>Select at least one tag.</value>
+  </data>
+  <data name="SelectedTagNotFound" xml:space="preserve">
+    <value>One of the selected tags does not exist.</value>
+  </data>
+  <data name="WorkshopAlreadyExists" xml:space="preserve">
+    <value>Workshop '{0}' already exists in the selected city.</value>
+  </data>
+  <data name="WorkshopCannotBeDeleted" xml:space="preserve">
+    <value>Workshops cannot be deleted because appointments and repairs are linked to them. Deactivate the workshop instead.</value>
+  </data>
+  <data name="WorkshopDeactivated" xml:space="preserve">
+    <value>Your workshop is deactivated. Contact the platform administrator.</value>
+  </data>
 </root>

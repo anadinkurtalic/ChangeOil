@@ -16,5 +16,6 @@ namespace ChangeOil.Model.Responses
         public string? ProfileImageBase64 { get; set; }
         public int? WorkshopId { get; set; }
         public string? WorkshopName { get; set; }
+        public bool? WorkshopIsActive { get; set; }
     }
 }

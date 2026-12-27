@@ -14,6 +14,7 @@ namespace ChangeOil.Model.Responses
         public string Email { get; set; } = string.Empty;
         public TimeOnly OpensAt { get; set; }
         public TimeOnly ClosesAt { get; set; }
+        public bool IsActive { get; set; }
         public List<TagResponse> Tags { get; set; } = new();
     }
 }

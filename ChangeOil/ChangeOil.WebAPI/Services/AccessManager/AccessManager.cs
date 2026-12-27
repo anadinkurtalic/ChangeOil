@@ -46,6 +46,11 @@ namespace ChangeOil.WebAPI.Services.AccessManager
                 throw new ClientException(Messages.AccountDeactivated);
             }
 
+            if (user.WorkshopIsActive == false)
+            {
+                throw new ClientException(Messages.WorkshopDeactivated);
+            }
+
             return await CreateTokensAsync(user);
         }
 
@@ -69,6 +74,11 @@ namespace ChangeOil.WebAPI.Services.AccessManager
             if (!user.IsActive)
             {
                 throw new ClientException(Messages.AccountDeactivated);
+            }
+
+            if (user.WorkshopIsActive == false)
+            {
+                throw new ClientException(Messages.WorkshopDeactivated);
             }
 
             await _refreshTokenService.DeleteAllUserRefreshTokensAsync(user.Id);

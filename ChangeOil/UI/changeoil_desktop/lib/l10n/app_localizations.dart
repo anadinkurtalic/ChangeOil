@@ -694,6 +694,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Specijalist za VW grupu'**
   String get tagExampleBs;
+
+  /// No description provided for @workshopListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshops'**
+  String get workshopListTitle;
+
+  /// No description provided for @workshopAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add workshop'**
+  String get workshopAdd;
+
+  /// No description provided for @workshopEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit workshop'**
+  String get workshopEdit;
+
+  /// No description provided for @workshopAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop \'{name}\' added successfully. The employee can now sign in as \'{username}\'.'**
+  String workshopAdded(String name, String username);
+
+  /// No description provided for @workshopUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop \'{name}\' updated successfully.'**
+  String workshopUpdated(String name);
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @allCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All cities'**
+  String get allCities;
+
+  /// No description provided for @selectCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a city.'**
+  String get selectCity;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @allStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allStatuses;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// No description provided for @latitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get latitude;
+
+  /// No description provided for @longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get longitude;
+
+  /// No description provided for @opensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at'**
+  String get opensAt;
+
+  /// No description provided for @closesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes at'**
+  String get closesAt;
+
+  /// No description provided for @workshopDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop details'**
+  String get workshopDetailsSection;
+
+  /// No description provided for @locationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationSection;
+
+  /// No description provided for @contactSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and working hours'**
+  String get contactSection;
+
+  /// No description provided for @employeeAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee account'**
+  String get employeeAccountSection;
+
+  /// No description provided for @employeeAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The employee signs in to this application with this account and manages the workshop.'**
+  String get employeeAccountHint;
+
+  /// No description provided for @workshopActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop is active'**
+  String get workshopActive;
+
+  /// No description provided for @workshopActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive workshops are hidden in the mobile app and their employees cannot sign in.'**
+  String get workshopActiveHint;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address, e.g. name@domain.com.'**
+  String get validationEmail;
+
+  /// No description provided for @validationPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number, e.g. +387 36 123 456 or 036/123-456.'**
+  String get validationPhone;
+
+  /// No description provided for @latitudeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude must be between -90 and 90, e.g. 43.3438.'**
+  String get latitudeRange;
+
+  /// No description provided for @longitudeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude must be between -180 and 180, e.g. 17.8078.'**
+  String get longitudeRange;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a time.'**
+  String get selectTime;
+
+  /// No description provided for @openingBeforeClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'The opening time must be earlier than the closing time.'**
+  String get openingBeforeClosing;
+
+  /// No description provided for @selectAtLeastOneTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one tag.'**
+  String get selectAtLeastOneTag;
 }
 
 class _AppLocalizationsDelegate

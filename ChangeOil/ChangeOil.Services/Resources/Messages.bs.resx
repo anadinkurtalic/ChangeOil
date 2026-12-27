@@ -150,4 +150,46 @@
   <data name="RequestNotProcessed" xml:space="preserve">
     <value>Zahtjev nije moguće obraditi.</value>
   </data>
+  <data name="FieldName" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="FieldDescription" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="FieldAddress" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="FieldPhone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="SelectCity" xml:space="preserve">
+    <value>Odaberite grad.</value>
+  </data>
+  <data name="SelectedCityNotFound" xml:space="preserve">
+    <value>Odabrani grad ne postoji.</value>
+  </data>
+  <data name="LatitudeRange" xml:space="preserve">
+    <value>Geografska širina mora biti između -90 i 90, npr. 43.3438.</value>
+  </data>
+  <data name="LongitudeRange" xml:space="preserve">
+    <value>Geografska dužina mora biti između -180 i 180, npr. 17.8078.</value>
+  </data>
+  <data name="OpeningBeforeClosing" xml:space="preserve">
+    <value>Vrijeme otvaranja mora biti prije vremena zatvaranja.</value>
+  </data>
+  <data name="SelectAtLeastOneTag" xml:space="preserve">
+    <value>Odaberite barem jednu oznaku.</value>
+  </data>
+  <data name="SelectedTagNotFound" xml:space="preserve">
+    <value>Jedna od odabranih oznaka ne postoji.</value>
+  </data>
+  <data name="WorkshopAlreadyExists" xml:space="preserve">
+    <value>Servis '{0}' već postoji u odabranom gradu.</value>
+  </data>
+  <data name="WorkshopCannotBeDeleted" xml:space="preserve">
+    <value>Servise nije moguće obrisati jer su za njih vezani termini i popravke. Umjesto toga deaktivirajte servis.</value>
+  </data>
+  <data name="WorkshopDeactivated" xml:space="preserve">
+    <value>Vaš servis je deaktiviran. Obratite se administratoru platforme.</value>
+  </data>
 </root>

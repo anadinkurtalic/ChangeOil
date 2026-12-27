@@ -373,4 +373,126 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get tagExampleBs => 'Specijalist za VW grupu';
+
+  @override
+  String get workshopListTitle => 'Servisi';
+
+  @override
+  String get workshopAdd => 'Dodaj servis';
+
+  @override
+  String get workshopEdit => 'Uredi servis';
+
+  @override
+  String workshopAdded(String name, String username) {
+    return 'Servis \'$name\' je uspješno dodan. Zaposlenik se sada može prijaviti kao \'$username\'.';
+  }
+
+  @override
+  String workshopUpdated(String name) {
+    return 'Servis \'$name\' je uspješno izmijenjen.';
+  }
+
+  @override
+  String get city => 'Grad';
+
+  @override
+  String get allCities => 'Svi gradovi';
+
+  @override
+  String get selectCity => 'Odaberite grad.';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get allStatuses => 'Svi';
+
+  @override
+  String get active => 'Aktivan';
+
+  @override
+  String get inactive => 'Neaktivan';
+
+  @override
+  String get address => 'Adresa';
+
+  @override
+  String get description => 'Opis';
+
+  @override
+  String get phone => 'Telefon';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get tags => 'Oznake';
+
+  @override
+  String get latitude => 'Geografska širina';
+
+  @override
+  String get longitude => 'Geografska dužina';
+
+  @override
+  String get opensAt => 'Otvara se u';
+
+  @override
+  String get closesAt => 'Zatvara se u';
+
+  @override
+  String get workshopDetailsSection => 'Podaci o servisu';
+
+  @override
+  String get locationSection => 'Lokacija';
+
+  @override
+  String get contactSection => 'Kontakt i radno vrijeme';
+
+  @override
+  String get employeeAccountSection => 'Nalog zaposlenika';
+
+  @override
+  String get employeeAccountHint =>
+      'Zaposlenik se ovim nalogom prijavljuje u ovu aplikaciju i upravlja servisom.';
+
+  @override
+  String get workshopActive => 'Servis je aktivan';
+
+  @override
+  String get workshopActiveHint =>
+      'Neaktivni servisi se ne prikazuju u mobilnoj aplikaciji, a njihovi zaposlenici se ne mogu prijaviti.';
+
+  @override
+  String get firstName => 'Ime';
+
+  @override
+  String get lastName => 'Prezime';
+
+  @override
+  String get validationEmail =>
+      'Unesite ispravnu email adresu, npr. ime@domena.ba.';
+
+  @override
+  String get validationPhone =>
+      'Unesite ispravan broj telefona, npr. +387 36 123 456 ili 036/123-456.';
+
+  @override
+  String get latitudeRange =>
+      'Geografska širina mora biti između -90 i 90, npr. 43.3438.';
+
+  @override
+  String get longitudeRange =>
+      'Geografska dužina mora biti između -180 i 180, npr. 17.8078.';
+
+  @override
+  String get selectTime => 'Odaberite vrijeme.';
+
+  @override
+  String get openingBeforeClosing =>
+      'Vrijeme otvaranja mora biti prije vremena zatvaranja.';
+
+  @override
+  String get selectAtLeastOneTag => 'Odaberite barem jednu oznaku.';
 }

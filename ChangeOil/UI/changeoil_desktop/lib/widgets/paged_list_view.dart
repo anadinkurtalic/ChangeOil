@@ -28,8 +28,8 @@ class PagedListView<T> extends StatefulWidget {
     required this.addLabel,
     required this.onAdd,
     required this.onEdit,
-    required this.onDelete,
-    required this.deleteConfirmMessage,
+    this.onDelete,
+    this.deleteConfirmMessage,
     this.pageSize = 10,
   });
 
@@ -46,8 +46,10 @@ class PagedListView<T> extends StatefulWidget {
   final Future<bool> Function(T item) onEdit;
 
   /// Deletes the record and returns the success message to show.
-  final Future<String> Function(T item) onDelete;
-  final String Function(T item) deleteConfirmMessage;
+  /// Deletes the record and returns the success message to show; without it there is no delete button
+  /// (e.g. workshops are deactivated instead of deleted).
+  final Future<String> Function(T item)? onDelete;
+  final String Function(T item)? deleteConfirmMessage;
   final int pageSize;
 
   @override
@@ -139,14 +141,14 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     final confirmed = await showConfirmDialog(
       context,
       title: AppLocalizations.of(context).deleteRecordTitle,
-      message: widget.deleteConfirmMessage(item),
+      message: widget.deleteConfirmMessage!(item),
       confirmLabel: AppLocalizations.of(context).delete,
       isDestructive: true,
     );
     if (!confirmed || !mounted) return;
 
     try {
-      final message = await widget.onDelete(item);
+      final message = await widget.onDelete!(item);
       if (!mounted) return;
       showSuccessMessage(context, message);
       await reload();
@@ -229,14 +231,15 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                               icon: const Icon(Icons.edit_outlined),
                               onPressed: () => _edit(item),
                             ),
-                            IconButton(
-                              tooltip: l10n.delete,
-                              icon: Icon(
-                                Icons.delete_outline,
-                                color: Theme.of(context).colorScheme.error,
+                            if (widget.onDelete != null)
+                              IconButton(
+                                tooltip: l10n.delete,
+                                icon: Icon(
+                                  Icons.delete_outline,
+                                  color: Theme.of(context).colorScheme.error,
+                                ),
+                                onPressed: () => _delete(item),
                               ),
-                              onPressed: () => _delete(item),
-                            ),
                           ],
                         ),
                       ),

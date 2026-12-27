@@ -85,6 +85,8 @@ builder.Services.AddScoped<IValidator<ServiceCategoryInsertRequest>, ServiceCate
 builder.Services.AddScoped<IValidator<ServiceCategoryUpdateRequest>, ServiceCategoryUpdateValidator>();
 builder.Services.AddScoped<IValidator<TagInsertRequest>, TagInsertValidator>();
 builder.Services.AddScoped<IValidator<TagUpdateRequest>, TagUpdateValidator>();
+builder.Services.AddScoped<IValidator<WorkshopInsertRequest>, WorkshopInsertValidator>();
+builder.Services.AddScoped<IValidator<WorkshopUpdateRequest>, WorkshopUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));

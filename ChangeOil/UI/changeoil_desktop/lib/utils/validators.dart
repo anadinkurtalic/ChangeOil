@@ -10,6 +10,56 @@ class Validators {
   // Brand names may also contain digits and "&", e.g. Mercedes-Benz, Lynk & Co.
   static final RegExp _brandNamePattern = RegExp(r"^[\p{L}\p{N}][\p{L}\p{N} .'&-]*$", unicode: true);
 
+  static final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$');
+
+  // Same rule as the API: an optional leading +, then digits, spaces, dashes and slashes (6-20 characters).
+  static final RegExp _phonePattern = RegExp(r'^\+?[0-9][0-9\s\-/]{5,19}$');
+
+  static String? required(AppLocalizations l10n, String? value, String fieldName, {int? maxLength}) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) {
+      return l10n.validationRequired(fieldName);
+    }
+    if (maxLength != null && text.length > maxLength) {
+      return l10n.validationMaxLength(fieldName, maxLength);
+    }
+    return null;
+  }
+
+  static String? maxLength(AppLocalizations l10n, String? value, String fieldName, int maxLength) {
+    if ((value?.trim().length ?? 0) > maxLength) {
+      return l10n.validationMaxLength(fieldName, maxLength);
+    }
+    return null;
+  }
+
+  static String? email(AppLocalizations l10n, String? value, String fieldName) {
+    final missing = required(l10n, value, fieldName, maxLength: 100);
+    if (missing != null) return missing;
+    return _emailPattern.hasMatch(value!.trim()) ? null : l10n.validationEmail;
+  }
+
+  static String? phone(AppLocalizations l10n, String? value, String fieldName) {
+    final missing = required(l10n, value, fieldName);
+    if (missing != null) return missing;
+    return _phonePattern.hasMatch(value!.trim()) ? null : l10n.validationPhone;
+  }
+
+  static String? password(AppLocalizations l10n, String? value, String fieldName) {
+    final missing = required(l10n, value, fieldName, maxLength: 100);
+    if (missing != null) return missing;
+    return value!.length < 6 ? l10n.validationMinLength(fieldName, 6) : null;
+  }
+
+  /// Parses a coordinate typed with a dot or a comma (43.3438 or 43,3438).
+  static double? parseCoordinate(String? value) =>
+      double.tryParse((value ?? '').trim().replaceAll(',', '.'));
+
+  static String? coordinate(String? value, double limit, String rangeMessage) {
+    final number = parseCoordinate(value);
+    return number == null || number < -limit || number > limit ? rangeMessage : null;
+  }
+
   /// Validates a name of reference data (country, city...): required, 2-100 characters, letters only.
   /// With [allowDigits] the brand-name rules are used (letters, digits, spaces, dashes and "&").
   static String? name(

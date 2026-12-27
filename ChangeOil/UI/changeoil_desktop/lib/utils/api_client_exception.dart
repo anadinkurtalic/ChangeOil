@@ -88,7 +88,11 @@ class ApiErrorParser {
     }
   }
 
-  static String _toLowerCamelCase(String key) => key[0].toLowerCase() + key.substring(1);
+  /// `Employee.Username` (nested request field) becomes `employee.username`.
+  static String _toLowerCamelCase(String key) => key
+      .split('.')
+      .map((part) => part.isEmpty ? part : part[0].toLowerCase() + part.substring(1))
+      .join('.');
 
   static List<String> _messagesFromValue(dynamic v) {
     if (v is List) {

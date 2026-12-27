@@ -11,6 +11,7 @@ import '../screens/login_screen.dart';
 import '../screens/service_categories_screen.dart';
 import '../screens/tags_screen.dart';
 import '../screens/vehicle_brands_screen.dart';
+import '../screens/workshops_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/confirm_dialog.dart';
@@ -24,7 +25,7 @@ class MasterScreen extends StatelessWidget {
 
   /// First screen after login for the signed-in role.
   static Widget homeScreen(AuthProvider auth) {
-    return auth.isAdmin ? const CountriesScreen() : const DashboardScreen();
+    return auth.isAdmin ? const WorkshopsScreen() : const DashboardScreen();
   }
 
   /// Screen title; also used to highlight the selected menu item.
@@ -107,6 +108,8 @@ class MasterScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 if (auth.isAdmin) ...[
+                  _menuItem(context, Icons.store_outlined, l10n.workshopListTitle, () => const WorkshopsScreen()),
+                  const SizedBox(height: 12),
                   _sectionTitle(l10n.referenceData),
                   _menuItem(context, Icons.public, l10n.countryListTitle, () => const CountriesScreen()),
                   _menuItem(context, Icons.location_city, l10n.cityListTitle, () => const CitiesScreen()),

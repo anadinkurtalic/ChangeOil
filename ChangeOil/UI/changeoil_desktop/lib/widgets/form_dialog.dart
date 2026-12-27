@@ -13,6 +13,7 @@ class FormDialog<T> extends StatefulWidget {
     required this.children,
     required this.onSave,
     this.generalError,
+    this.width = 420,
   });
 
   final String title;
@@ -20,6 +21,9 @@ class FormDialog<T> extends StatefulWidget {
   final List<Widget> children;
   final Future<T?> Function() onSave;
   final String? generalError;
+
+  /// Larger forms (e.g. workshops) use a wider dialog with fields side by side.
+  final double width;
 
   @override
   State<FormDialog<T>> createState() => _FormDialogState<T>();
@@ -50,8 +54,9 @@ class _FormDialogState<T> extends State<FormDialog<T>> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(widget.title),
+      scrollable: true,
       content: SizedBox(
-        width: 420,
+        width: widget.width,
         child: Form(
           key: widget.formKey,
           child: Column(

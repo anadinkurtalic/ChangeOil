@@ -10,5 +10,8 @@ namespace ChangeOil.Model.SearchObjects
 
         /// <summary>Only workshops that have the given tag.</summary>
         public int? TagId { get; set; }
+
+        /// <summary>Active or inactive workshops; used only by the platform administrator (others always see active ones).</summary>
+        public bool? IsActive { get; set; }
     }
 }

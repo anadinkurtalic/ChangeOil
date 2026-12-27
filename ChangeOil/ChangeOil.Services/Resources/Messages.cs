@@ -155,5 +155,47 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>The request could not be processed.</summary>
         public static string RequestNotProcessed => Get(nameof(RequestNotProcessed));
+
+        /// <summary>Name</summary>
+        public static string FieldName => Get(nameof(FieldName));
+
+        /// <summary>Description</summary>
+        public static string FieldDescription => Get(nameof(FieldDescription));
+
+        /// <summary>Address</summary>
+        public static string FieldAddress => Get(nameof(FieldAddress));
+
+        /// <summary>Phone</summary>
+        public static string FieldPhone => Get(nameof(FieldPhone));
+
+        /// <summary>Select a city.</summary>
+        public static string SelectCity => Get(nameof(SelectCity));
+
+        /// <summary>The selected city does not exist.</summary>
+        public static string SelectedCityNotFound => Get(nameof(SelectedCityNotFound));
+
+        /// <summary>Latitude must be between -90 and 90, e.g. 43.3438.</summary>
+        public static string LatitudeRange => Get(nameof(LatitudeRange));
+
+        /// <summary>Longitude must be between -180 and 180, e.g. 17.8078.</summary>
+        public static string LongitudeRange => Get(nameof(LongitudeRange));
+
+        /// <summary>The opening time must be earlier than the closing time.</summary>
+        public static string OpeningBeforeClosing => Get(nameof(OpeningBeforeClosing));
+
+        /// <summary>Select at least one tag.</summary>
+        public static string SelectAtLeastOneTag => Get(nameof(SelectAtLeastOneTag));
+
+        /// <summary>One of the selected tags does not exist.</summary>
+        public static string SelectedTagNotFound => Get(nameof(SelectedTagNotFound));
+
+        /// <summary>Workshop '{0}' already exists in the selected city.</summary>
+        public static string WorkshopAlreadyExists(object name) => Format(nameof(WorkshopAlreadyExists), name);
+
+        /// <summary>Workshops cannot be deleted because appointments and repairs are linked to them. Deactivate the workshop instead.</summary>
+        public static string WorkshopCannotBeDeleted => Get(nameof(WorkshopCannotBeDeleted));
+
+        /// <summary>Your workshop is deactivated. Contact the platform administrator.</summary>
+        public static string WorkshopDeactivated => Get(nameof(WorkshopDeactivated));
     }
 }

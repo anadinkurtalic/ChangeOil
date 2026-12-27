@@ -377,4 +377,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tagExampleBs => 'Specijalist za VW grupu';
+
+  @override
+  String get workshopListTitle => 'Workshops';
+
+  @override
+  String get workshopAdd => 'Add workshop';
+
+  @override
+  String get workshopEdit => 'Edit workshop';
+
+  @override
+  String workshopAdded(String name, String username) {
+    return 'Workshop \'$name\' added successfully. The employee can now sign in as \'$username\'.';
+  }
+
+  @override
+  String workshopUpdated(String name) {
+    return 'Workshop \'$name\' updated successfully.';
+  }
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get allCities => 'All cities';
+
+  @override
+  String get selectCity => 'Select a city.';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get allStatuses => 'All';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get opensAt => 'Opens at';
+
+  @override
+  String get closesAt => 'Closes at';
+
+  @override
+  String get workshopDetailsSection => 'Workshop details';
+
+  @override
+  String get locationSection => 'Location';
+
+  @override
+  String get contactSection => 'Contact and working hours';
+
+  @override
+  String get employeeAccountSection => 'Employee account';
+
+  @override
+  String get employeeAccountHint =>
+      'The employee signs in to this application with this account and manages the workshop.';
+
+  @override
+  String get workshopActive => 'Workshop is active';
+
+  @override
+  String get workshopActiveHint =>
+      'Inactive workshops are hidden in the mobile app and their employees cannot sign in.';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get validationEmail =>
+      'Enter a valid email address, e.g. name@domain.com.';
+
+  @override
+  String get validationPhone =>
+      'Enter a valid phone number, e.g. +387 36 123 456 or 036/123-456.';
+
+  @override
+  String get latitudeRange =>
+      'Latitude must be between -90 and 90, e.g. 43.3438.';
+
+  @override
+  String get longitudeRange =>
+      'Longitude must be between -180 and 180, e.g. 17.8078.';
+
+  @override
+  String get selectTime => 'Select a time.';
+
+  @override
+  String get openingBeforeClosing =>
+      'The opening time must be earlier than the closing time.';
+
+  @override
+  String get selectAtLeastOneTag => 'Select at least one tag.';
 }
