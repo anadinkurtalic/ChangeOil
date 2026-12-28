@@ -245,5 +245,74 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Fuel type '{0}' cannot be deleted because vehicles use it.</summary>
         public static string FuelTypeInUse(object name) => Format(nameof(FuelTypeInUse), name);
+
+        /// <summary>Note</summary>
+        public static string FieldNote => Get(nameof(FieldNote));
+
+        /// <summary>Client name</summary>
+        public static string FieldCustomerName => Get(nameof(FieldCustomerName));
+
+        /// <summary>Client phone</summary>
+        public static string FieldCustomerPhone => Get(nameof(FieldCustomerPhone));
+
+        /// <summary>Vehicle</summary>
+        public static string FieldVehicleDescription => Get(nameof(FieldVehicleDescription));
+
+        /// <summary>Select a workshop.</summary>
+        public static string SelectWorkshop => Get(nameof(SelectWorkshop));
+
+        /// <summary>Select a service.</summary>
+        public static string SelectService => Get(nameof(SelectService));
+
+        /// <summary>Select a vehicle.</summary>
+        public static string SelectVehicle => Get(nameof(SelectVehicle));
+
+        /// <summary>The selected workshop does not exist or is not active.</summary>
+        public static string SelectedWorkshopNotFound => Get(nameof(SelectedWorkshopNotFound));
+
+        /// <summary>The selected vehicle does not exist.</summary>
+        public static string SelectedVehicleNotFound => Get(nameof(SelectedVehicleNotFound));
+
+        /// <summary>The workshop does not offer the selected service.</summary>
+        public static string ServiceNotOfferedByWorkshop => Get(nameof(ServiceNotOfferedByWorkshop));
+
+        /// <summary>Select the client's vehicle, or enter the name, phone and vehicle of a client without an account.</summary>
+        public static string SelectVehicleOrCustomer => Get(nameof(SelectVehicleOrCustomer));
+
+        /// <summary>The appointment cannot be in the past.</summary>
+        public static string AppointmentInPast => Get(nameof(AppointmentInPast));
+
+        /// <summary>Workshops do not work on Sundays.</summary>
+        public static string AppointmentNonWorkingDay => Get(nameof(AppointmentNonWorkingDay));
+
+        /// <summary>Select one of the offered times within the working hours of the workshop.</summary>
+        public static string AppointmentOutsideSlots => Get(nameof(AppointmentOutsideSlots));
+
+        /// <summary>The selected time is already booked. Choose another time.</summary>
+        public static string AppointmentSlotTaken => Get(nameof(AppointmentSlotTaken));
+
+        /// <summary>Only a pending appointment can be approved.</summary>
+        public static string AppointmentCannotBeApproved => Get(nameof(AppointmentCannotBeApproved));
+
+        /// <summary>Only an approved appointment can be marked as completed.</summary>
+        public static string AppointmentCannotBeCompleted => Get(nameof(AppointmentCannotBeCompleted));
+
+        /// <summary>Only a pending or approved appointment can be cancelled.</summary>
+        public static string AppointmentCannotBeCancelled => Get(nameof(AppointmentCannotBeCancelled));
+
+        /// <summary>Only a pending or approved appointment can be changed.</summary>
+        public static string AppointmentCannotBeChanged => Get(nameof(AppointmentCannotBeChanged));
+
+        /// <summary>An appointment that has already started cannot be cancelled. Contact the workshop.</summary>
+        public static string StartedAppointmentCannotBeCancelled => Get(nameof(StartedAppointmentCannotBeCancelled));
+
+        /// <summary>Appointments cannot be deleted; cancel the appointment instead.</summary>
+        public static string AppointmentCannotBeDeleted => Get(nameof(AppointmentCannotBeDeleted));
+
+        /// <summary>Enter a valid year and month.</summary>
+        public static string InvalidMonth => Get(nameof(InvalidMonth));
+
+        /// <summary>Vehicle '{0}' cannot be deleted because it has appointments.</summary>
+        public static string VehicleHasAppointments(object plate) => Format(nameof(VehicleHasAppointments), plate);
     }
 }

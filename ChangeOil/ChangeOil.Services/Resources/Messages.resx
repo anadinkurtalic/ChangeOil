@@ -240,4 +240,73 @@
   <data name="FuelTypeInUse" xml:space="preserve">
     <value>Fuel type '{0}' cannot be deleted because vehicles use it.</value>
   </data>
+  <data name="FieldNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="FieldCustomerName" xml:space="preserve">
+    <value>Client name</value>
+  </data>
+  <data name="FieldCustomerPhone" xml:space="preserve">
+    <value>Client phone</value>
+  </data>
+  <data name="FieldVehicleDescription" xml:space="preserve">
+    <value>Vehicle</value>
+  </data>
+  <data name="SelectWorkshop" xml:space="preserve">
+    <value>Select a workshop.</value>
+  </data>
+  <data name="SelectService" xml:space="preserve">
+    <value>Select a service.</value>
+  </data>
+  <data name="SelectVehicle" xml:space="preserve">
+    <value>Select a vehicle.</value>
+  </data>
+  <data name="SelectedWorkshopNotFound" xml:space="preserve">
+    <value>The selected workshop does not exist or is not active.</value>
+  </data>
+  <data name="SelectedVehicleNotFound" xml:space="preserve">
+    <value>The selected vehicle does not exist.</value>
+  </data>
+  <data name="ServiceNotOfferedByWorkshop" xml:space="preserve">
+    <value>The workshop does not offer the selected service.</value>
+  </data>
+  <data name="SelectVehicleOrCustomer" xml:space="preserve">
+    <value>Select the client's vehicle, or enter the name, phone and vehicle of a client without an account.</value>
+  </data>
+  <data name="AppointmentInPast" xml:space="preserve">
+    <value>The appointment cannot be in the past.</value>
+  </data>
+  <data name="AppointmentNonWorkingDay" xml:space="preserve">
+    <value>Workshops do not work on Sundays.</value>
+  </data>
+  <data name="AppointmentOutsideSlots" xml:space="preserve">
+    <value>Select one of the offered times within the working hours of the workshop.</value>
+  </data>
+  <data name="AppointmentSlotTaken" xml:space="preserve">
+    <value>The selected time is already booked. Choose another time.</value>
+  </data>
+  <data name="AppointmentCannotBeApproved" xml:space="preserve">
+    <value>Only a pending appointment can be approved.</value>
+  </data>
+  <data name="AppointmentCannotBeCompleted" xml:space="preserve">
+    <value>Only an approved appointment can be marked as completed.</value>
+  </data>
+  <data name="AppointmentCannotBeCancelled" xml:space="preserve">
+    <value>Only a pending or approved appointment can be cancelled.</value>
+  </data>
+  <data name="AppointmentCannotBeChanged" xml:space="preserve">
+    <value>Only a pending or approved appointment can be changed.</value>
+  </data>
+  <data name="StartedAppointmentCannotBeCancelled" xml:space="preserve">
+    <value>An appointment that has already started cannot be cancelled. Contact the workshop.</value>
+  </data>
+  <data name="AppointmentCannotBeDeleted" xml:space="preserve">
+    <value>Appointments cannot be deleted; cancel the appointment instead.</value>
+  </data>
+  <data name="InvalidMonth" xml:space="preserve">
+    <value>Enter a valid year and month.</value>
+  </data>
+  <data name="VehicleHasAppointments" xml:space="preserve">
+    <value>Vehicle '{0}' cannot be deleted because it has appointments.</value>
+  </data>
 </root>

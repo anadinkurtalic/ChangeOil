@@ -1,4 +1,5 @@
 using ChangeOil.Model.Access;
+using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
@@ -89,10 +90,13 @@ namespace ChangeOil.Services
             await EnsurePlateIsUniqueAsync(request.LicensePlate, entity.Id);
         }
 
-        protected override Task BeforeDeleteAsync(Vehicle entity)
+        protected override async Task BeforeDeleteAsync(Vehicle entity)
         {
             EnsureOwnedByCurrentUser(entity);
-            return Task.CompletedTask;
+            if (await _dbContext.Appointments.AnyAsync(a => a.VehicleId == entity.Id))
+            {
+                throw new ClientException(Messages.VehicleHasAppointments(entity.LicensePlate));
+            }
         }
 
         /// <summary>"a12 - b  345" becomes "A12-B-345" so the same plate cannot be saved twice in different forms.</summary>

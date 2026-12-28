@@ -240,4 +240,73 @@
   <data name="FuelTypeInUse" xml:space="preserve">
     <value>Vrstu goriva '{0}' nije moguće obrisati jer je koriste vozila.</value>
   </data>
+  <data name="FieldNote" xml:space="preserve">
+    <value>Napomena</value>
+  </data>
+  <data name="FieldCustomerName" xml:space="preserve">
+    <value>Ime klijenta</value>
+  </data>
+  <data name="FieldCustomerPhone" xml:space="preserve">
+    <value>Telefon klijenta</value>
+  </data>
+  <data name="FieldVehicleDescription" xml:space="preserve">
+    <value>Vozilo</value>
+  </data>
+  <data name="SelectWorkshop" xml:space="preserve">
+    <value>Odaberite servis.</value>
+  </data>
+  <data name="SelectService" xml:space="preserve">
+    <value>Odaberite uslugu.</value>
+  </data>
+  <data name="SelectVehicle" xml:space="preserve">
+    <value>Odaberite vozilo.</value>
+  </data>
+  <data name="SelectedWorkshopNotFound" xml:space="preserve">
+    <value>Odabrani servis ne postoji ili nije aktivan.</value>
+  </data>
+  <data name="SelectedVehicleNotFound" xml:space="preserve">
+    <value>Odabrano vozilo ne postoji.</value>
+  </data>
+  <data name="ServiceNotOfferedByWorkshop" xml:space="preserve">
+    <value>Servis ne nudi odabranu uslugu.</value>
+  </data>
+  <data name="SelectVehicleOrCustomer" xml:space="preserve">
+    <value>Odaberite vozilo klijenta ili unesite ime, telefon i vozilo klijenta koji nema nalog.</value>
+  </data>
+  <data name="AppointmentInPast" xml:space="preserve">
+    <value>Termin ne može biti u prošlosti.</value>
+  </data>
+  <data name="AppointmentNonWorkingDay" xml:space="preserve">
+    <value>Servisi ne rade nedjeljom.</value>
+  </data>
+  <data name="AppointmentOutsideSlots" xml:space="preserve">
+    <value>Odaberite jedno od ponuđenih vremena unutar radnog vremena servisa.</value>
+  </data>
+  <data name="AppointmentSlotTaken" xml:space="preserve">
+    <value>Odabrano vrijeme je već zauzeto. Odaberite drugo vrijeme.</value>
+  </data>
+  <data name="AppointmentCannotBeApproved" xml:space="preserve">
+    <value>Samo termin na čekanju može biti odobren.</value>
+  </data>
+  <data name="AppointmentCannotBeCompleted" xml:space="preserve">
+    <value>Samo odobren termin može biti označen kao završen.</value>
+  </data>
+  <data name="AppointmentCannotBeCancelled" xml:space="preserve">
+    <value>Samo termin na čekanju ili odobren termin može biti otkazan.</value>
+  </data>
+  <data name="AppointmentCannotBeChanged" xml:space="preserve">
+    <value>Samo termin na čekanju ili odobren termin može biti izmijenjen.</value>
+  </data>
+  <data name="StartedAppointmentCannotBeCancelled" xml:space="preserve">
+    <value>Termin koji je već počeo ne može biti otkazan. Obratite se servisu.</value>
+  </data>
+  <data name="AppointmentCannotBeDeleted" xml:space="preserve">
+    <value>Termini se ne brišu; umjesto toga otkažite termin.</value>
+  </data>
+  <data name="InvalidMonth" xml:space="preserve">
+    <value>Unesite ispravnu godinu i mjesec.</value>
+  </data>
+  <data name="VehicleHasAppointments" xml:space="preserve">
+    <value>Vozilo '{0}' nije moguće obrisati jer ima termine.</value>
+  </data>
 </root>

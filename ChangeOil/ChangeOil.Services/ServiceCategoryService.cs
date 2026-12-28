@@ -51,7 +51,8 @@ namespace ChangeOil.Services
 
         protected override async Task BeforeDeleteAsync(ServiceCategory entity)
         {
-            if (await _dbContext.WorkshopServiceCategories.AnyAsync(ws => ws.ServiceCategoryId == entity.Id))
+            if (await _dbContext.WorkshopServiceCategories.AnyAsync(ws => ws.ServiceCategoryId == entity.Id)
+                || await _dbContext.Appointments.AnyAsync(a => a.ServiceCategoryId == entity.Id))
             {
                 throw new ClientException(Messages.ServiceCategoryInUse(LocalizedText.Pick(entity.NameEn, entity.NameBs)));
             }

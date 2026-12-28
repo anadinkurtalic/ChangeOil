@@ -1,4 +1,5 @@
 using ChangeOil.Model.Access;
+using ChangeOil.Model.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChangeOil.Services.Database
@@ -23,6 +24,7 @@ namespace ChangeOil.Services.Database
             SeedWorkshopTags(modelBuilder);
             SeedWorkshopServiceCategories(modelBuilder);
             SeedVehicles(modelBuilder);
+            SeedAppointments(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -526,6 +528,34 @@ namespace ChangeOil.Services.Database
             modelBuilder.Entity<Vehicle>().HasData(
                 new Vehicle { Id = 1, OwnerId = 2, VehicleBrandId = 1, Model = "Golf 7", LicensePlate = "A12-B-345", FuelTypeId = 2, Year = 2015, CreatedAt = SeedDate },
                 new Vehicle { Id = 2, OwnerId = 2, VehicleBrandId = 2, Model = "Octavia", LicensePlate = "M45-K-678", FuelTypeId = 1, Year = 2019, CreatedAt = SeedDate }
+            );
+        }
+
+        private void SeedAppointments(ModelBuilder modelBuilder)
+        {
+            // Appointments in Neretva Auto Service (workshop 1, open 08:00-17:00): two of the test client "mobile"
+            // and one of a client without an account who called the workshop.
+            modelBuilder.Entity<Appointment>().HasData(
+                new Appointment
+                {
+                    Id = 1, WorkshopId = 1, ClientId = 2, VehicleId = 1, ServiceCategoryId = 3,
+                    StartsAt = new DateTime(2027, 1, 11, 9, 0, 0), Note = "Timing belt change as well, please.",
+                    Status = AppointmentStatus.Pending, CreatedAt = SeedDate
+                },
+                new Appointment
+                {
+                    Id = 2, WorkshopId = 1, ClientId = 2, VehicleId = 2, ServiceCategoryId = 1,
+                    StartsAt = new DateTime(2027, 1, 12, 10, 0, 0),
+                    Status = AppointmentStatus.Approved, CreatedAt = SeedDate
+                },
+                new Appointment
+                {
+                    Id = 3, WorkshopId = 1, ServiceCategoryId = 4,
+                    StartsAt = new DateTime(2027, 1, 11, 11, 0, 0),
+                    WalkInCustomerName = "Mirsad Hodžić", WalkInCustomerPhone = "+387 61 222 333",
+                    WalkInVehicleDescription = "Opel Astra, A11-B-111",
+                    Status = AppointmentStatus.Approved, CreatedAt = SeedDate
+                }
             );
         }
     }

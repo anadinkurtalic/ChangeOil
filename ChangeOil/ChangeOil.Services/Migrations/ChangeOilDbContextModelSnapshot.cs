@@ -22,6 +22,106 @@ namespace ChangeOil.Services.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Appointment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ServiceCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartsAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("WalkInCustomerName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("WalkInCustomerPhone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("WalkInVehicleDescription")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ServiceCategoryId");
+
+                    b.HasIndex("VehicleId");
+
+                    b.HasIndex("WorkshopId", "StartsAt")
+                        .IsUnique()
+                        .HasFilter("[Status] IN (0, 1)");
+
+                    b.ToTable("Appointments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClientId = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Timing belt change as well, please.",
+                            ServiceCategoryId = 3,
+                            StartsAt = new DateTime(2027, 1, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            VehicleId = 1,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClientId = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 1,
+                            StartsAt = new DateTime(2027, 1, 12, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            VehicleId = 2,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 4,
+                            StartsAt = new DateTime(2027, 1, 11, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            WalkInCustomerName = "Mirsad Hodžić",
+                            WalkInCustomerPhone = "+387 61 222 333",
+                            WalkInVehicleDescription = "Opel Astra, A11-B-111",
+                            WorkshopId = 1
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.City", b =>
                 {
                     b.Property<int>("Id")
@@ -1620,6 +1720,39 @@ namespace ChangeOil.Services.Migrations
                             WorkshopId = 8,
                             TagId = 7
                         });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Appointment", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.User", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ChangeOil.Services.Database.ServiceCategory", "ServiceCategory")
+                        .WithMany()
+                        .HasForeignKey("ServiceCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Vehicle", "Vehicle")
+                        .WithMany()
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany()
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("ServiceCategory");
+
+                    b.Navigation("Vehicle");
+
+                    b.Navigation("Workshop");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.City", b =>

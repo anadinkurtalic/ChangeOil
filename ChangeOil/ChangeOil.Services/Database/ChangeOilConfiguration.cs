@@ -107,6 +107,37 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(v => v.FuelTypeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // One active (pending or approved) appointment per workshop and slot, even when two clients book at the same moment.
+            modelBuilder.Entity<Appointment>()
+                .HasIndex(a => new { a.WorkshopId, a.StartsAt })
+                .IsUnique()
+                .HasFilter("[Status] IN (0, 1)");
+
+            // Appointments are history: workshops, clients, vehicles and services they use cannot be deleted.
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Workshop)
+                .WithMany()
+                .HasForeignKey(a => a.WorkshopId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Client)
+                .WithMany()
+                .HasForeignKey(a => a.ClientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Vehicle)
+                .WithMany()
+                .HasForeignKey(a => a.VehicleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.ServiceCategory)
+                .WithMany()
+                .HasForeignKey(a => a.ServiceCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

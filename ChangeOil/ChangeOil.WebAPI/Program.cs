@@ -18,6 +18,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Scalar.AspNetCore;
 using System.Text;
+using System.Text.Json.Serialization;
 
 // All configuration comes from the .env file in the repository root (or from docker-compose.yml inside a container).
 EnvFileLoader.Load();
@@ -28,7 +29,9 @@ var configuration = builder.Configuration;
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAuthenticatedUserAccessor, HttpAuthenticatedUserAccessor>();
 
-builder.Services.AddControllers(options => options.Filters.Add<ExceptionFilter>());
+builder.Services.AddControllers(options => options.Filters.Add<ExceptionFilter>())
+    // Statuses are sent as names ("Pending", "Approved"...) instead of numbers.
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 // Database (Code First, SQL Server)
 var connectionString =
@@ -56,6 +59,12 @@ TypeAdapterConfig<City, CityResponse>.NewConfig()
     .Map(dest => dest.CountryName, src => LocalizedText.Pick(src.Country.NameEn, src.Country.NameBs));
 TypeAdapterConfig<Vehicle, VehicleResponse>.NewConfig()
     .Map(dest => dest.FuelTypeName, src => LocalizedText.Pick(src.FuelType.NameEn, src.FuelType.NameBs));
+TypeAdapterConfig<Appointment, AppointmentResponse>.NewConfig()
+    .Map(dest => dest.ClientName, src => src.Client != null ? src.Client.FirstName + " " + src.Client.LastName : src.WalkInCustomerName ?? string.Empty)
+    .Map(dest => dest.ClientPhone, src => src.Client != null ? src.Client.PhoneNumber : src.WalkInCustomerPhone)
+    .Map(dest => dest.VehicleName, src => src.Vehicle != null ? src.Vehicle.VehicleBrand.Name + " " + src.Vehicle.Model : src.WalkInVehicleDescription ?? string.Empty)
+    .Map(dest => dest.LicensePlate, src => src.Vehicle != null ? src.Vehicle.LicensePlate : null)
+    .Map(dest => dest.ServiceName, src => LocalizedText.Pick(src.ServiceCategory.NameEn, src.ServiceCategory.NameBs));
 TypeAdapterConfig<Workshop, WorkshopResponse>.NewConfig()
     .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)))
     .Map(dest => dest.Services, src => src.WorkshopServiceCategories.Select(ws => ws.ServiceCategory).OrderBy(c => LocalizedText.Pick(c.NameEn, c.NameBs)));
@@ -73,6 +82,7 @@ builder.Services.AddScoped<IServiceCategoryService, ServiceCategoryService>();
 builder.Services.AddScoped<ITagService, TagService>();
 builder.Services.AddScoped<IWorkshopService, WorkshopService>();
 builder.Services.AddScoped<IVehicleService, VehicleService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
@@ -93,6 +103,8 @@ builder.Services.AddScoped<IValidator<WorkshopInsertRequest>, WorkshopInsertVali
 builder.Services.AddScoped<IValidator<WorkshopUpdateRequest>, WorkshopUpdateValidator>();
 builder.Services.AddScoped<IValidator<VehicleInsertRequest>, VehicleInsertValidator>();
 builder.Services.AddScoped<IValidator<VehicleUpdateRequest>, VehicleUpdateValidator>();
+builder.Services.AddScoped<IValidator<AppointmentInsertRequest>, AppointmentInsertValidator>();
+builder.Services.AddScoped<IValidator<AppointmentUpdateRequest>, AppointmentUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));
