@@ -60,4 +60,18 @@ public class RepairsController
     {
         return Ok(await _service.FinishAsync(id, request));
     }
+
+    [HttpPost("{id}/Parts")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> AddPart(int id, [FromBody] RepairPartInsertRequest request)
+    {
+        return Ok(await _service.AddPartAsync(id, request));
+    }
+
+    [HttpDelete("{id}/Parts/{repairPartId}")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> RemovePart(int id, int repairPartId)
+    {
+        return Ok(await _service.RemovePartAsync(id, repairPartId));
+    }
 }

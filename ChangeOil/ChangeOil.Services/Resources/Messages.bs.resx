@@ -345,4 +345,28 @@
   <data name="RepairCannotBeDeleted" xml:space="preserve">
     <value>Popravke se ne brišu jer su dio historije vozila.</value>
   </data>
+  <data name="FieldPartName" xml:space="preserve">
+    <value>Naziv dijela</value>
+  </data>
+  <data name="FieldPartNumber" xml:space="preserve">
+    <value>Kataloški broj</value>
+  </data>
+  <data name="PriceRange" xml:space="preserve">
+    <value>Cijena mora biti veća od 0 i najviše 100000 KM, s najviše dvije decimale.</value>
+  </data>
+  <data name="QuantityRange" xml:space="preserve">
+    <value>Količina mora biti između 1 i 1000.</value>
+  </data>
+  <data name="SelectPart" xml:space="preserve">
+    <value>Odaberite dio.</value>
+  </data>
+  <data name="SelectedPartNotFound" xml:space="preserve">
+    <value>Odabrani dio ne postoji.</value>
+  </data>
+  <data name="PartAlreadyExists" xml:space="preserve">
+    <value>Dio '{0}' već postoji.</value>
+  </data>
+  <data name="PartInUse" xml:space="preserve">
+    <value>Dio '{0}' nije moguće obrisati jer je korišten na popravkama.</value>
+  </data>
 </root>

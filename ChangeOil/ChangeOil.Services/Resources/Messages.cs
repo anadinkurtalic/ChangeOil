@@ -350,5 +350,29 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Repairs cannot be deleted because they are part of the vehicle history.</summary>
         public static string RepairCannotBeDeleted => Get(nameof(RepairCannotBeDeleted));
+
+        /// <summary>Part name</summary>
+        public static string FieldPartName => Get(nameof(FieldPartName));
+
+        /// <summary>Part number</summary>
+        public static string FieldPartNumber => Get(nameof(FieldPartNumber));
+
+        /// <summary>The price must be greater than 0 and at most 100000 KM, with at most two decimals.</summary>
+        public static string PriceRange => Get(nameof(PriceRange));
+
+        /// <summary>The quantity must be between 1 and 1000.</summary>
+        public static string QuantityRange => Get(nameof(QuantityRange));
+
+        /// <summary>Select a part.</summary>
+        public static string SelectPart => Get(nameof(SelectPart));
+
+        /// <summary>The selected part does not exist.</summary>
+        public static string SelectedPartNotFound => Get(nameof(SelectedPartNotFound));
+
+        /// <summary>Part '{0}' already exists.</summary>
+        public static string PartAlreadyExists(object name) => Format(nameof(PartAlreadyExists), name);
+
+        /// <summary>Part '{0}' cannot be deleted because it was used on repairs.</summary>
+        public static string PartInUse(object name) => Format(nameof(PartInUse), name);
     }
 }

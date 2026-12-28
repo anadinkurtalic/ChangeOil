@@ -14,5 +14,11 @@ namespace ChangeOil.Services
 
         /// <summary>In progress -> finished, with the labour price set by the workshop.</summary>
         Task<RepairResponse> FinishAsync(int id, RepairFinishRequest request);
+
+        /// <summary>Adds a used part from the workshop's price list (or increases its quantity).</summary>
+        Task<RepairResponse> AddPartAsync(int id, RepairPartInsertRequest request);
+
+        /// <summary>Removes a part that was entered by mistake.</summary>
+        Task<RepairResponse> RemovePartAsync(int id, int repairPartId);
     }
 }

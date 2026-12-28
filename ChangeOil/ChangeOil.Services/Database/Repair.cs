@@ -37,5 +37,7 @@ namespace ChangeOil.Services.Database
         public DateTime? FinishedAt { get; set; }
 
         public DateTime? UpdatedAt { get; set; }
+
+        public ICollection<RepairPart> Parts { get; set; } = new List<RepairPart>();
     }
 }

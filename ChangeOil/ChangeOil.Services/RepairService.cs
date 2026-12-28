@@ -22,6 +22,7 @@ namespace ChangeOil.Services
     {
         private readonly IAuthenticatedUserAccessor _currentUser;
         private readonly IValidator<RepairFinishRequest> _finishValidator;
+        private readonly IValidator<RepairPartInsertRequest> _partValidator;
 
         // The appointment checked in BeforeInsertAsync; it is marked as completed together with the new repair.
         private Appointment? _appointment;
@@ -32,10 +33,12 @@ namespace ChangeOil.Services
             IValidator<RepairInsertRequest> insertValidator,
             IValidator<RepairUpdateRequest> updateValidator,
             IValidator<RepairFinishRequest> finishValidator,
+            IValidator<RepairPartInsertRequest> partValidator,
             IAuthenticatedUserAccessor currentUser)
             : base(dbContext, mapper, insertValidator, updateValidator)
         {
             _finishValidator = finishValidator;
+            _partValidator = partValidator;
             _currentUser = currentUser;
         }
 
@@ -58,7 +61,8 @@ namespace ChangeOil.Services
                 .Include(r => r.Appointment).ThenInclude(a => a.Workshop)
                 .Include(r => r.Appointment).ThenInclude(a => a.Client)
                 .Include(r => r.Appointment).ThenInclude(a => a.Vehicle).ThenInclude(v => v!.VehicleBrand)
-                .Include(r => r.Appointment).ThenInclude(a => a.ServiceCategory);
+                .Include(r => r.Appointment).ThenInclude(a => a.ServiceCategory)
+                .Include(r => r.Parts).ThenInclude(rp => rp.Part);
         }
 
         protected override IEnumerable<Repair> ApplyFilters(IEnumerable<Repair> query, RepairSearch? search)
@@ -158,6 +162,63 @@ namespace ChangeOil.Services
             return await ChangeStatusAsync(id, RepairStatus.InProgress, RepairStatus.Finished, Messages.RepairCannotBeFinished, request.LabourPrice);
         }
 
+        public async Task<RepairResponse> AddPartAsync(int id, RepairPartInsertRequest request)
+        {
+            await _partValidator.ValidateAndThrowAsync(request);
+            var repair = await GetOpenRepairAsync(id);
+
+            var workshopId = await GetCurrentWorkshopIdAsync();
+            var part = await _dbContext.Parts.FirstOrDefaultAsync(p => p.Id == request.PartId && p.WorkshopId == workshopId)
+                ?? throw Failure(nameof(request.PartId), Messages.SelectedPartNotFound);
+
+            var line = repair.Parts.FirstOrDefault(rp => rp.PartId == part.Id);
+            if (line == null)
+            {
+                repair.Parts.Add(new RepairPart { PartId = part.Id, Quantity = request.Quantity, UnitPrice = part.Price });
+            }
+            else if (line.Quantity + request.Quantity > 1000)
+            {
+                throw Failure(nameof(request.Quantity), Messages.QuantityRange);
+            }
+            else
+            {
+                line.Quantity += request.Quantity;
+            }
+
+            repair.UpdatedAt = DateTime.UtcNow;
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        public async Task<RepairResponse> RemovePartAsync(int id, int repairPartId)
+        {
+            var repair = await GetOpenRepairAsync(id);
+            var line = repair.Parts.FirstOrDefault(rp => rp.Id == repairPartId)
+                ?? throw new KeyNotFoundException(Messages.RecordNotFound(repairPartId));
+
+            repair.Parts.Remove(line);
+            repair.UpdatedAt = DateTime.UtcNow;
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        /// <summary>A repair of the current workshop that is not finished, with its parts loaded.</summary>
+        private async Task<Repair> GetOpenRepairAsync(int id)
+        {
+            var repair = await _dbContext.Repairs
+                .Include(r => r.Appointment)
+                .Include(r => r.Parts)
+                .FirstOrDefaultAsync(r => r.Id == id)
+                ?? throw new KeyNotFoundException(Messages.RecordNotFound(id));
+            await EnsureCurrentWorkshopOwnsAsync(repair);
+
+            if (repair.Status == RepairStatus.Finished)
+            {
+                throw new ClientException(Messages.RepairCannotBeChanged);
+            }
+            return repair;
+        }
+
         private async Task<RepairResponse> ChangeStatusAsync(int id, RepairStatus from, RepairStatus to, string notAllowedMessage, decimal? labourPrice)
         {
             var entity = await _dbContext.Repairs.Include(r => r.Appointment).FirstOrDefaultAsync(r => r.Id == id)
@@ -180,10 +241,9 @@ namespace ChangeOil.Services
             return await GetByIdAsync(id);
         }
 
-        private async Task<int?> GetCurrentWorkshopIdAsync()
+        private Task<int?> GetCurrentWorkshopIdAsync()
         {
-            var userId = _currentUser.GetUserId();
-            return await _dbContext.Users.Where(u => u.Id == userId).Select(u => u.WorkshopId).FirstOrDefaultAsync();
+            return _dbContext.GetCurrentWorkshopIdAsync(_currentUser);
         }
 
         /// <summary>A repair of another workshop is reported as not found.</summary>

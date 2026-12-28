@@ -26,6 +26,8 @@ namespace ChangeOil.Services.Database
             SeedVehicles(modelBuilder);
             SeedAppointments(modelBuilder);
             SeedRepairs(modelBuilder);
+            SeedParts(modelBuilder);
+            SeedRepairParts(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -564,6 +566,29 @@ namespace ChangeOil.Services.Database
                     StartsAt = new DateTime(2026, 12, 21, 8, 0, 0), Note = "The brakes squeak.",
                     Status = AppointmentStatus.Completed, CreatedAt = SeedDate
                 }
+            );
+        }
+
+        private void SeedParts(ModelBuilder modelBuilder)
+        {
+            // Price list of Neretva Auto Service (workshop 1).
+            modelBuilder.Entity<Part>().HasData(
+                new Part { Id = 1, WorkshopId = 1, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 85.00m, CreatedAt = SeedDate },
+                new Part { Id = 2, WorkshopId = 1, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 65.00m, CreatedAt = SeedDate },
+                new Part { Id = 3, WorkshopId = 1, Name = "Brake fluid DOT 4 (1 l)", Price = 18.50m, CreatedAt = SeedDate },
+                new Part { Id = 4, WorkshopId = 1, Name = "Oil filter", PartNumber = "03N115562", Price = 22.00m, CreatedAt = SeedDate },
+                new Part { Id = 5, WorkshopId = 1, Name = "Engine oil 5W-30 (1 l)", Price = 16.00m, CreatedAt = SeedDate },
+                new Part { Id = 6, WorkshopId = 1, Name = "Air filter", PartNumber = "5Q0129620B", Price = 28.00m, CreatedAt = SeedDate },
+                new Part { Id = 7, WorkshopId = 1, Name = "Timing belt kit", PartNumber = "530055032", Price = 240.00m, CreatedAt = SeedDate }
+            );
+        }
+
+        private void SeedRepairParts(ModelBuilder modelBuilder)
+        {
+            // Parts used so far on the brake repair of the Golf (repair 1).
+            modelBuilder.Entity<RepairPart>().HasData(
+                new RepairPart { Id = 1, RepairId = 1, PartId = 2, Quantity = 1, UnitPrice = 65.00m },
+                new RepairPart { Id = 2, RepairId = 1, PartId = 3, Quantity = 1, UnitPrice = 18.50m }
             );
         }
 

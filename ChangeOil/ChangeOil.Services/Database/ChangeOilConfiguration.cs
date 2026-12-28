@@ -144,6 +144,30 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey<Repair>(r => r.AppointmentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Part>().HasIndex(p => new { p.WorkshopId, p.Name }).IsUnique();
+
+            modelBuilder.Entity<Part>()
+                .HasOne(p => p.Workshop)
+                .WithMany()
+                .HasForeignKey(p => p.WorkshopId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // One line per part on a repair; adding the same part again increases the quantity.
+            modelBuilder.Entity<RepairPart>().HasIndex(rp => new { rp.RepairId, rp.PartId }).IsUnique();
+
+            modelBuilder.Entity<RepairPart>()
+                .HasOne(rp => rp.Repair)
+                .WithMany(r => r.Parts)
+                .HasForeignKey(rp => rp.RepairId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // A part used on repairs cannot be deleted (the service returns a clear message first).
+            modelBuilder.Entity<RepairPart>()
+                .HasOne(rp => rp.Part)
+                .WithMany()
+                .HasForeignKey(rp => rp.PartId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

@@ -332,10 +332,9 @@ namespace ChangeOil.Services
             }
         }
 
-        private async Task<int?> GetCurrentWorkshopIdAsync()
+        private Task<int?> GetCurrentWorkshopIdAsync()
         {
-            var userId = _currentUser.GetUserId();
-            return await _dbContext.Users.Where(u => u.Id == userId).Select(u => u.WorkshopId).FirstOrDefaultAsync();
+            return _dbContext.GetCurrentWorkshopIdAsync(_currentUser);
         }
 
         /// <summary>An appointment of another workshop is reported as not found.</summary>

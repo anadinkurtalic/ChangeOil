@@ -27,6 +27,14 @@ namespace ChangeOil.Model.Responses
 
         /// <summary>Set when the repair is finished.</summary>
         public decimal? LabourPrice { get; set; }
+
+        public List<RepairPartResponse> Parts { get; set; } = new();
+
+        /// <summary>Sum of the used parts.</summary>
+        public decimal PartsPrice { get; set; }
+
+        /// <summary>Labour price + parts; this is what the client pays.</summary>
+        public decimal TotalPrice { get; set; }
         public DateTime StartedAt { get; set; }
         public DateTime? FinishedAt { get; set; }
     }

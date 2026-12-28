@@ -426,6 +426,106 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Part", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("PartNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkshopId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Parts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 85.00m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 65.00m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 18.50m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 22.00m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 16.00m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 28.00m,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 240.00m,
+                            WorkshopId = 1
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -506,6 +606,54 @@ namespace ChangeOil.Services.Migrations
                             ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
                             StartedAt = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Unspecified),
                             Status = 1
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.RepairPart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PartId");
+
+                    b.HasIndex("RepairId", "PartId")
+                        .IsUnique();
+
+                    b.ToTable("RepairParts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            PartId = 2,
+                            Quantity = 1,
+                            RepairId = 1,
+                            UnitPrice = 65.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            PartId = 3,
+                            Quantity = 1,
+                            RepairId = 1,
+                            UnitPrice = 18.50m
                         });
                 });
 
@@ -1835,6 +1983,17 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("Country");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Part", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany()
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.User", "User")
@@ -1855,6 +2014,25 @@ namespace ChangeOil.Services.Migrations
                         .IsRequired();
 
                     b.Navigation("Appointment");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.RepairPart", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Repair", "Repair")
+                        .WithMany("Parts")
+                        .HasForeignKey("RepairId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Part");
+
+                    b.Navigation("Repair");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.User", b =>
@@ -1965,6 +2143,11 @@ namespace ChangeOil.Services.Migrations
             modelBuilder.Entity("ChangeOil.Services.Database.Country", b =>
                 {
                     b.Navigation("Cities");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Repair", b =>
+                {
+                    b.Navigation("Parts");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>
