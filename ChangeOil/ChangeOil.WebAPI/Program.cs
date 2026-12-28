@@ -54,6 +54,8 @@ TypeAdapterConfig<Tag, TagResponse>.NewConfig()
     .Map(dest => dest.Name, src => LocalizedText.Pick(src.NameEn, src.NameBs));
 TypeAdapterConfig<City, CityResponse>.NewConfig()
     .Map(dest => dest.CountryName, src => LocalizedText.Pick(src.Country.NameEn, src.Country.NameBs));
+TypeAdapterConfig<Vehicle, VehicleResponse>.NewConfig()
+    .Map(dest => dest.FuelTypeName, src => LocalizedText.Pick(src.FuelType.NameEn, src.FuelType.NameBs));
 TypeAdapterConfig<Workshop, WorkshopResponse>.NewConfig()
     .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)))
     .Map(dest => dest.Services, src => src.WorkshopServiceCategories.Select(ws => ws.ServiceCategory).OrderBy(c => LocalizedText.Pick(c.NameEn, c.NameBs)));
@@ -70,6 +72,7 @@ builder.Services.AddScoped<IFuelTypeService, FuelTypeService>();
 builder.Services.AddScoped<IServiceCategoryService, ServiceCategoryService>();
 builder.Services.AddScoped<ITagService, TagService>();
 builder.Services.AddScoped<IWorkshopService, WorkshopService>();
+builder.Services.AddScoped<IVehicleService, VehicleService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
@@ -88,6 +91,8 @@ builder.Services.AddScoped<IValidator<TagInsertRequest>, TagInsertValidator>();
 builder.Services.AddScoped<IValidator<TagUpdateRequest>, TagUpdateValidator>();
 builder.Services.AddScoped<IValidator<WorkshopInsertRequest>, WorkshopInsertValidator>();
 builder.Services.AddScoped<IValidator<WorkshopUpdateRequest>, WorkshopUpdateValidator>();
+builder.Services.AddScoped<IValidator<VehicleInsertRequest>, VehicleInsertValidator>();
+builder.Services.AddScoped<IValidator<VehicleUpdateRequest>, VehicleUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));

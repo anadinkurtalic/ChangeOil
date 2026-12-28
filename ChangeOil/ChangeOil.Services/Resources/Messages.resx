@@ -201,4 +201,43 @@
   <data name="ServiceCategoryInUse" xml:space="preserve">
     <value>Service '{0}' cannot be deleted because workshops offer it.</value>
   </data>
+  <data name="FieldModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="FieldLicensePlate" xml:space="preserve">
+    <value>License plate</value>
+  </data>
+  <data name="FieldYear" xml:space="preserve">
+    <value>Year of manufacture</value>
+  </data>
+  <data name="SelectVehicleBrand" xml:space="preserve">
+    <value>Select a vehicle brand.</value>
+  </data>
+  <data name="SelectFuelType" xml:space="preserve">
+    <value>Select a fuel type.</value>
+  </data>
+  <data name="SelectedVehicleBrandNotFound" xml:space="preserve">
+    <value>The selected vehicle brand does not exist.</value>
+  </data>
+  <data name="SelectedFuelTypeNotFound" xml:space="preserve">
+    <value>The selected fuel type does not exist.</value>
+  </data>
+  <data name="InvalidLicensePlate" xml:space="preserve">
+    <value>Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Year of manufacture must be between {0} and {1}.</value>
+  </data>
+  <data name="ImageTooLarge" xml:space="preserve">
+    <value>The image can be at most {0} MB.</value>
+  </data>
+  <data name="LicensePlateAlreadyExists" xml:space="preserve">
+    <value>A vehicle with license plate '{0}' already exists.</value>
+  </data>
+  <data name="VehicleBrandInUse" xml:space="preserve">
+    <value>Vehicle brand '{0}' cannot be deleted because vehicles use it.</value>
+  </data>
+  <data name="FuelTypeInUse" xml:space="preserve">
+    <value>Fuel type '{0}' cannot be deleted because vehicles use it.</value>
+  </data>
 </root>

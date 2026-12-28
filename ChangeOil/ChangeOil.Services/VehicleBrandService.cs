@@ -1,3 +1,4 @@
+using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
@@ -41,6 +42,14 @@ namespace ChangeOil.Services
         {
             request.Name = request.Name.Trim();
             await EnsureNameIsUniqueAsync(request.Name, entity.Id);
+        }
+
+        protected override async Task BeforeDeleteAsync(VehicleBrand entity)
+        {
+            if (await _dbContext.Vehicles.AnyAsync(v => v.VehicleBrandId == entity.Id))
+            {
+                throw new ClientException(Messages.VehicleBrandInUse(entity.Name));
+            }
         }
 
         private async Task EnsureNameIsUniqueAsync(string name, int? currentId)

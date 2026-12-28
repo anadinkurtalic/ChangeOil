@@ -86,6 +86,27 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(ws => ws.ServiceCategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Vehicle>().HasIndex(v => v.LicensePlate).IsUnique();
+
+            modelBuilder.Entity<Vehicle>()
+                .HasOne(v => v.Owner)
+                .WithMany()
+                .HasForeignKey(v => v.OwnerId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Brands and fuel types that vehicles use cannot be deleted (the services return a clear message first).
+            modelBuilder.Entity<Vehicle>()
+                .HasOne(v => v.VehicleBrand)
+                .WithMany()
+                .HasForeignKey(v => v.VehicleBrandId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Vehicle>()
+                .HasOne(v => v.FuelType)
+                .WithMany()
+                .HasForeignKey(v => v.FuelTypeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

@@ -22,6 +22,7 @@ namespace ChangeOil.Services.Database
             SeedWorkshops(modelBuilder);
             SeedWorkshopTags(modelBuilder);
             SeedWorkshopServiceCategories(modelBuilder);
+            SeedVehicles(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -516,6 +517,15 @@ namespace ChangeOil.Services.Database
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 3 },
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 4 },
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 6 }
+            );
+        }
+
+        private void SeedVehicles(ModelBuilder modelBuilder)
+        {
+            // Vehicles of the test client "mobile" (user 2).
+            modelBuilder.Entity<Vehicle>().HasData(
+                new Vehicle { Id = 1, OwnerId = 2, VehicleBrandId = 1, Model = "Golf 7", LicensePlate = "A12-B-345", FuelTypeId = 2, Year = 2015, CreatedAt = SeedDate },
+                new Vehicle { Id = 2, OwnerId = 2, VehicleBrandId = 2, Model = "Octavia", LicensePlate = "M45-K-678", FuelTypeId = 1, Year = 2019, CreatedAt = SeedDate }
             );
         }
     }

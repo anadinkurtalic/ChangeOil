@@ -206,5 +206,44 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Your workshop is deactivated. Contact the platform administrator.</summary>
         public static string WorkshopDeactivated => Get(nameof(WorkshopDeactivated));
+
+        /// <summary>Model</summary>
+        public static string FieldModel => Get(nameof(FieldModel));
+
+        /// <summary>License plate</summary>
+        public static string FieldLicensePlate => Get(nameof(FieldLicensePlate));
+
+        /// <summary>Year of manufacture</summary>
+        public static string FieldYear => Get(nameof(FieldYear));
+
+        /// <summary>Select a vehicle brand.</summary>
+        public static string SelectVehicleBrand => Get(nameof(SelectVehicleBrand));
+
+        /// <summary>Select a fuel type.</summary>
+        public static string SelectFuelType => Get(nameof(SelectFuelType));
+
+        /// <summary>The selected vehicle brand does not exist.</summary>
+        public static string SelectedVehicleBrandNotFound => Get(nameof(SelectedVehicleBrandNotFound));
+
+        /// <summary>The selected fuel type does not exist.</summary>
+        public static string SelectedFuelTypeNotFound => Get(nameof(SelectedFuelTypeNotFound));
+
+        /// <summary>Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.</summary>
+        public static string InvalidLicensePlate => Get(nameof(InvalidLicensePlate));
+
+        /// <summary>Year of manufacture must be between {0} and {1}.</summary>
+        public static string YearRange(object min, object max) => Format(nameof(YearRange), min, max);
+
+        /// <summary>The image can be at most {0} MB.</summary>
+        public static string ImageTooLarge(object maxMegabytes) => Format(nameof(ImageTooLarge), maxMegabytes);
+
+        /// <summary>A vehicle with license plate '{0}' already exists.</summary>
+        public static string LicensePlateAlreadyExists(object plate) => Format(nameof(LicensePlateAlreadyExists), plate);
+
+        /// <summary>Vehicle brand '{0}' cannot be deleted because vehicles use it.</summary>
+        public static string VehicleBrandInUse(object name) => Format(nameof(VehicleBrandInUse), name);
+
+        /// <summary>Fuel type '{0}' cannot be deleted because vehicles use it.</summary>
+        public static string FuelTypeInUse(object name) => Format(nameof(FuelTypeInUse), name);
     }
 }

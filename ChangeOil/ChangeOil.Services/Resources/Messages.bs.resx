@@ -201,4 +201,43 @@
   <data name="ServiceCategoryInUse" xml:space="preserve">
     <value>Uslugu '{0}' nije moguće obrisati jer je nude servisi.</value>
   </data>
+  <data name="FieldModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="FieldLicensePlate" xml:space="preserve">
+    <value>Registarske tablice</value>
+  </data>
+  <data name="FieldYear" xml:space="preserve">
+    <value>Godina proizvodnje</value>
+  </data>
+  <data name="SelectVehicleBrand" xml:space="preserve">
+    <value>Odaberite marku vozila.</value>
+  </data>
+  <data name="SelectFuelType" xml:space="preserve">
+    <value>Odaberite vrstu goriva.</value>
+  </data>
+  <data name="SelectedVehicleBrandNotFound" xml:space="preserve">
+    <value>Odabrana marka vozila ne postoji.</value>
+  </data>
+  <data name="SelectedFuelTypeNotFound" xml:space="preserve">
+    <value>Odabrana vrsta goriva ne postoji.</value>
+  </data>
+  <data name="InvalidLicensePlate" xml:space="preserve">
+    <value>Unesite ispravne registarske tablice (slova, brojevi, razmaci i crtice), npr. A12-B-345.</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Godina proizvodnje mora biti između {0} i {1}.</value>
+  </data>
+  <data name="ImageTooLarge" xml:space="preserve">
+    <value>Slika može imati najviše {0} MB.</value>
+  </data>
+  <data name="LicensePlateAlreadyExists" xml:space="preserve">
+    <value>Vozilo s registarskim tablicama '{0}' već postoji.</value>
+  </data>
+  <data name="VehicleBrandInUse" xml:space="preserve">
+    <value>Marku vozila '{0}' nije moguće obrisati jer je koriste vozila.</value>
+  </data>
+  <data name="FuelTypeInUse" xml:space="preserve">
+    <value>Vrstu goriva '{0}' nije moguće obrisati jer je koriste vozila.</value>
+  </data>
 </root>
