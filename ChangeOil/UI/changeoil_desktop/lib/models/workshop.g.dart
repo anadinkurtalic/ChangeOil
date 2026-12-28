@@ -23,6 +23,9 @@ Workshop _$WorkshopFromJson(Map<String, dynamic> json) => Workshop(
   tags: (json['tags'] as List<dynamic>?)
       ?.map((e) => Tag.fromJson(e as Map<String, dynamic>))
       .toList(),
+  services: (json['services'] as List<dynamic>?)
+      ?.map((e) => ServiceCategory.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$WorkshopToJson(Workshop instance) => <String, dynamic>{
@@ -40,4 +43,5 @@ Map<String, dynamic> _$WorkshopToJson(Workshop instance) => <String, dynamic>{
   'closesAt': instance.closesAt,
   'isActive': instance.isActive,
   'tags': instance.tags,
+  'services': instance.services,
 };

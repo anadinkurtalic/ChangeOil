@@ -71,6 +71,21 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(wt => wt.TagId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<WorkshopServiceCategory>().HasKey(ws => new { ws.WorkshopId, ws.ServiceCategoryId });
+
+            modelBuilder.Entity<WorkshopServiceCategory>()
+                .HasOne(ws => ws.Workshop)
+                .WithMany(w => w.WorkshopServiceCategories)
+                .HasForeignKey(ws => ws.WorkshopId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // A service that is still offered by a workshop cannot be deleted (the service returns a clear message first).
+            modelBuilder.Entity<WorkshopServiceCategory>()
+                .HasOne(ws => ws.ServiceCategory)
+                .WithMany()
+                .HasForeignKey(ws => ws.ServiceCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

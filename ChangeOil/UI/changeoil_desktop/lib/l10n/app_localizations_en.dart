@@ -499,4 +499,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAtLeastOneTag => 'Select at least one tag.';
+
+  @override
+  String get services => 'Services';
+
+  @override
+  String get allServices => 'All services';
+
+  @override
+  String get selectAtLeastOneService => 'Select at least one service.';
+
+  @override
+  String get servicesHint =>
+      'Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done.';
 }

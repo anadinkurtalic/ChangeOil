@@ -24,6 +24,9 @@ namespace ChangeOil.Model.Requests
 
         public List<int> TagIds { get; set; } = new();
 
+        /// <summary>Services the workshop offers; clients choose one of them when booking.</summary>
+        public List<int> ServiceCategoryIds { get; set; } = new();
+
         /// <summary>An inactive workshop is hidden in the mobile app and its employees cannot sign in.</summary>
         public bool IsActive { get; set; } = true;
     }

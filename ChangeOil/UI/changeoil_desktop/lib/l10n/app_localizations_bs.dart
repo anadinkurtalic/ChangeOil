@@ -495,4 +495,17 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get selectAtLeastOneTag => 'Odaberite barem jednu oznaku.';
+
+  @override
+  String get services => 'Usluge';
+
+  @override
+  String get allServices => 'Sve usluge';
+
+  @override
+  String get selectAtLeastOneService => 'Odaberite barem jednu uslugu.';
+
+  @override
+  String get servicesHint =>
+      'Klijenti biraju jednu od ovih usluga pri zakazivanju termina. Cijena se određuje na popravci kada je posao završen.';
 }

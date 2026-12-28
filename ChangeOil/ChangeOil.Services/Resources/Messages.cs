@@ -189,6 +189,15 @@ namespace ChangeOil.Services.Resources
         /// <summary>One of the selected tags does not exist.</summary>
         public static string SelectedTagNotFound => Get(nameof(SelectedTagNotFound));
 
+        /// <summary>Select at least one service.</summary>
+        public static string SelectAtLeastOneService => Get(nameof(SelectAtLeastOneService));
+
+        /// <summary>One of the selected services does not exist.</summary>
+        public static string SelectedServiceNotFound => Get(nameof(SelectedServiceNotFound));
+
+        /// <summary>Service '{0}' cannot be deleted because workshops offer it.</summary>
+        public static string ServiceCategoryInUse(object name) => Format(nameof(ServiceCategoryInUse), name);
+
         /// <summary>Workshop '{0}' already exists in the selected city.</summary>
         public static string WorkshopAlreadyExists(object name) => Format(nameof(WorkshopAlreadyExists), name);
 

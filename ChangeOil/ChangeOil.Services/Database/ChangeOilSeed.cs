@@ -21,6 +21,7 @@ namespace ChangeOil.Services.Database
             SeedTags(modelBuilder);
             SeedWorkshops(modelBuilder);
             SeedWorkshopTags(modelBuilder);
+            SeedWorkshopServiceCategories(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -464,6 +465,57 @@ namespace ChangeOil.Services.Database
                 new WorkshopTag { WorkshopId = 8, TagId = 1 },
                 new WorkshopTag { WorkshopId = 8, TagId = 9 },
                 new WorkshopTag { WorkshopId = 8, TagId = 7 }
+            );
+        }
+
+        private void SeedWorkshopServiceCategories(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<WorkshopServiceCategory>().HasData(
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 6 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 7 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 5 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 9 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 6 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 7 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 9 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 8 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 6 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 7 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 8 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 9 },
+                new WorkshopServiceCategory { WorkshopId = 6, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 6, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 6, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 6, ServiceCategoryId = 5 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 5 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 8 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 10 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 1 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 2 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 3 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 4 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 6 }
             );
         }
     }

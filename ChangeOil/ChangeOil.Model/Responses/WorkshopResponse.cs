@@ -16,5 +16,6 @@ namespace ChangeOil.Model.Responses
         public TimeOnly ClosesAt { get; set; }
         public bool IsActive { get; set; }
         public List<TagResponse> Tags { get; set; } = new();
+        public List<ServiceCategoryResponse> Services { get; set; } = new();
     }
 }

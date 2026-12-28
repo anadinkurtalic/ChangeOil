@@ -208,45 +208,51 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
       return Center(child: Text(AppLocalizations.of(context).noRecordsFound));
     }
 
+    // The table fills the card; on a narrow window it scrolls sideways instead of overflowing.
     return Card(
-      child: SingleChildScrollView(
-        child: SizedBox(
-          width: double.infinity,
-          child: DataTable(
-            columns: [
-              ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
-              DataColumn(label: Text(l10n.actions)),
-            ],
-            rows: _items
-                .map(
-                  (item) => DataRow(
-                    cells: [
-                      ...widget.columns.map((c) => DataCell(c.cell(item))),
-                      DataCell(
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: l10n.edit,
-                              icon: const Icon(Icons.edit_outlined),
-                              onPressed: () => _edit(item),
-                            ),
-                            if (widget.onDelete != null)
-                              IconButton(
-                                tooltip: l10n.delete,
-                                icon: Icon(
-                                  Icons.delete_outline,
-                                  color: Theme.of(context).colorScheme.error,
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: constraints.maxWidth),
+              child: DataTable(
+                columns: [
+                  ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
+                  DataColumn(label: Text(l10n.actions)),
+                ],
+                rows: _items
+                    .map(
+                      (item) => DataRow(
+                        cells: [
+                          ...widget.columns.map((c) => DataCell(c.cell(item))),
+                          DataCell(
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  tooltip: l10n.edit,
+                                  icon: const Icon(Icons.edit_outlined),
+                                  onPressed: () => _edit(item),
                                 ),
-                                onPressed: () => _delete(item),
-                              ),
-                          ],
-                        ),
+                                if (widget.onDelete != null)
+                                  IconButton(
+                                    tooltip: l10n.delete,
+                                    icon: Icon(
+                                      Icons.delete_outline,
+                                      color: Theme.of(context).colorScheme.error,
+                                    ),
+                                    onPressed: () => _delete(item),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                )
-                .toList(),
+                    )
+                    .toList(),
+              ),
+            ),
           ),
         ),
       ),

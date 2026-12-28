@@ -136,5 +136,9 @@
   "longitudeRange": "Geografska dužina mora biti između -180 i 180, npr. 17.8078.",
   "selectTime": "Odaberite vrijeme.",
   "openingBeforeClosing": "Vrijeme otvaranja mora biti prije vremena zatvaranja.",
-  "selectAtLeastOneTag": "Odaberite barem jednu oznaku."
+  "selectAtLeastOneTag": "Odaberite barem jednu oznaku.",
+  "services": "Usluge",
+  "allServices": "Sve usluge",
+  "selectAtLeastOneService": "Odaberite barem jednu uslugu.",
+  "servicesHint": "Klijenti biraju jednu od ovih usluga pri zakazivanju termina. Cijena se određuje na popravci kada je posao završen."
 }

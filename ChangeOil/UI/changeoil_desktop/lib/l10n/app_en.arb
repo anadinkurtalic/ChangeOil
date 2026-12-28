@@ -398,5 +398,9 @@
   "longitudeRange": "Longitude must be between -180 and 180, e.g. 17.8078.",
   "selectTime": "Select a time.",
   "openingBeforeClosing": "The opening time must be earlier than the closing time.",
-  "selectAtLeastOneTag": "Select at least one tag."
+  "selectAtLeastOneTag": "Select at least one tag.",
+  "services": "Services",
+  "allServices": "All services",
+  "selectAtLeastOneService": "Select at least one service.",
+  "servicesHint": "Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done."
 }

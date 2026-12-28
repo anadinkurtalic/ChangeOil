@@ -43,6 +43,9 @@ namespace ChangeOil.Services.Validators
 
             RuleFor(x => x.TagIds)
                 .NotEmpty().WithMessage(_ => Messages.SelectAtLeastOneTag);
+
+            RuleFor(x => x.ServiceCategoryIds)
+                .NotEmpty().WithMessage(_ => Messages.SelectAtLeastOneService);
         }
     }
 }

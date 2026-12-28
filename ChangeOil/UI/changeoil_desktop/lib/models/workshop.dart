@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'service_category.dart';
 import 'tag.dart';
 
 part 'workshop.g.dart';
@@ -22,6 +23,7 @@ class Workshop {
   final String? closesAt;
   final bool? isActive;
   final List<Tag>? tags;
+  final List<ServiceCategory>? services;
 
   Workshop({
     this.id,
@@ -38,6 +40,7 @@ class Workshop {
     this.closesAt,
     this.isActive,
     this.tags,
+    this.services,
   });
 
   factory Workshop.fromJson(Map<String, dynamic> json) => _$WorkshopFromJson(json);

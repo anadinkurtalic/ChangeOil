@@ -192,4 +192,13 @@
   <data name="WorkshopDeactivated" xml:space="preserve">
     <value>Your workshop is deactivated. Contact the platform administrator.</value>
   </data>
+  <data name="SelectAtLeastOneService" xml:space="preserve">
+    <value>Select at least one service.</value>
+  </data>
+  <data name="SelectedServiceNotFound" xml:space="preserve">
+    <value>One of the selected services does not exist.</value>
+  </data>
+  <data name="ServiceCategoryInUse" xml:space="preserve">
+    <value>Service '{0}' cannot be deleted because workshops offer it.</value>
+  </data>
 </root>

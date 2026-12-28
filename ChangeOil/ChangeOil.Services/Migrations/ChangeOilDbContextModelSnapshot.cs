@@ -1161,6 +1161,248 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.WorkshopServiceCategory", b =>
+                {
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ServiceCategoryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WorkshopId", "ServiceCategoryId");
+
+                    b.HasIndex("ServiceCategoryId");
+
+                    b.ToTable("WorkshopServiceCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 5
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 9
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 9
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 8
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 8
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 9
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            ServiceCategoryId = 5
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 5
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 8
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 10
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 1
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 2
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 3
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 4
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 6
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.WorkshopTag", b =>
                 {
                     b.Property<int>("WorkshopId")
@@ -1365,6 +1607,25 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("City");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.WorkshopServiceCategory", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.ServiceCategory", "ServiceCategory")
+                        .WithMany()
+                        .HasForeignKey("ServiceCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany("WorkshopServiceCategories")
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceCategory");
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.WorkshopTag", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.Tag", "Tag")
@@ -1404,6 +1665,8 @@ namespace ChangeOil.Services.Migrations
             modelBuilder.Entity("ChangeOil.Services.Database.Workshop", b =>
                 {
                     b.Navigation("Administrators");
+
+                    b.Navigation("WorkshopServiceCategories");
 
                     b.Navigation("WorkshopTags");
                 });

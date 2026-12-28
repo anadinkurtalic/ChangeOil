@@ -46,7 +46,8 @@ namespace ChangeOil.Services
 
             return Task.FromResult<IQueryable<Workshop>>(query
                 .Include(w => w.City)
-                .Include(w => w.WorkshopTags).ThenInclude(wt => wt.Tag));
+                .Include(w => w.WorkshopTags).ThenInclude(wt => wt.Tag)
+                .Include(w => w.WorkshopServiceCategories).ThenInclude(ws => ws.ServiceCategory));
         }
 
         protected override IEnumerable<Workshop> ApplyFilters(IEnumerable<Workshop> query, WorkshopSearch? search)
@@ -66,6 +67,11 @@ namespace ChangeOil.Services
                 query = query.Where(w => w.WorkshopTags.Any(wt => wt.TagId == search.TagId.Value));
             }
 
+            if (search?.ServiceCategoryId.HasValue == true)
+            {
+                query = query.Where(w => w.WorkshopServiceCategories.Any(ws => ws.ServiceCategoryId == search.ServiceCategoryId.Value));
+            }
+
             if (search?.IsActive.HasValue == true)
             {
                 query = query.Where(w => w.IsActive == search.IsActive.Value);
@@ -78,7 +84,7 @@ namespace ChangeOil.Services
         {
             request.Name = request.Name.Trim();
             request.Address = request.Address.Trim();
-            await EnsureReferencesExistAsync(request.CityId, request.TagIds);
+            await EnsureReferencesExistAsync(request.CityId, request.TagIds, request.ServiceCategoryIds);
             await EnsureNameIsUniqueAsync(request.Name, request.CityId, null);
 
             var employee = request.Employee;
@@ -110,6 +116,11 @@ namespace ChangeOil.Services
                 workshop.WorkshopTags.Add(new WorkshopTag { TagId = tagId });
             }
 
+            foreach (var serviceCategoryId in request.ServiceCategoryIds.Distinct())
+            {
+                workshop.WorkshopServiceCategories.Add(new WorkshopServiceCategory { ServiceCategoryId = serviceCategoryId });
+            }
+
             // The employee account is saved in the same SaveChanges call, so the workshop and the account
             // are created together or not at all.
             var employee = request.Employee;
@@ -136,11 +147,12 @@ namespace ChangeOil.Services
         {
             request.Name = request.Name.Trim();
             request.Address = request.Address.Trim();
-            await EnsureReferencesExistAsync(request.CityId, request.TagIds);
+            await EnsureReferencesExistAsync(request.CityId, request.TagIds, request.ServiceCategoryIds);
             await EnsureNameIsUniqueAsync(request.Name, request.CityId, entity.Id);
 
-            // The current tags are needed to replace them with the selected ones.
+            // The current tags and services are needed to replace them with the selected ones.
             await _dbContext.Entry(entity).Collection(w => w.WorkshopTags).LoadAsync();
+            await _dbContext.Entry(entity).Collection(w => w.WorkshopServiceCategories).LoadAsync();
         }
 
         protected override void MapUpdateRequestToEntity(WorkshopUpdateRequest request, Workshop entity)
@@ -156,6 +168,16 @@ namespace ChangeOil.Services
             {
                 entity.WorkshopTags.Add(new WorkshopTag { WorkshopId = entity.Id, TagId = tagId });
             }
+
+            var selectedServices = request.ServiceCategoryIds.Distinct().ToHashSet();
+            foreach (var removed in entity.WorkshopServiceCategories.Where(ws => !selectedServices.Contains(ws.ServiceCategoryId)).ToList())
+            {
+                entity.WorkshopServiceCategories.Remove(removed);
+            }
+            foreach (var serviceCategoryId in selectedServices.Where(id => entity.WorkshopServiceCategories.All(ws => ws.ServiceCategoryId != id)))
+            {
+                entity.WorkshopServiceCategories.Add(new WorkshopServiceCategory { WorkshopId = entity.Id, ServiceCategoryId = serviceCategoryId });
+            }
         }
 
         protected override Task BeforeDeleteAsync(Workshop entity)
@@ -163,7 +185,7 @@ namespace ChangeOil.Services
             throw new ClientException(Messages.WorkshopCannotBeDeleted);
         }
 
-        private async Task EnsureReferencesExistAsync(int cityId, List<int> tagIds)
+        private async Task EnsureReferencesExistAsync(int cityId, List<int> tagIds, List<int> serviceCategoryIds)
         {
             var failures = new List<ValidationFailure>();
 
@@ -176,6 +198,12 @@ namespace ChangeOil.Services
             if (await _dbContext.Tags.CountAsync(t => distinctTagIds.Contains(t.Id)) != distinctTagIds.Count)
             {
                 failures.Add(new ValidationFailure(nameof(WorkshopInsertRequest.TagIds), Messages.SelectedTagNotFound));
+            }
+
+            var distinctServiceIds = serviceCategoryIds.Distinct().ToList();
+            if (await _dbContext.ServiceCategories.CountAsync(c => distinctServiceIds.Contains(c.Id)) != distinctServiceIds.Count)
+            {
+                failures.Add(new ValidationFailure(nameof(WorkshopInsertRequest.ServiceCategoryIds), Messages.SelectedServiceNotFound));
             }
 
             if (failures.Count > 0)

@@ -55,7 +55,8 @@ TypeAdapterConfig<Tag, TagResponse>.NewConfig()
 TypeAdapterConfig<City, CityResponse>.NewConfig()
     .Map(dest => dest.CountryName, src => LocalizedText.Pick(src.Country.NameEn, src.Country.NameBs));
 TypeAdapterConfig<Workshop, WorkshopResponse>.NewConfig()
-    .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)));
+    .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)))
+    .Map(dest => dest.Services, src => src.WorkshopServiceCategories.Select(ws => ws.ServiceCategory).OrderBy(c => LocalizedText.Pick(c.NameEn, c.NameBs)));
 
 // Application services
 builder.Services.AddScoped<IUserService, UserService>();

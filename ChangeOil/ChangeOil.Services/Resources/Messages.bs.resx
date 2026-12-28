@@ -192,4 +192,13 @@
   <data name="WorkshopDeactivated" xml:space="preserve">
     <value>Vaš servis je deaktiviran. Obratite se administratoru platforme.</value>
   </data>
+  <data name="SelectAtLeastOneService" xml:space="preserve">
+    <value>Odaberite barem jednu uslugu.</value>
+  </data>
+  <data name="SelectedServiceNotFound" xml:space="preserve">
+    <value>Jedna od odabranih usluga ne postoji.</value>
+  </data>
+  <data name="ServiceCategoryInUse" xml:space="preserve">
+    <value>Uslugu '{0}' nije moguće obrisati jer je nude servisi.</value>
+  </data>
 </root>

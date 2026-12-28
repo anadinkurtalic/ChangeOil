@@ -48,6 +48,8 @@ namespace ChangeOil.Services.Database
 
         public ICollection<WorkshopTag> WorkshopTags { get; set; } = new List<WorkshopTag>();
 
+        public ICollection<WorkshopServiceCategory> WorkshopServiceCategories { get; set; } = new List<WorkshopServiceCategory>();
+
         public ICollection<User> Administrators { get; set; } = new List<User>();
     }
 }

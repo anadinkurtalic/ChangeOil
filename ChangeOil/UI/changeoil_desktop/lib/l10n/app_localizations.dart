@@ -916,6 +916,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select at least one tag.'**
   String get selectAtLeastOneTag;
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @allServices.
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get allServices;
+
+  /// No description provided for @selectAtLeastOneService.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one service.'**
+  String get selectAtLeastOneService;
+
+  /// No description provided for @servicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done.'**
+  String get servicesHint;
 }
 
 class _AppLocalizationsDelegate

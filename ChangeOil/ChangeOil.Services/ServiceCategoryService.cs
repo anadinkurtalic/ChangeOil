@@ -1,3 +1,4 @@
+using ChangeOil.Model.Exceptions;
 using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
@@ -46,6 +47,14 @@ namespace ChangeOil.Services
             request.NameEn = request.NameEn.Trim();
             request.NameBs = request.NameBs.Trim();
             await EnsureNamesAreUniqueAsync(request.NameEn, request.NameBs, entity.Id);
+        }
+
+        protected override async Task BeforeDeleteAsync(ServiceCategory entity)
+        {
+            if (await _dbContext.WorkshopServiceCategories.AnyAsync(ws => ws.ServiceCategoryId == entity.Id))
+            {
+                throw new ClientException(Messages.ServiceCategoryInUse(LocalizedText.Pick(entity.NameEn, entity.NameBs)));
+            }
         }
 
         private async Task EnsureNamesAreUniqueAsync(string nameEn, string nameBs, int? currentId)

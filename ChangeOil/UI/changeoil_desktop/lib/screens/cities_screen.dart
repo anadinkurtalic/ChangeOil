@@ -122,14 +122,15 @@ class _CitiesScreenState extends State<CitiesScreen> {
           ListColumn(l10n.name, (c) => Text(c.name ?? '')),
           ListColumn(l10n.country, (c) => Text(c.countryName ?? '')),
         ],
-        filters: Row(
+        filters: Wrap(
+          spacing: 16,
+          runSpacing: 12,
           children: [
             SearchField(
               controller: _nameController,
               label: l10n.searchByName,
               onSearch: _search,
             ),
-            const SizedBox(width: 16),
             SizedBox(
               width: 250,
               child: DropdownButtonFormField<int?>(

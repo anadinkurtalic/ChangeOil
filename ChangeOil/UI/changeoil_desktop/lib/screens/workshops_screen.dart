@@ -5,9 +5,11 @@ import '../l10n/app_localizations.dart';
 import '../layouts/master_screen.dart';
 import '../models/city.dart';
 import '../models/search_result.dart';
+import '../models/service_category.dart';
 import '../models/tag.dart';
 import '../models/workshop.dart';
 import '../providers/city_provider.dart';
+import '../providers/service_category_provider.dart';
 import '../providers/tag_provider.dart';
 import '../providers/workshop_provider.dart';
 import '../theme/app_theme.dart';
@@ -26,6 +28,12 @@ Future<List<City>> _loadCities(BuildContext context) async {
   return result.items ?? [];
 }
 
+/// Loads all service categories (the services a workshop can offer).
+Future<List<ServiceCategory>> _loadServices(BuildContext context) async {
+  final result = await context.read<ServiceCategoryProvider>().get(filter: {'pageSize': 1000});
+  return result.items ?? [];
+}
+
 /// Workshops of the platform, managed by the platform administrator.
 /// Workshops are not deleted, only deactivated (appointments and repairs are linked to them).
 class WorkshopsScreen extends StatefulWidget {
@@ -40,14 +48,16 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
   final _nameController = TextEditingController();
   late final WorkshopProvider _provider;
   List<City> _cities = [];
+  List<ServiceCategory> _services = [];
   int? _cityId;
+  int? _serviceCategoryId;
   bool? _isActive;
 
   @override
   void initState() {
     super.initState();
     _provider = context.read<WorkshopProvider>();
-    _loadCityFilter();
+    _loadFilterOptions();
   }
 
   @override
@@ -56,11 +66,16 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
     super.dispose();
   }
 
-  Future<void> _loadCityFilter() async {
+  Future<void> _loadFilterOptions() async {
     try {
       final cities = await _loadCities(context);
+      if (!mounted) return;
+      final services = await _loadServices(context);
       if (mounted) {
-        setState(() => _cities = cities);
+        setState(() {
+          _cities = cities;
+          _services = services;
+        });
       }
     } on ApiClientException catch (e) {
       if (mounted) {
@@ -76,6 +91,7 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
         ...paging,
         if (name.isNotEmpty) 'name': name,
         if (_cityId != null) 'cityId': _cityId,
+        if (_serviceCategoryId != null) 'serviceCategoryId': _serviceCategoryId,
         if (_isActive != null) 'isActive': _isActive,
       },
     );
@@ -102,6 +118,18 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
     return true;
   }
 
+  /// Comma-separated names (services, tags) shortened to two lines.
+  static Widget _namesCell(Iterable<String?> names) {
+    return SizedBox(
+      width: 200,
+      child: Text(
+        names.whereType<String>().join(', '),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -114,19 +142,9 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
         columns: [
           ListColumn(l10n.name, (w) => Text(w.name ?? '')),
           ListColumn(l10n.city, (w) => Text(w.cityName ?? '')),
-          ListColumn(l10n.address, (w) => Text(w.address ?? '')),
           ListColumn(l10n.phone, (w) => Text(w.phoneNumber ?? '')),
-          ListColumn(
-            l10n.tags,
-            (w) => SizedBox(
-              width: 220,
-              child: Text(
-                (w.tags ?? []).map((t) => t.name ?? '').join(', '),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ),
+          ListColumn(l10n.services, (w) => _namesCell((w.services ?? []).map((s) => s.name))),
+          ListColumn(l10n.tags, (w) => _namesCell((w.tags ?? []).map((t) => t.name))),
           ListColumn(
             l10n.status,
             (w) => w.isActive == true
@@ -134,14 +152,15 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
                 : StatusChip.neutral(label: l10n.inactive),
           ),
         ],
-        filters: Row(
+        filters: Wrap(
+          spacing: 16,
+          runSpacing: 12,
           children: [
             SearchField(
               controller: _nameController,
               label: l10n.searchByName,
               onSearch: _search,
             ),
-            const SizedBox(width: 16),
             SizedBox(
               width: 220,
               child: DropdownButtonFormField<int?>(
@@ -160,7 +179,24 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
                 },
               ),
             ),
-            const SizedBox(width: 16),
+            SizedBox(
+              width: 220,
+              child: DropdownButtonFormField<int?>(
+                initialValue: _serviceCategoryId,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.services, isDense: true),
+                items: [
+                  DropdownMenuItem<int?>(value: null, child: Text(l10n.allServices)),
+                  ..._services.map(
+                    (s) => DropdownMenuItem<int?>(value: s.id, child: Text(s.name ?? '')),
+                  ),
+                ],
+                onChanged: (value) {
+                  _serviceCategoryId = value;
+                  _search();
+                },
+              ),
+            ),
             SizedBox(
               width: 170,
               child: DropdownButtonFormField<bool?>(
@@ -227,8 +263,10 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
 
   List<City>? _cities;
   List<Tag>? _tags;
+  List<ServiceCategory>? _services;
   int? _cityId;
   late Set<int> _tagIds;
+  late Set<int> _serviceIds;
   TimeOfDay? _opensAt;
   TimeOfDay? _closesAt;
   late bool _isActive;
@@ -253,6 +291,7 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
     _closesAtText = TextEditingController(text: _formatTime(_closesAt));
     _cityId = workshop?.cityId;
     _tagIds = {...?workshop?.tags?.map((t) => t.id).whereType<int>()};
+    _serviceIds = {...?workshop?.services?.map((s) => s.id).whereType<int>()};
     _isActive = workshop?.isActive ?? true;
     _loadOptions();
   }
@@ -272,10 +311,13 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
     try {
       final tagProvider = context.read<TagProvider>();
       final cities = await _loadCities(context);
+      if (!mounted) return;
+      final services = await _loadServices(context);
       final tags = await tagProvider.get(filter: {'pageSize': 1000});
       if (mounted) {
         setState(() {
           _cities = cities;
+          _services = services;
           _tags = tags.items ?? [];
         });
       }
@@ -283,6 +325,7 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
       if (mounted) {
         setState(() {
           _cities = [];
+          _services = [];
           _tags = [];
           _generalError = e.message;
         });
@@ -343,6 +386,7 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
       'opensAt': '${_formatTime(_opensAt)}:00',
       'closesAt': '${_formatTime(_closesAt)}:00',
       'tagIds': _tagIds.toList(),
+      'serviceCategoryIds': _serviceIds.toList(),
       if (_isNew)
         'employee': {
           'firstName': _employeeFirstName.text.trim(),
@@ -410,6 +454,50 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
     );
   }
 
+  /// Multi-select with chips (used for services and tags). [errorKey] is the request field the API reports errors for.
+  Widget _chipSelector({
+    required List<({int id, String name})> options,
+    required Set<int> selected,
+    required String errorKey,
+    required String emptyMessage,
+  }) {
+    return FormField<Set<int>>(
+      validator: (_) => selected.isEmpty ? emptyMessage : _serverErrors.of(errorKey),
+      builder: (field) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: options
+                .map(
+                  (option) => FilterChip(
+                    label: Text(option.name),
+                    selected: selected.contains(option.id),
+                    onSelected: (isSelected) {
+                      setState(() {
+                        isSelected ? selected.add(option.id) : selected.remove(option.id);
+                      });
+                      _serverErrors.clear(errorKey);
+                      field.didChange(selected);
+                    },
+                  ),
+                )
+                .toList(),
+          ),
+          if (field.errorText != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, left: 12),
+              child: Text(
+                field.errorText!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   static Widget _pair(Widget first, Widget second) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -436,6 +524,7 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
     final l10n = AppLocalizations.of(context);
     final cities = _cities;
     final tags = _tags;
+    final services = _services;
     const gap = SizedBox(height: 12);
 
     return FormDialog<_SavedWorkshop>(
@@ -444,7 +533,7 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
       generalError: _generalError,
       onSave: _save,
       width: 640,
-      children: cities == null || tags == null
+      children: cities == null || tags == null || services == null
           ? [const Center(child: CircularProgressIndicator())]
           : [
               _section(l10n.workshopDetailsSection),
@@ -510,41 +599,21 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
                 _timeField(_opensAtText, l10n.opensAt, opens: true),
                 _timeField(_closesAtText, l10n.closesAt, opens: false),
               ),
+              _section(l10n.services),
+              Text(l10n.servicesHint, style: const TextStyle(color: AppColors.textSecondary)),
+              gap,
+              _chipSelector(
+                options: [for (final s in services) (id: s.id!, name: s.name ?? '')],
+                selected: _serviceIds,
+                errorKey: 'serviceCategoryIds',
+                emptyMessage: l10n.selectAtLeastOneService,
+              ),
               _section(l10n.tags),
-              FormField<Set<int>>(
-                validator: (_) => _tagIds.isEmpty ? l10n.selectAtLeastOneTag : _serverErrors.of('tagIds'),
-                builder: (field) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: tags
-                          .map(
-                            (tag) => FilterChip(
-                              label: Text(tag.name ?? ''),
-                              selected: _tagIds.contains(tag.id),
-                              onSelected: (selected) {
-                                setState(() {
-                                  selected ? _tagIds.add(tag.id!) : _tagIds.remove(tag.id);
-                                });
-                                _serverErrors.clear('tagIds');
-                                field.didChange(_tagIds);
-                              },
-                            ),
-                          )
-                          .toList(),
-                    ),
-                    if (field.errorText != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6, left: 12),
-                        child: Text(
-                          field.errorText!,
-                          style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
-                        ),
-                      ),
-                  ],
-                ),
+              _chipSelector(
+                options: [for (final t in tags) (id: t.id!, name: t.name ?? '')],
+                selected: _tagIds,
+                errorKey: 'tagIds',
+                emptyMessage: l10n.selectAtLeastOneTag,
               ),
               if (_isNew) ...[
                 _section(l10n.employeeAccountSection),
