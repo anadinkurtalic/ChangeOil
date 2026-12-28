@@ -23,6 +23,7 @@ namespace ChangeOil.Services.Database
         public DbSet<WorkshopServiceCategory> WorkshopServiceCategories { get; set; }
         public DbSet<Vehicle> Vehicles { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<Repair> Repairs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

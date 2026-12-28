@@ -25,6 +25,7 @@ namespace ChangeOil.Services.Database
             SeedWorkshopServiceCategories(modelBuilder);
             SeedVehicles(modelBuilder);
             SeedAppointments(modelBuilder);
+            SeedRepairs(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -555,6 +556,27 @@ namespace ChangeOil.Services.Database
                     WalkInCustomerName = "Mirsad Hodžić", WalkInCustomerPhone = "+387 61 222 333",
                     WalkInVehicleDescription = "Opel Astra, A11-B-111",
                     Status = AppointmentStatus.Approved, CreatedAt = SeedDate
+                },
+                // The Golf was brought in for its brake appointment, so a repair was opened from it.
+                new Appointment
+                {
+                    Id = 4, WorkshopId = 1, ClientId = 2, VehicleId = 1, ServiceCategoryId = 4,
+                    StartsAt = new DateTime(2026, 12, 21, 8, 0, 0), Note = "The brakes squeak.",
+                    Status = AppointmentStatus.Completed, CreatedAt = SeedDate
+                }
+            );
+        }
+
+        private void SeedRepairs(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Repair>().HasData(
+                new Repair
+                {
+                    Id = 1, AppointmentId = 4,
+                    ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
+                    EstimatedDaysMin = 3, EstimatedDaysMax = 4,
+                    Status = RepairStatus.WaitingForParts,
+                    StartedAt = new DateTime(2026, 12, 21, 8, 30, 0)
                 }
             );
         }

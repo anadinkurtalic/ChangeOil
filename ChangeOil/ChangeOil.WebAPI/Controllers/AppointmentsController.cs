@@ -36,13 +36,6 @@ public class AppointmentsController
         return Ok(await _service.ChangeStatusAsync(id, AppointmentStatus.Approved));
     }
 
-    [HttpPut("{id}/Complete")]
-    [Authorization(RoleNames.Workshop)]
-    public async Task<ActionResult<AppointmentResponse>> Complete(int id)
-    {
-        return Ok(await _service.ChangeStatusAsync(id, AppointmentStatus.Completed));
-    }
-
     [HttpPut("{id}/Cancel")]
     public async Task<ActionResult<AppointmentResponse>> Cancel(int id)
     {

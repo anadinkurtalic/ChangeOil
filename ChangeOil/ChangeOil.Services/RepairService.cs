@@ -1,0 +1,210 @@
+using ChangeOil.Model.Access;
+using ChangeOil.Model.Enums;
+using ChangeOil.Model.Exceptions;
+using ChangeOil.Model.Requests;
+using ChangeOil.Model.Responses;
+using ChangeOil.Model.SearchObjects;
+using ChangeOil.Services.Database;
+using ChangeOil.Services.Resources;
+using FluentValidation;
+using FluentValidation.Results;
+using Microsoft.EntityFrameworkCore;
+
+namespace ChangeOil.Services
+{
+    /// <summary>
+    /// Repairs. A workshop employee opens a repair from an approved appointment of their workshop and leads it to the end;
+    /// a client only reads the repairs of their own vehicles (live repair status in the mobile app).
+    /// </summary>
+    public class RepairService
+        : BaseCRUDService<Repair, RepairResponse, RepairSearch, RepairInsertRequest, RepairUpdateRequest>,
+          IRepairService
+    {
+        private readonly IAuthenticatedUserAccessor _currentUser;
+        private readonly IValidator<RepairFinishRequest> _finishValidator;
+
+        // The appointment checked in BeforeInsertAsync; it is marked as completed together with the new repair.
+        private Appointment? _appointment;
+
+        public RepairService(
+            ChangeOilDbContext dbContext,
+            MapsterMapper.IMapper mapper,
+            IValidator<RepairInsertRequest> insertValidator,
+            IValidator<RepairUpdateRequest> updateValidator,
+            IValidator<RepairFinishRequest> finishValidator,
+            IAuthenticatedUserAccessor currentUser)
+            : base(dbContext, mapper, insertValidator, updateValidator)
+        {
+            _finishValidator = finishValidator;
+            _currentUser = currentUser;
+        }
+
+        private bool IsClient => _currentUser.IsInRole(RoleNames.Client);
+
+        protected override async Task<IQueryable<Repair>> IncludeRelatedEntitiesAsync(RepairSearch? search, IQueryable<Repair> query)
+        {
+            if (IsClient)
+            {
+                var userId = _currentUser.GetUserId();
+                query = query.Where(r => r.Appointment.ClientId == userId);
+            }
+            else
+            {
+                var workshopId = await GetCurrentWorkshopIdAsync();
+                query = query.Where(r => r.Appointment.WorkshopId == workshopId);
+            }
+
+            return query
+                .Include(r => r.Appointment).ThenInclude(a => a.Workshop)
+                .Include(r => r.Appointment).ThenInclude(a => a.Client)
+                .Include(r => r.Appointment).ThenInclude(a => a.Vehicle).ThenInclude(v => v!.VehicleBrand)
+                .Include(r => r.Appointment).ThenInclude(a => a.ServiceCategory);
+        }
+
+        protected override IEnumerable<Repair> ApplyFilters(IEnumerable<Repair> query, RepairSearch? search)
+        {
+            if (search?.Status.HasValue == true)
+            {
+                query = query.Where(r => r.Status == search.Status.Value);
+            }
+
+            if (search?.DateFrom.HasValue == true)
+            {
+                query = query.Where(r => r.StartedAt >= search.DateFrom.Value.Date);
+            }
+
+            if (search?.DateTo.HasValue == true)
+            {
+                query = query.Where(r => r.StartedAt < search.DateTo.Value.Date.AddDays(1));
+            }
+
+            if (!string.IsNullOrWhiteSpace(search?.Text))
+            {
+                var text = search.Text.Trim().TrimStart('#');
+                query = query.Where(r => r.Id.ToString() == text
+                                      || Contains(r.ProblemDescription, text)
+                                      || Contains(r.Appointment.Client?.FirstName + " " + r.Appointment.Client?.LastName, text)
+                                      || Contains(r.Appointment.WalkInCustomerName, text)
+                                      || Contains(r.Appointment.WalkInVehicleDescription, text)
+                                      || Contains(r.Appointment.Vehicle?.VehicleBrand.Name + " " + r.Appointment.Vehicle?.Model, text)
+                                      || Contains(r.Appointment.Vehicle?.LicensePlate, text));
+            }
+
+            // Newest first: the repairs that came in last are on top of every tab.
+            return query.OrderByDescending(r => r.StartedAt);
+        }
+
+        protected override async Task BeforeInsertAsync(RepairInsertRequest request)
+        {
+            request.ProblemDescription = request.ProblemDescription.Trim();
+
+            var workshopId = await GetCurrentWorkshopIdAsync();
+            _appointment = await _dbContext.Appointments
+                .FirstOrDefaultAsync(a => a.Id == request.AppointmentId && a.WorkshopId == workshopId)
+                ?? throw Failure(nameof(request.AppointmentId), Messages.SelectedAppointmentNotFound);
+
+            if (await _dbContext.Repairs.AnyAsync(r => r.AppointmentId == request.AppointmentId))
+            {
+                throw Failure(nameof(request.AppointmentId), Messages.AppointmentAlreadyHasRepair);
+            }
+
+            if (_appointment.Status != AppointmentStatus.Approved)
+            {
+                throw Failure(nameof(request.AppointmentId), Messages.RepairNeedsApprovedAppointment);
+            }
+        }
+
+        protected override Repair MapInsertRequestToEntity(RepairInsertRequest request)
+        {
+            var repair = base.MapInsertRequestToEntity(request);
+            repair.Status = RepairStatus.InProgress;
+            repair.StartedAt = DateTime.Now;
+
+            // The client came, so the appointment is completed in the same SaveChanges call as the new repair.
+            _appointment!.Status = AppointmentStatus.Completed;
+            _appointment.UpdatedAt = DateTime.UtcNow;
+            return repair;
+        }
+
+        protected override async Task BeforeUpdateAsync(RepairUpdateRequest request, Repair entity)
+        {
+            await EnsureCurrentWorkshopOwnsAsync(entity);
+            if (entity.Status == RepairStatus.Finished)
+            {
+                throw new ClientException(Messages.RepairCannotBeChanged);
+            }
+
+            request.ProblemDescription = request.ProblemDescription.Trim();
+        }
+
+        protected override Task BeforeDeleteAsync(Repair entity)
+        {
+            throw new ClientException(Messages.RepairCannotBeDeleted);
+        }
+
+        public Task<RepairResponse> WaitForPartsAsync(int id)
+        {
+            return ChangeStatusAsync(id, RepairStatus.InProgress, RepairStatus.WaitingForParts, Messages.RepairCannotWaitForParts, null);
+        }
+
+        public Task<RepairResponse> ResumeAsync(int id)
+        {
+            return ChangeStatusAsync(id, RepairStatus.WaitingForParts, RepairStatus.InProgress, Messages.RepairCannotResume, null);
+        }
+
+        public async Task<RepairResponse> FinishAsync(int id, RepairFinishRequest request)
+        {
+            await _finishValidator.ValidateAndThrowAsync(request);
+            return await ChangeStatusAsync(id, RepairStatus.InProgress, RepairStatus.Finished, Messages.RepairCannotBeFinished, request.LabourPrice);
+        }
+
+        private async Task<RepairResponse> ChangeStatusAsync(int id, RepairStatus from, RepairStatus to, string notAllowedMessage, decimal? labourPrice)
+        {
+            var entity = await _dbContext.Repairs.Include(r => r.Appointment).FirstOrDefaultAsync(r => r.Id == id)
+                ?? throw new KeyNotFoundException(Messages.RecordNotFound(id));
+            await EnsureCurrentWorkshopOwnsAsync(entity);
+
+            if (entity.Status != from)
+            {
+                throw new ClientException(notAllowedMessage);
+            }
+
+            entity.Status = to;
+            if (to == RepairStatus.Finished)
+            {
+                entity.LabourPrice = labourPrice;
+                entity.FinishedAt = DateTime.Now;
+            }
+            entity.UpdatedAt = DateTime.UtcNow;
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        private async Task<int?> GetCurrentWorkshopIdAsync()
+        {
+            var userId = _currentUser.GetUserId();
+            return await _dbContext.Users.Where(u => u.Id == userId).Select(u => u.WorkshopId).FirstOrDefaultAsync();
+        }
+
+        /// <summary>A repair of another workshop is reported as not found.</summary>
+        private async Task EnsureCurrentWorkshopOwnsAsync(Repair entity)
+        {
+            var appointmentWorkshopId = entity.Appointment?.WorkshopId
+                ?? await _dbContext.Appointments.Where(a => a.Id == entity.AppointmentId).Select(a => a.WorkshopId).FirstAsync();
+            if (appointmentWorkshopId != await GetCurrentWorkshopIdAsync())
+            {
+                throw new KeyNotFoundException(Messages.RecordNotFound(entity.Id));
+            }
+        }
+
+        private static ValidationException Failure(string field, string message)
+        {
+            return new ValidationException(new[] { new ValidationFailure(field, message) });
+        }
+
+        private static bool Contains(string? value, string text)
+        {
+            return value != null && value.Contains(text, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+}

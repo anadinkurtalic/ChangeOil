@@ -288,9 +288,6 @@
   <data name="AppointmentCannotBeApproved" xml:space="preserve">
     <value>Samo termin na čekanju može biti odobren.</value>
   </data>
-  <data name="AppointmentCannotBeCompleted" xml:space="preserve">
-    <value>Samo odobren termin može biti označen kao završen.</value>
-  </data>
   <data name="AppointmentCannotBeCancelled" xml:space="preserve">
     <value>Samo termin na čekanju ili odobren termin može biti otkazan.</value>
   </data>
@@ -308,5 +305,44 @@
   </data>
   <data name="VehicleHasAppointments" xml:space="preserve">
     <value>Vozilo '{0}' nije moguće obrisati jer ima termine.</value>
+  </data>
+  <data name="FieldProblemDescription" xml:space="preserve">
+    <value>Opis kvara</value>
+  </data>
+  <data name="EstimatedDaysRange" xml:space="preserve">
+    <value>Procjena trajanja mora biti između 1 i 60 dana.</value>
+  </data>
+  <data name="EstimatedDaysOrder" xml:space="preserve">
+    <value>Najkraće procijenjeno trajanje ne može biti duže od najdužeg.</value>
+  </data>
+  <data name="LabourPriceRange" xml:space="preserve">
+    <value>Cijena rada mora biti veća od 0 i najviše 100000 KM.</value>
+  </data>
+  <data name="SelectAppointment" xml:space="preserve">
+    <value>Odaberite termin.</value>
+  </data>
+  <data name="SelectedAppointmentNotFound" xml:space="preserve">
+    <value>Odabrani termin ne postoji.</value>
+  </data>
+  <data name="RepairNeedsApprovedAppointment" xml:space="preserve">
+    <value>Popravka se može otvoriti samo iz odobrenog termina.</value>
+  </data>
+  <data name="AppointmentAlreadyHasRepair" xml:space="preserve">
+    <value>Za ovaj termin je popravka već otvorena.</value>
+  </data>
+  <data name="RepairCannotBeChanged" xml:space="preserve">
+    <value>Završena popravka ne može biti izmijenjena.</value>
+  </data>
+  <data name="RepairCannotWaitForParts" xml:space="preserve">
+    <value>Samo popravka u toku može čekati dijelove.</value>
+  </data>
+  <data name="RepairCannotResume" xml:space="preserve">
+    <value>Samo popravka koja čeka dijelove može se nastaviti.</value>
+  </data>
+  <data name="RepairCannotBeFinished" xml:space="preserve">
+    <value>Samo popravka u toku može biti završena.</value>
+  </data>
+  <data name="RepairCannotBeDeleted" xml:space="preserve">
+    <value>Popravke se ne brišu jer su dio historije vozila.</value>
   </data>
 </root>

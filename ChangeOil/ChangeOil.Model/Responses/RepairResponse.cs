@@ -1,0 +1,33 @@
+using ChangeOil.Model.Enums;
+
+namespace ChangeOil.Model.Responses
+{
+    public class RepairResponse
+    {
+        /// <summary>Also the repair number shown to the client, e.g. "Repair #125".</summary>
+        public int Id { get; set; }
+        public int AppointmentId { get; set; }
+        public int WorkshopId { get; set; }
+        public string WorkshopName { get; set; } = string.Empty;
+
+        /// <summary>Empty for a client without an account.</summary>
+        public int? ClientId { get; set; }
+        public string ClientName { get; set; } = string.Empty;
+        public string? ClientPhone { get; set; }
+        public int? VehicleId { get; set; }
+        public string VehicleName { get; set; } = string.Empty;
+        public string? LicensePlate { get; set; }
+
+        /// <summary>Service booked with the appointment, in the language of the request.</summary>
+        public string ServiceName { get; set; } = string.Empty;
+        public string ProblemDescription { get; set; } = string.Empty;
+        public int EstimatedDaysMin { get; set; }
+        public int EstimatedDaysMax { get; set; }
+        public RepairStatus Status { get; set; }
+
+        /// <summary>Set when the repair is finished.</summary>
+        public decimal? LabourPrice { get; set; }
+        public DateTime StartedAt { get; set; }
+        public DateTime? FinishedAt { get; set; }
+    }
+}

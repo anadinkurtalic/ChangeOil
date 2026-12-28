@@ -7,7 +7,7 @@ namespace ChangeOil.Services
 {
     public interface IAppointmentService : IBaseCRUDService<AppointmentResponse, AppointmentSearch, AppointmentInsertRequest, AppointmentUpdateRequest>
     {
-        /// <summary>Moves the appointment to Approved, Completed or Cancelled, if that step is allowed.</summary>
+        /// <summary>Moves the appointment to Approved or Cancelled, if that step is allowed (Completed is set by opening a repair).</summary>
         Task<AppointmentResponse> ChangeStatusAsync(int id, AppointmentStatus status);
 
         /// <summary>Days of a month in the booking calendar (green or red).</summary>

@@ -138,6 +138,12 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(a => a.ServiceCategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Repair>()
+                .HasOne(r => r.Appointment)
+                .WithOne()
+                .HasForeignKey<Repair>(r => r.AppointmentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

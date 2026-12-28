@@ -119,6 +119,18 @@ namespace ChangeOil.Services.Migrations
                             WalkInCustomerPhone = "+387 61 222 333",
                             WalkInVehicleDescription = "Opel Astra, A11-B-111",
                             WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ClientId = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "The brakes squeak.",
+                            ServiceCategoryId = 4,
+                            StartsAt = new DateTime(2026, 12, 21, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            VehicleId = 1,
+                            WorkshopId = 1
                         });
                 });
 
@@ -438,6 +450,63 @@ namespace ChangeOil.Services.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("RefreshTokens");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Repair", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AppointmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstimatedDaysMax")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstimatedDaysMin")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("LabourPrice")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<string>("ProblemDescription")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppointmentId")
+                        .IsUnique();
+
+                    b.ToTable("Repairs");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AppointmentId = 4,
+                            EstimatedDaysMax = 4,
+                            EstimatedDaysMin = 3,
+                            ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
+                            StartedAt = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>
@@ -1775,6 +1844,17 @@ namespace ChangeOil.Services.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Repair", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Appointment", "Appointment")
+                        .WithOne()
+                        .HasForeignKey("ChangeOil.Services.Database.Repair", "AppointmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Appointment");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.User", b =>

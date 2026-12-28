@@ -288,9 +288,6 @@
   <data name="AppointmentCannotBeApproved" xml:space="preserve">
     <value>Only a pending appointment can be approved.</value>
   </data>
-  <data name="AppointmentCannotBeCompleted" xml:space="preserve">
-    <value>Only an approved appointment can be marked as completed.</value>
-  </data>
   <data name="AppointmentCannotBeCancelled" xml:space="preserve">
     <value>Only a pending or approved appointment can be cancelled.</value>
   </data>
@@ -308,5 +305,44 @@
   </data>
   <data name="VehicleHasAppointments" xml:space="preserve">
     <value>Vehicle '{0}' cannot be deleted because it has appointments.</value>
+  </data>
+  <data name="FieldProblemDescription" xml:space="preserve">
+    <value>Problem description</value>
+  </data>
+  <data name="EstimatedDaysRange" xml:space="preserve">
+    <value>The estimated duration must be between 1 and 60 days.</value>
+  </data>
+  <data name="EstimatedDaysOrder" xml:space="preserve">
+    <value>The shortest estimated duration cannot be longer than the longest one.</value>
+  </data>
+  <data name="LabourPriceRange" xml:space="preserve">
+    <value>The labour price must be greater than 0 and at most 100000 KM.</value>
+  </data>
+  <data name="SelectAppointment" xml:space="preserve">
+    <value>Select an appointment.</value>
+  </data>
+  <data name="SelectedAppointmentNotFound" xml:space="preserve">
+    <value>The selected appointment does not exist.</value>
+  </data>
+  <data name="RepairNeedsApprovedAppointment" xml:space="preserve">
+    <value>A repair can only be opened from an approved appointment.</value>
+  </data>
+  <data name="AppointmentAlreadyHasRepair" xml:space="preserve">
+    <value>A repair has already been opened for this appointment.</value>
+  </data>
+  <data name="RepairCannotBeChanged" xml:space="preserve">
+    <value>A finished repair cannot be changed.</value>
+  </data>
+  <data name="RepairCannotWaitForParts" xml:space="preserve">
+    <value>Only a repair in progress can wait for parts.</value>
+  </data>
+  <data name="RepairCannotResume" xml:space="preserve">
+    <value>Only a repair that is waiting for parts can continue.</value>
+  </data>
+  <data name="RepairCannotBeFinished" xml:space="preserve">
+    <value>Only a repair in progress can be finished.</value>
+  </data>
+  <data name="RepairCannotBeDeleted" xml:space="preserve">
+    <value>Repairs cannot be deleted because they are part of the vehicle history.</value>
   </data>
 </root>

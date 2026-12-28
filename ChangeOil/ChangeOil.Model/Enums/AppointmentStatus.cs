@@ -12,7 +12,7 @@ namespace ChangeOil.Model.Enums
         /// <summary>Confirmed by the workshop.</summary>
         Approved = 1,
 
-        /// <summary>The client came and the vehicle was received.</summary>
+        /// <summary>The client came and the workshop opened a repair from the appointment.</summary>
         Completed = 2,
 
         Cancelled = 3

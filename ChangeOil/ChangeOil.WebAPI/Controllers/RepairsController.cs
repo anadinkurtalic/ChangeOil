@@ -1,0 +1,63 @@
+using ChangeOil.Model.Access;
+using ChangeOil.Model.Requests;
+using ChangeOil.Model.Responses;
+using ChangeOil.Model.SearchObjects;
+using ChangeOil.Services;
+using ChangeOil.WebAPI.Filters;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ChangeOil.WebAPI.Controllers;
+
+/// <summary>
+/// Workshop employees open and lead repairs of their workshop (desktop app); clients read the repairs of their
+/// vehicles (mobile app). Repairs are never deleted.
+/// </summary>
+[ApiController]
+[Route("[controller]")]
+[Authorization(RoleNames.Client, RoleNames.Workshop)]
+public class RepairsController
+    : BaseCRUDController<RepairResponse, RepairSearch, RepairInsertRequest, RepairUpdateRequest, IRepairService>
+{
+    public RepairsController(IRepairService service) : base(service)
+    {
+    }
+
+    [Authorization(RoleNames.Workshop)]
+    public override Task<ActionResult<RepairResponse>> Create([FromBody] RepairInsertRequest request)
+    {
+        return base.Create(request);
+    }
+
+    [Authorization(RoleNames.Workshop)]
+    public override Task<ActionResult<RepairResponse>> Update(int id, [FromBody] RepairUpdateRequest request)
+    {
+        return base.Update(id, request);
+    }
+
+    [Authorization(RoleNames.Workshop)]
+    public override Task<IActionResult> Delete(int id)
+    {
+        return base.Delete(id);
+    }
+
+    [HttpPut("{id}/WaitForParts")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> WaitForParts(int id)
+    {
+        return Ok(await _service.WaitForPartsAsync(id));
+    }
+
+    [HttpPut("{id}/Resume")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> Resume(int id)
+    {
+        return Ok(await _service.ResumeAsync(id));
+    }
+
+    [HttpPut("{id}/Finish")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> Finish(int id, [FromBody] RepairFinishRequest request)
+    {
+        return Ok(await _service.FinishAsync(id, request));
+    }
+}

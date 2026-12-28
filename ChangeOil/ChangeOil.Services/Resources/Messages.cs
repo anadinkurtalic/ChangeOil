@@ -294,9 +294,6 @@ namespace ChangeOil.Services.Resources
         /// <summary>Only a pending appointment can be approved.</summary>
         public static string AppointmentCannotBeApproved => Get(nameof(AppointmentCannotBeApproved));
 
-        /// <summary>Only an approved appointment can be marked as completed.</summary>
-        public static string AppointmentCannotBeCompleted => Get(nameof(AppointmentCannotBeCompleted));
-
         /// <summary>Only a pending or approved appointment can be cancelled.</summary>
         public static string AppointmentCannotBeCancelled => Get(nameof(AppointmentCannotBeCancelled));
 
@@ -314,5 +311,44 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Vehicle '{0}' cannot be deleted because it has appointments.</summary>
         public static string VehicleHasAppointments(object plate) => Format(nameof(VehicleHasAppointments), plate);
+
+        /// <summary>Problem description</summary>
+        public static string FieldProblemDescription => Get(nameof(FieldProblemDescription));
+
+        /// <summary>The estimated duration must be between 1 and 60 days.</summary>
+        public static string EstimatedDaysRange => Get(nameof(EstimatedDaysRange));
+
+        /// <summary>The shortest estimated duration cannot be longer than the longest one.</summary>
+        public static string EstimatedDaysOrder => Get(nameof(EstimatedDaysOrder));
+
+        /// <summary>The labour price must be greater than 0 and at most 100000 KM.</summary>
+        public static string LabourPriceRange => Get(nameof(LabourPriceRange));
+
+        /// <summary>Select an appointment.</summary>
+        public static string SelectAppointment => Get(nameof(SelectAppointment));
+
+        /// <summary>The selected appointment does not exist.</summary>
+        public static string SelectedAppointmentNotFound => Get(nameof(SelectedAppointmentNotFound));
+
+        /// <summary>A repair can only be opened from an approved appointment.</summary>
+        public static string RepairNeedsApprovedAppointment => Get(nameof(RepairNeedsApprovedAppointment));
+
+        /// <summary>A repair has already been opened for this appointment.</summary>
+        public static string AppointmentAlreadyHasRepair => Get(nameof(AppointmentAlreadyHasRepair));
+
+        /// <summary>A finished repair cannot be changed.</summary>
+        public static string RepairCannotBeChanged => Get(nameof(RepairCannotBeChanged));
+
+        /// <summary>Only a repair in progress can wait for parts.</summary>
+        public static string RepairCannotWaitForParts => Get(nameof(RepairCannotWaitForParts));
+
+        /// <summary>Only a repair that is waiting for parts can continue.</summary>
+        public static string RepairCannotResume => Get(nameof(RepairCannotResume));
+
+        /// <summary>Only a repair in progress can be finished.</summary>
+        public static string RepairCannotBeFinished => Get(nameof(RepairCannotBeFinished));
+
+        /// <summary>Repairs cannot be deleted because they are part of the vehicle history.</summary>
+        public static string RepairCannotBeDeleted => Get(nameof(RepairCannotBeDeleted));
     }
 }

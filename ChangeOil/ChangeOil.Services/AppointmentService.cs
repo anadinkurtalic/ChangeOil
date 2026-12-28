@@ -203,7 +203,6 @@ namespace ChangeOil.Services
             var allowed = status switch
             {
                 AppointmentStatus.Approved => entity.Status == AppointmentStatus.Pending,
-                AppointmentStatus.Completed => entity.Status == AppointmentStatus.Approved,
                 AppointmentStatus.Cancelled => ActiveStatuses.Contains(entity.Status),
                 _ => false
             };
@@ -212,7 +211,6 @@ namespace ChangeOil.Services
                 throw new ClientException(status switch
                 {
                     AppointmentStatus.Approved => Messages.AppointmentCannotBeApproved,
-                    AppointmentStatus.Completed => Messages.AppointmentCannotBeCompleted,
                     _ => Messages.AppointmentCannotBeCancelled
                 });
             }
