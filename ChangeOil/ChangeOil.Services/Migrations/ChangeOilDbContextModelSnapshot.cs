@@ -131,6 +131,17 @@ namespace ChangeOil.Services.Migrations
                             Status = 2,
                             VehicleId = 1,
                             WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ClientId = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 1,
+                            StartsAt = new DateTime(2026, 12, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            VehicleId = 2,
+                            WorkshopId = 1
                         });
                 });
 
@@ -606,6 +617,18 @@ namespace ChangeOil.Services.Migrations
                             ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
                             StartedAt = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Unspecified),
                             Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AppointmentId = 5,
+                            EstimatedDaysMax = 1,
+                            EstimatedDaysMin = 1,
+                            FinishedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            LabourPrice = 30.00m,
+                            ProblemDescription = "Regular oil change with a new oil filter.",
+                            StartedAt = new DateTime(2026, 12, 14, 9, 10, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2
                         });
                 });
 
@@ -654,6 +677,22 @@ namespace ChangeOil.Services.Migrations
                             Quantity = 1,
                             RepairId = 1,
                             UnitPrice = 18.50m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            PartId = 4,
+                            Quantity = 1,
+                            RepairId = 2,
+                            UnitPrice = 22.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            PartId = 5,
+                            Quantity = 4,
+                            RepairId = 2,
+                            UnitPrice = 16.00m
                         });
                 });
 
@@ -786,6 +825,60 @@ namespace ChangeOil.Services.Migrations
                             DateTo = new DateOnly(2027, 1, 4),
                             RepairId = 1,
                             ReplacementVehicleId = 1
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("RepairId")
+                        .IsUnique();
+
+                    b.HasIndex("WorkshopId");
+
+                    b.ToTable("Reviews");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClientId = 2,
+                            Comment = "Fast and friendly, the car was ready in an hour.",
+                            CreatedAt = new DateTime(2026, 12, 14, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 5,
+                            RepairId = 2,
+                            WorkshopId = 1
                         });
                 });
 
@@ -2213,6 +2306,33 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("ReplacementVehicle");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Review", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.User", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Repair", "Repair")
+                        .WithOne()
+                        .HasForeignKey("ChangeOil.Services.Database.Review", "RepairId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany("Reviews")
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Repair");
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.User", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
@@ -2350,6 +2470,8 @@ namespace ChangeOil.Services.Migrations
             modelBuilder.Entity("ChangeOil.Services.Database.Workshop", b =>
                 {
                     b.Navigation("Administrators");
+
+                    b.Navigation("Reviews");
 
                     b.Navigation("WorkshopServiceCategories");
 

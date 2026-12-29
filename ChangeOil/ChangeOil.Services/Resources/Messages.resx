@@ -402,4 +402,22 @@
   <data name="ReplacementVehicleHasReservations" xml:space="preserve">
     <value>Replacement vehicle '{0}' cannot be deleted because it has reservations.</value>
   </data>
+  <data name="FieldComment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="RatingRange" xml:space="preserve">
+    <value>The rating must be between 1 and 5 stars.</value>
+  </data>
+  <data name="SelectRepair" xml:space="preserve">
+    <value>Select a repair.</value>
+  </data>
+  <data name="SelectedRepairNotFound" xml:space="preserve">
+    <value>The selected repair does not exist.</value>
+  </data>
+  <data name="ReviewOnlyForFinishedRepair" xml:space="preserve">
+    <value>A repair can be reviewed only after it is finished.</value>
+  </data>
+  <data name="RepairAlreadyReviewed" xml:space="preserve">
+    <value>You have already reviewed this repair; you can change your review instead.</value>
+  </data>
 </root>

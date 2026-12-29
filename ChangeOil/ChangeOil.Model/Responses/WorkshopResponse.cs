@@ -17,5 +17,9 @@ namespace ChangeOil.Model.Responses
         public bool IsActive { get; set; }
         public List<TagResponse> Tags { get; set; } = new();
         public List<ServiceCategoryResponse> Services { get; set; } = new();
+
+        /// <summary>Average number of stars, rounded to one decimal (0 when there are no reviews).</summary>
+        public double AverageRating { get; set; }
+        public int ReviewCount { get; set; }
     }
 }

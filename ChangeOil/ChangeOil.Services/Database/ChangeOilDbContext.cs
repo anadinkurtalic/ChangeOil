@@ -28,6 +28,7 @@ namespace ChangeOil.Services.Database
         public DbSet<RepairPart> RepairParts { get; set; }
         public DbSet<ReplacementVehicle> ReplacementVehicles { get; set; }
         public DbSet<ReplacementVehicleReservation> ReplacementVehicleReservations { get; set; }
+        public DbSet<Review> Reviews { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

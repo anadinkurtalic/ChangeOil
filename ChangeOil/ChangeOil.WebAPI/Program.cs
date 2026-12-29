@@ -93,7 +93,12 @@ TypeAdapterConfig<RepairPart, RepairPartResponse>.NewConfig()
     .Map(dest => dest.TotalPrice, src => src.Quantity * src.UnitPrice);
 TypeAdapterConfig<Workshop, WorkshopResponse>.NewConfig()
     .Map(dest => dest.Tags, src => src.WorkshopTags.Select(wt => wt.Tag).OrderBy(t => LocalizedText.Pick(t.NameEn, t.NameBs)))
-    .Map(dest => dest.Services, src => src.WorkshopServiceCategories.Select(ws => ws.ServiceCategory).OrderBy(c => LocalizedText.Pick(c.NameEn, c.NameBs)));
+    .Map(dest => dest.Services, src => src.WorkshopServiceCategories.Select(ws => ws.ServiceCategory).OrderBy(c => LocalizedText.Pick(c.NameEn, c.NameBs)))
+    .Map(dest => dest.AverageRating, src => src.Reviews.Count == 0 ? 0 : Math.Round(src.Reviews.Average(r => r.Rating), 1))
+    .Map(dest => dest.ReviewCount, src => src.Reviews.Count);
+TypeAdapterConfig<Review, ReviewResponse>.NewConfig()
+    .Map(dest => dest.ClientName, src => src.Client.FirstName + " " + (src.Client.LastName.Length > 0 ? src.Client.LastName.Substring(0, 1) + "." : string.Empty))
+    .Map(dest => dest.ServiceName, src => LocalizedText.Pick(src.Repair.Appointment.ServiceCategory.NameEn, src.Repair.Appointment.ServiceCategory.NameBs));
 
 // Application services
 builder.Services.AddScoped<IUserService, UserService>();
@@ -112,6 +117,7 @@ builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IRepairService, RepairService>();
 builder.Services.AddScoped<IPartService, PartService>();
 builder.Services.AddScoped<IReplacementVehicleService, ReplacementVehicleService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
@@ -143,6 +149,8 @@ builder.Services.AddScoped<IValidator<PartUpdateRequest>, PartUpdateValidator>()
 builder.Services.AddScoped<IValidator<ReplacementVehicleInsertRequest>, ReplacementVehicleInsertValidator>();
 builder.Services.AddScoped<IValidator<ReplacementVehicleUpdateRequest>, ReplacementVehicleUpdateValidator>();
 builder.Services.AddScoped<IValidator<ReplacementVehicleReservationRequest>, ReplacementVehicleReservationValidator>();
+builder.Services.AddScoped<IValidator<ReviewInsertRequest>, ReviewInsertValidator>();
+builder.Services.AddScoped<IValidator<ReviewUpdateRequest>, ReviewUpdateValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));

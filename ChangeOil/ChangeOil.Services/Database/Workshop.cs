@@ -51,5 +51,7 @@ namespace ChangeOil.Services.Database
         public ICollection<WorkshopServiceCategory> WorkshopServiceCategories { get; set; } = new List<WorkshopServiceCategory>();
 
         public ICollection<User> Administrators { get; set; } = new List<User>();
+
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }

@@ -30,6 +30,7 @@ namespace ChangeOil.Services.Database
             SeedRepairParts(modelBuilder);
             SeedReplacementVehicles(modelBuilder);
             SeedReplacementVehicleReservations(modelBuilder);
+            SeedReviews(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -567,6 +568,13 @@ namespace ChangeOil.Services.Database
                     Id = 4, WorkshopId = 1, ClientId = 2, VehicleId = 1, ServiceCategoryId = 4,
                     StartsAt = new DateTime(2026, 12, 21, 8, 0, 0), Note = "The brakes squeak.",
                     Status = AppointmentStatus.Completed, CreatedAt = SeedDate
+                },
+                // An earlier oil change of the Octavia, already finished, paid and reviewed.
+                new Appointment
+                {
+                    Id = 5, WorkshopId = 1, ClientId = 2, VehicleId = 2, ServiceCategoryId = 1,
+                    StartsAt = new DateTime(2026, 12, 14, 9, 0, 0),
+                    Status = AppointmentStatus.Completed, CreatedAt = SeedDate
                 }
             );
         }
@@ -590,7 +598,9 @@ namespace ChangeOil.Services.Database
             // Parts used so far on the brake repair of the Golf (repair 1).
             modelBuilder.Entity<RepairPart>().HasData(
                 new RepairPart { Id = 1, RepairId = 1, PartId = 2, Quantity = 1, UnitPrice = 65.00m },
-                new RepairPart { Id = 2, RepairId = 1, PartId = 3, Quantity = 1, UnitPrice = 18.50m }
+                new RepairPart { Id = 2, RepairId = 1, PartId = 3, Quantity = 1, UnitPrice = 18.50m },
+                new RepairPart { Id = 3, RepairId = 2, PartId = 4, Quantity = 1, UnitPrice = 22.00m },
+                new RepairPart { Id = 4, RepairId = 2, PartId = 5, Quantity = 4, UnitPrice = 16.00m }
             );
         }
 
@@ -616,6 +626,18 @@ namespace ChangeOil.Services.Database
             );
         }
 
+        private void SeedReviews(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Review>().HasData(
+                new Review
+                {
+                    Id = 1, RepairId = 2, WorkshopId = 1, ClientId = 2, Rating = 5,
+                    Comment = "Fast and friendly, the car was ready in an hour.",
+                    CreatedAt = new DateTime(2026, 12, 14, 18, 0, 0)
+                }
+            );
+        }
+
         private void SeedRepairs(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Repair>().HasData(
@@ -626,6 +648,15 @@ namespace ChangeOil.Services.Database
                     EstimatedDaysMin = 3, EstimatedDaysMax = 4,
                     Status = RepairStatus.WaitingForParts,
                     StartedAt = new DateTime(2026, 12, 21, 8, 30, 0)
+                },
+                new Repair
+                {
+                    Id = 2, AppointmentId = 5,
+                    ProblemDescription = "Regular oil change with a new oil filter.",
+                    EstimatedDaysMin = 1, EstimatedDaysMax = 1,
+                    Status = RepairStatus.Finished, LabourPrice = 30.00m,
+                    StartedAt = new DateTime(2026, 12, 14, 9, 10, 0),
+                    FinishedAt = new DateTime(2026, 12, 14, 10, 0, 0)
                 }
             );
         }

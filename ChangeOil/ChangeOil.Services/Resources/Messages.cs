@@ -407,5 +407,23 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Replacement vehicle '{0}' cannot be deleted because it has reservations.</summary>
         public static string ReplacementVehicleHasReservations(object plate) => Format(nameof(ReplacementVehicleHasReservations), plate);
+
+        /// <summary>Comment</summary>
+        public static string FieldComment => Get(nameof(FieldComment));
+
+        /// <summary>The rating must be between 1 and 5 stars.</summary>
+        public static string RatingRange => Get(nameof(RatingRange));
+
+        /// <summary>Select a repair.</summary>
+        public static string SelectRepair => Get(nameof(SelectRepair));
+
+        /// <summary>The selected repair does not exist.</summary>
+        public static string SelectedRepairNotFound => Get(nameof(SelectedRepairNotFound));
+
+        /// <summary>A repair can be reviewed only after it is finished.</summary>
+        public static string ReviewOnlyForFinishedRepair => Get(nameof(ReviewOnlyForFinishedRepair));
+
+        /// <summary>You have already reviewed this repair; you can change your review instead.</summary>
+        public static string RepairAlreadyReviewed => Get(nameof(RepairAlreadyReviewed));
     }
 }

@@ -402,4 +402,22 @@
   <data name="ReplacementVehicleHasReservations" xml:space="preserve">
     <value>Zamjensko vozilo '{0}' nije moguće obrisati jer ima rezervacije.</value>
   </data>
+  <data name="FieldComment" xml:space="preserve">
+    <value>Komentar</value>
+  </data>
+  <data name="RatingRange" xml:space="preserve">
+    <value>Ocjena mora biti između 1 i 5 zvjezdica.</value>
+  </data>
+  <data name="SelectRepair" xml:space="preserve">
+    <value>Odaberite popravku.</value>
+  </data>
+  <data name="SelectedRepairNotFound" xml:space="preserve">
+    <value>Odabrana popravka ne postoji.</value>
+  </data>
+  <data name="ReviewOnlyForFinishedRepair" xml:space="preserve">
+    <value>Popravka se može ocijeniti tek kada je završena.</value>
+  </data>
+  <data name="RepairAlreadyReviewed" xml:space="preserve">
+    <value>Ovu popravku ste već ocijenili; umjesto toga možete izmijeniti svoju recenziju.</value>
+  </data>
 </root>

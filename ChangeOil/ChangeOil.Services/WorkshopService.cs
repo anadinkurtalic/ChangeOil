@@ -47,7 +47,8 @@ namespace ChangeOil.Services
             return Task.FromResult<IQueryable<Workshop>>(query
                 .Include(w => w.City)
                 .Include(w => w.WorkshopTags).ThenInclude(wt => wt.Tag)
-                .Include(w => w.WorkshopServiceCategories).ThenInclude(ws => ws.ServiceCategory));
+                .Include(w => w.WorkshopServiceCategories).ThenInclude(ws => ws.ServiceCategory)
+                .Include(w => w.Reviews));
         }
 
         protected override IEnumerable<Workshop> ApplyFilters(IEnumerable<Workshop> query, WorkshopSearch? search)
