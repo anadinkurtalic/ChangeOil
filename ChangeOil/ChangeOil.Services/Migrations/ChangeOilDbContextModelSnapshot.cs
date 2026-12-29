@@ -657,6 +657,138 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FuelTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImageBase64")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LicensePlate")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("VehicleBrandId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FuelTypeId");
+
+                    b.HasIndex("LicensePlate")
+                        .IsUnique();
+
+                    b.HasIndex("VehicleBrandId");
+
+                    b.HasIndex("WorkshopId");
+
+                    b.ToTable("ReplacementVehicles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 1,
+                            LicensePlate = "A55-M-101",
+                            Model = "Fabia",
+                            VehicleBrandId = 2,
+                            WorkshopId = 1,
+                            Year = 2020
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 2,
+                            LicensePlate = "A55-M-102",
+                            Model = "Polo",
+                            VehicleBrandId = 1,
+                            WorkshopId = 1,
+                            Year = 2018
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 1,
+                            LicensePlate = "A55-M-103",
+                            Model = "Clio",
+                            VehicleBrandId = 7,
+                            WorkshopId = 1,
+                            Year = 2021
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicleReservation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("DateFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("DateTo")
+                        .HasColumnType("date");
+
+                    b.Property<int>("RepairId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReplacementVehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairId")
+                        .IsUnique();
+
+                    b.HasIndex("ReplacementVehicleId");
+
+                    b.ToTable("ReplacementVehicleReservations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DateFrom = new DateOnly(2026, 12, 21),
+                            DateTo = new DateOnly(2027, 1, 4),
+                            RepairId = 1,
+                            ReplacementVehicleId = 1
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -2035,6 +2167,52 @@ namespace ChangeOil.Services.Migrations
                     b.Navigation("Repair");
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicle", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.FuelType", "FuelType")
+                        .WithMany()
+                        .HasForeignKey("FuelTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.VehicleBrand", "VehicleBrand")
+                        .WithMany()
+                        .HasForeignKey("VehicleBrandId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany()
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FuelType");
+
+                    b.Navigation("VehicleBrand");
+
+                    b.Navigation("Workshop");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicleReservation", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Repair", "Repair")
+                        .WithOne("ReplacementVehicleReservation")
+                        .HasForeignKey("ChangeOil.Services.Database.ReplacementVehicleReservation", "RepairId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChangeOil.Services.Database.ReplacementVehicle", "ReplacementVehicle")
+                        .WithMany("Reservations")
+                        .HasForeignKey("ReplacementVehicleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Repair");
+
+                    b.Navigation("ReplacementVehicle");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.User", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
@@ -2148,6 +2326,13 @@ namespace ChangeOil.Services.Migrations
             modelBuilder.Entity("ChangeOil.Services.Database.Repair", b =>
                 {
                     b.Navigation("Parts");
+
+                    b.Navigation("ReplacementVehicleReservation");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicle", b =>
+                {
+                    b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>

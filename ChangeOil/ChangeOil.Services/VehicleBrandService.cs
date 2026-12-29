@@ -46,7 +46,8 @@ namespace ChangeOil.Services
 
         protected override async Task BeforeDeleteAsync(VehicleBrand entity)
         {
-            if (await _dbContext.Vehicles.AnyAsync(v => v.VehicleBrandId == entity.Id))
+            if (await _dbContext.Vehicles.AnyAsync(v => v.VehicleBrandId == entity.Id)
+                || await _dbContext.ReplacementVehicles.AnyAsync(v => v.VehicleBrandId == entity.Id))
             {
                 throw new ClientException(Messages.VehicleBrandInUse(entity.Name));
             }

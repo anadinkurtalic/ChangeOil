@@ -35,6 +35,16 @@ namespace ChangeOil.Model.Responses
 
         /// <summary>Labour price + parts; this is what the client pays.</summary>
         public decimal TotalPrice { get; set; }
+
+        /// <summary>Replacement vehicle reserved for the time of the repair (empty when there is none).</summary>
+        public int? ReplacementVehicleId { get; set; }
+        public string? ReplacementVehicleName { get; set; }
+        public string? ReplacementVehicleLicensePlate { get; set; }
+        public string? ReplacementVehicleImageBase64 { get; set; }
+        public DateOnly? ReplacementDateFrom { get; set; }
+
+        /// <summary>The client returns the replacement vehicle on this day.</summary>
+        public DateOnly? ReplacementDateTo { get; set; }
         public DateTime StartedAt { get; set; }
         public DateTime? FinishedAt { get; set; }
     }

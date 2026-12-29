@@ -69,7 +69,7 @@ namespace ChangeOil.Services
         protected override async Task BeforeInsertAsync(VehicleInsertRequest request)
         {
             request.Model = request.Model.Trim();
-            request.LicensePlate = NormalizePlate(request.LicensePlate);
+            request.LicensePlate = LicensePlates.Normalize(request.LicensePlate);
             await EnsureReferencesExistAsync(request.VehicleBrandId, request.FuelTypeId);
             await EnsurePlateIsUniqueAsync(request.LicensePlate, null);
         }
@@ -85,7 +85,7 @@ namespace ChangeOil.Services
         {
             EnsureOwnedByCurrentUser(entity);
             request.Model = request.Model.Trim();
-            request.LicensePlate = NormalizePlate(request.LicensePlate);
+            request.LicensePlate = LicensePlates.Normalize(request.LicensePlate);
             await EnsureReferencesExistAsync(request.VehicleBrandId, request.FuelTypeId);
             await EnsurePlateIsUniqueAsync(request.LicensePlate, entity.Id);
         }
@@ -97,14 +97,6 @@ namespace ChangeOil.Services
             {
                 throw new ClientException(Messages.VehicleHasAppointments(entity.LicensePlate));
             }
-        }
-
-        /// <summary>"a12 - b  345" becomes "A12-B-345" so the same plate cannot be saved twice in different forms.</summary>
-        private static string NormalizePlate(string plate)
-        {
-            var parts = plate.Trim().ToUpperInvariant()
-                .Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);
-            return string.Join("-", parts);
         }
 
         private void EnsureOwnedByCurrentUser(Vehicle entity)

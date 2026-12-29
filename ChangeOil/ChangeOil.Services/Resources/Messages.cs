@@ -374,5 +374,38 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>Part '{0}' cannot be deleted because it was used on repairs.</summary>
         public static string PartInUse(object name) => Format(nameof(PartInUse), name);
+
+        /// <summary>Select a replacement vehicle.</summary>
+        public static string SelectReplacementVehicle => Get(nameof(SelectReplacementVehicle));
+
+        /// <summary>The selected replacement vehicle does not exist in the fleet of this workshop.</summary>
+        public static string SelectedReplacementVehicleNotFound => Get(nameof(SelectedReplacementVehicleNotFound));
+
+        /// <summary>The return date cannot be before the pick-up date.</summary>
+        public static string ReservationDatesOrder => Get(nameof(ReservationDatesOrder));
+
+        /// <summary>The reservation cannot start in the past.</summary>
+        public static string ReservationInPast => Get(nameof(ReservationInPast));
+
+        /// <summary>A replacement vehicle can be reserved for at most 30 days.</summary>
+        public static string ReservationTooLong => Get(nameof(ReservationTooLong));
+
+        /// <summary>The replacement vehicle is already reserved in the selected period.</summary>
+        public static string ReplacementVehicleNotAvailable => Get(nameof(ReplacementVehicleNotAvailable));
+
+        /// <summary>A replacement vehicle is already reserved for this repair.</summary>
+        public static string RepairAlreadyHasReplacementVehicle => Get(nameof(RepairAlreadyHasReplacementVehicle));
+
+        /// <summary>A replacement vehicle can only be reserved for repairs that take longer than 3 days.</summary>
+        public static string ReplacementVehicleOnlyForLongRepairs => Get(nameof(ReplacementVehicleOnlyForLongRepairs));
+
+        /// <summary>No replacement vehicle is reserved for this repair.</summary>
+        public static string RepairHasNoReplacementVehicle => Get(nameof(RepairHasNoReplacementVehicle));
+
+        /// <summary>A reservation that has already started cannot be cancelled. Contact the workshop.</summary>
+        public static string StartedReservationCannotBeCancelled => Get(nameof(StartedReservationCannotBeCancelled));
+
+        /// <summary>Replacement vehicle '{0}' cannot be deleted because it has reservations.</summary>
+        public static string ReplacementVehicleHasReservations(object plate) => Format(nameof(ReplacementVehicleHasReservations), plate);
     }
 }

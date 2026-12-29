@@ -77,7 +77,17 @@ TypeAdapterConfig<Repair, RepairResponse>.NewConfig()
     .Map(dest => dest.ServiceName, src => LocalizedText.Pick(src.Appointment.ServiceCategory.NameEn, src.Appointment.ServiceCategory.NameBs))
     .Map(dest => dest.Parts, src => src.Parts.OrderBy(rp => rp.Part.Name))
     .Map(dest => dest.PartsPrice, src => src.Parts.Sum(rp => rp.Quantity * rp.UnitPrice))
-    .Map(dest => dest.TotalPrice, src => (src.LabourPrice ?? 0) + src.Parts.Sum(rp => rp.Quantity * rp.UnitPrice));
+    .Map(dest => dest.TotalPrice, src => (src.LabourPrice ?? 0) + src.Parts.Sum(rp => rp.Quantity * rp.UnitPrice))
+    .Map(dest => dest.ReplacementVehicleId, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicleId : (int?)null)
+    .Map(dest => dest.ReplacementVehicleName, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.VehicleBrand.Name + " " + src.ReplacementVehicleReservation.ReplacementVehicle.Model : null)
+    .Map(dest => dest.ReplacementVehicleLicensePlate, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.LicensePlate : null)
+    .Map(dest => dest.ReplacementVehicleImageBase64, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.ImageBase64 : null)
+    .Map(dest => dest.ReplacementDateFrom, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateFrom : (DateOnly?)null)
+    .Map(dest => dest.ReplacementDateTo, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateTo : (DateOnly?)null);
+TypeAdapterConfig<ReplacementVehicle, ReplacementVehicleResponse>.NewConfig()
+    .Map(dest => dest.FuelTypeName, src => LocalizedText.Pick(src.FuelType.NameEn, src.FuelType.NameBs))
+    .Map(dest => dest.IsAvailable, src => ReplacementAvailability.IsAvailableToday(src.Reservations))
+    .Map(dest => dest.AvailableFrom, src => ReplacementAvailability.FirstFreeDay(src.Reservations));
 TypeAdapterConfig<RepairPart, RepairPartResponse>.NewConfig()
     .Map(dest => dest.PartNumber, src => src.Part.PartNumber)
     .Map(dest => dest.TotalPrice, src => src.Quantity * src.UnitPrice);
@@ -101,6 +111,7 @@ builder.Services.AddScoped<IVehicleService, VehicleService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IRepairService, RepairService>();
 builder.Services.AddScoped<IPartService, PartService>();
+builder.Services.AddScoped<IReplacementVehicleService, ReplacementVehicleService>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
@@ -129,6 +140,9 @@ builder.Services.AddScoped<IValidator<RepairFinishRequest>, RepairFinishValidato
 builder.Services.AddScoped<IValidator<RepairPartInsertRequest>, RepairPartInsertValidator>();
 builder.Services.AddScoped<IValidator<PartInsertRequest>, PartInsertValidator>();
 builder.Services.AddScoped<IValidator<PartUpdateRequest>, PartUpdateValidator>();
+builder.Services.AddScoped<IValidator<ReplacementVehicleInsertRequest>, ReplacementVehicleInsertValidator>();
+builder.Services.AddScoped<IValidator<ReplacementVehicleUpdateRequest>, ReplacementVehicleUpdateValidator>();
+builder.Services.AddScoped<IValidator<ReplacementVehicleReservationRequest>, ReplacementVehicleReservationValidator>();
 
 // RabbitMQ: the main service publishes messages and the Worker processes them in the background
 builder.Services.AddSingleton(RabbitMqSettings.FromConfiguration(configuration));

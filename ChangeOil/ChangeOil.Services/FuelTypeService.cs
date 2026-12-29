@@ -51,7 +51,8 @@ namespace ChangeOil.Services
 
         protected override async Task BeforeDeleteAsync(FuelType entity)
         {
-            if (await _dbContext.Vehicles.AnyAsync(v => v.FuelTypeId == entity.Id))
+            if (await _dbContext.Vehicles.AnyAsync(v => v.FuelTypeId == entity.Id)
+                || await _dbContext.ReplacementVehicles.AnyAsync(v => v.FuelTypeId == entity.Id))
             {
                 throw new ClientException(Messages.FuelTypeInUse(LocalizedText.Pick(entity.NameEn, entity.NameBs)));
             }

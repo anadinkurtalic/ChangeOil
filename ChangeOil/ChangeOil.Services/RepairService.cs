@@ -23,6 +23,10 @@ namespace ChangeOil.Services
         private readonly IAuthenticatedUserAccessor _currentUser;
         private readonly IValidator<RepairFinishRequest> _finishValidator;
         private readonly IValidator<RepairPartInsertRequest> _partValidator;
+        private readonly IValidator<ReplacementVehicleReservationRequest> _reservationValidator;
+
+        /// <summary>A client can reserve a replacement vehicle only for repairs estimated to take longer than this.</summary>
+        private const int MinDaysForReplacementVehicle = 3;
 
         // The appointment checked in BeforeInsertAsync; it is marked as completed together with the new repair.
         private Appointment? _appointment;
@@ -34,11 +38,13 @@ namespace ChangeOil.Services
             IValidator<RepairUpdateRequest> updateValidator,
             IValidator<RepairFinishRequest> finishValidator,
             IValidator<RepairPartInsertRequest> partValidator,
+            IValidator<ReplacementVehicleReservationRequest> reservationValidator,
             IAuthenticatedUserAccessor currentUser)
             : base(dbContext, mapper, insertValidator, updateValidator)
         {
             _finishValidator = finishValidator;
             _partValidator = partValidator;
+            _reservationValidator = reservationValidator;
             _currentUser = currentUser;
         }
 
@@ -62,7 +68,8 @@ namespace ChangeOil.Services
                 .Include(r => r.Appointment).ThenInclude(a => a.Client)
                 .Include(r => r.Appointment).ThenInclude(a => a.Vehicle).ThenInclude(v => v!.VehicleBrand)
                 .Include(r => r.Appointment).ThenInclude(a => a.ServiceCategory)
-                .Include(r => r.Parts).ThenInclude(rp => rp.Part);
+                .Include(r => r.Parts).ThenInclude(rp => rp.Part)
+                .Include(r => r.ReplacementVehicleReservation).ThenInclude(res => res!.ReplacementVehicle).ThenInclude(v => v.VehicleBrand);
         }
 
         protected override IEnumerable<Repair> ApplyFilters(IEnumerable<Repair> query, RepairSearch? search)
@@ -200,6 +207,87 @@ namespace ChangeOil.Services
             repair.UpdatedAt = DateTime.UtcNow;
             await _dbContext.SaveChangesAsync();
             return await GetByIdAsync(id);
+        }
+
+        public async Task<RepairResponse> ReserveReplacementVehicleAsync(int id, ReplacementVehicleReservationRequest request)
+        {
+            await _reservationValidator.ValidateAndThrowAsync(request);
+            var repair = await GetAccessibleRepairAsync(id);
+
+            if (repair.Status == RepairStatus.Finished)
+            {
+                throw new ClientException(Messages.RepairCannotBeChanged);
+            }
+            if (IsClient && repair.EstimatedDaysMax <= MinDaysForReplacementVehicle)
+            {
+                throw new ClientException(Messages.ReplacementVehicleOnlyForLongRepairs);
+            }
+            if (await _dbContext.ReplacementVehicleReservations.AnyAsync(r => r.RepairId == id))
+            {
+                throw new ClientException(Messages.RepairAlreadyHasReplacementVehicle);
+            }
+
+            var vehicleExists = await _dbContext.ReplacementVehicles
+                .AnyAsync(v => v.Id == request.ReplacementVehicleId && v.WorkshopId == repair.Appointment.WorkshopId);
+            if (!vehicleExists)
+            {
+                throw Failure(nameof(request.ReplacementVehicleId), Messages.SelectedReplacementVehicleNotFound);
+            }
+
+            var overlaps = await _dbContext.ReplacementVehicleReservations
+                .AnyAsync(r => r.ReplacementVehicleId == request.ReplacementVehicleId
+                            && r.DateFrom <= request.DateTo && r.DateTo >= request.DateFrom);
+            if (overlaps)
+            {
+                throw Failure(nameof(request.DateFrom), Messages.ReplacementVehicleNotAvailable);
+            }
+
+            _dbContext.ReplacementVehicleReservations.Add(new ReplacementVehicleReservation
+            {
+                ReplacementVehicleId = request.ReplacementVehicleId,
+                RepairId = id,
+                DateFrom = request.DateFrom,
+                DateTo = request.DateTo
+            });
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        public async Task<RepairResponse> CancelReplacementVehicleAsync(int id)
+        {
+            await GetAccessibleRepairAsync(id);
+            var reservation = await _dbContext.ReplacementVehicleReservations.FirstOrDefaultAsync(r => r.RepairId == id)
+                ?? throw new ClientException(Messages.RepairHasNoReplacementVehicle);
+
+            // The workshop can end a reservation at any time (e.g. the car came back early); the client only before pick-up.
+            if (IsClient && reservation.DateFrom <= ReplacementAvailability.Today)
+            {
+                throw new ClientException(Messages.StartedReservationCannotBeCancelled);
+            }
+
+            _dbContext.ReplacementVehicleReservations.Remove(reservation);
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        /// <summary>A repair the signed-in user may see: their own (client) or of their workshop (employee).</summary>
+        private async Task<Repair> GetAccessibleRepairAsync(int id)
+        {
+            var repair = await _dbContext.Repairs.Include(r => r.Appointment).FirstOrDefaultAsync(r => r.Id == id)
+                ?? throw new KeyNotFoundException(Messages.RecordNotFound(id));
+
+            if (IsClient)
+            {
+                if (repair.Appointment.ClientId != _currentUser.GetUserId())
+                {
+                    throw new KeyNotFoundException(Messages.RecordNotFound(id));
+                }
+            }
+            else
+            {
+                await EnsureCurrentWorkshopOwnsAsync(repair);
+            }
+            return repair;
         }
 
         /// <summary>A repair of the current workshop that is not finished, with its parts loaded.</summary>

@@ -28,6 +28,8 @@ namespace ChangeOil.Services.Database
             SeedRepairs(modelBuilder);
             SeedParts(modelBuilder);
             SeedRepairParts(modelBuilder);
+            SeedReplacementVehicles(modelBuilder);
+            SeedReplacementVehicleReservations(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -589,6 +591,28 @@ namespace ChangeOil.Services.Database
             modelBuilder.Entity<RepairPart>().HasData(
                 new RepairPart { Id = 1, RepairId = 1, PartId = 2, Quantity = 1, UnitPrice = 65.00m },
                 new RepairPart { Id = 2, RepairId = 1, PartId = 3, Quantity = 1, UnitPrice = 18.50m }
+            );
+        }
+
+        private void SeedReplacementVehicles(ModelBuilder modelBuilder)
+        {
+            // Fleet of Neretva Auto Service (workshop 1).
+            modelBuilder.Entity<ReplacementVehicle>().HasData(
+                new ReplacementVehicle { Id = 1, WorkshopId = 1, VehicleBrandId = 2, Model = "Fabia", LicensePlate = "A55-M-101", FuelTypeId = 1, Year = 2020, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 2, WorkshopId = 1, VehicleBrandId = 1, Model = "Polo", LicensePlate = "A55-M-102", FuelTypeId = 2, Year = 2018, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 3, WorkshopId = 1, VehicleBrandId = 7, Model = "Clio", LicensePlate = "A55-M-103", FuelTypeId = 1, Year = 2021, CreatedAt = SeedDate }
+            );
+        }
+
+        private void SeedReplacementVehicleReservations(ModelBuilder modelBuilder)
+        {
+            // The client of the brake repair (repair 1) drives the Fabia until the parts arrive and the car is done.
+            modelBuilder.Entity<ReplacementVehicleReservation>().HasData(
+                new ReplacementVehicleReservation
+                {
+                    Id = 1, ReplacementVehicleId = 1, RepairId = 1,
+                    DateFrom = new DateOnly(2026, 12, 21), DateTo = new DateOnly(2027, 1, 4), CreatedAt = SeedDate
+                }
             );
         }
 

@@ -68,6 +68,18 @@ public class RepairsController
         return Ok(await _service.AddPartAsync(id, request));
     }
 
+    [HttpPost("{id}/ReplacementVehicle")]
+    public async Task<ActionResult<RepairResponse>> ReserveReplacementVehicle(int id, [FromBody] ReplacementVehicleReservationRequest request)
+    {
+        return Ok(await _service.ReserveReplacementVehicleAsync(id, request));
+    }
+
+    [HttpDelete("{id}/ReplacementVehicle")]
+    public async Task<ActionResult<RepairResponse>> CancelReplacementVehicle(int id)
+    {
+        return Ok(await _service.CancelReplacementVehicleAsync(id));
+    }
+
     [HttpDelete("{id}/Parts/{repairPartId}")]
     [Authorization(RoleNames.Workshop)]
     public async Task<ActionResult<RepairResponse>> RemovePart(int id, int repairPartId)

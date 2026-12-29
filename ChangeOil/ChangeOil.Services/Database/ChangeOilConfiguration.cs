@@ -168,6 +168,39 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(rp => rp.PartId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<ReplacementVehicle>().HasIndex(v => v.LicensePlate).IsUnique();
+
+            modelBuilder.Entity<ReplacementVehicle>()
+                .HasOne(v => v.Workshop)
+                .WithMany()
+                .HasForeignKey(v => v.WorkshopId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ReplacementVehicle>()
+                .HasOne(v => v.VehicleBrand)
+                .WithMany()
+                .HasForeignKey(v => v.VehicleBrandId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ReplacementVehicle>()
+                .HasOne(v => v.FuelType)
+                .WithMany()
+                .HasForeignKey(v => v.FuelTypeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // A vehicle with reservations cannot be deleted (the service returns a clear message first).
+            modelBuilder.Entity<ReplacementVehicleReservation>()
+                .HasOne(r => r.ReplacementVehicle)
+                .WithMany(v => v.Reservations)
+                .HasForeignKey(r => r.ReplacementVehicleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ReplacementVehicleReservation>()
+                .HasOne(r => r.Repair)
+                .WithOne(rp => rp.ReplacementVehicleReservation)
+                .HasForeignKey<ReplacementVehicleReservation>(r => r.RepairId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

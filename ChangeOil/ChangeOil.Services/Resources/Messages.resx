@@ -369,4 +369,37 @@
   <data name="PartInUse" xml:space="preserve">
     <value>Part '{0}' cannot be deleted because it was used on repairs.</value>
   </data>
+  <data name="SelectReplacementVehicle" xml:space="preserve">
+    <value>Select a replacement vehicle.</value>
+  </data>
+  <data name="SelectedReplacementVehicleNotFound" xml:space="preserve">
+    <value>The selected replacement vehicle does not exist in the fleet of this workshop.</value>
+  </data>
+  <data name="ReservationDatesOrder" xml:space="preserve">
+    <value>The return date cannot be before the pick-up date.</value>
+  </data>
+  <data name="ReservationInPast" xml:space="preserve">
+    <value>The reservation cannot start in the past.</value>
+  </data>
+  <data name="ReservationTooLong" xml:space="preserve">
+    <value>A replacement vehicle can be reserved for at most 30 days.</value>
+  </data>
+  <data name="ReplacementVehicleNotAvailable" xml:space="preserve">
+    <value>The replacement vehicle is already reserved in the selected period.</value>
+  </data>
+  <data name="RepairAlreadyHasReplacementVehicle" xml:space="preserve">
+    <value>A replacement vehicle is already reserved for this repair.</value>
+  </data>
+  <data name="ReplacementVehicleOnlyForLongRepairs" xml:space="preserve">
+    <value>A replacement vehicle can only be reserved for repairs that take longer than 3 days.</value>
+  </data>
+  <data name="RepairHasNoReplacementVehicle" xml:space="preserve">
+    <value>No replacement vehicle is reserved for this repair.</value>
+  </data>
+  <data name="StartedReservationCannotBeCancelled" xml:space="preserve">
+    <value>A reservation that has already started cannot be cancelled. Contact the workshop.</value>
+  </data>
+  <data name="ReplacementVehicleHasReservations" xml:space="preserve">
+    <value>Replacement vehicle '{0}' cannot be deleted because it has reservations.</value>
+  </data>
 </root>

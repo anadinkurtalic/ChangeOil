@@ -20,5 +20,14 @@ namespace ChangeOil.Services
 
         /// <summary>Removes a part that was entered by mistake.</summary>
         Task<RepairResponse> RemovePartAsync(int id, int repairPartId);
+
+        /// <summary>
+        /// Reserves a replacement vehicle of the repair's workshop. The workshop can assign one to any open repair;
+        /// a client can reserve one for their repair when it is estimated to take longer than 3 days.
+        /// </summary>
+        Task<RepairResponse> ReserveReplacementVehicleAsync(int id, ReplacementVehicleReservationRequest request);
+
+        /// <summary>Cancels the reservation (a client only before the pick-up day).</summary>
+        Task<RepairResponse> CancelReplacementVehicleAsync(int id);
     }
 }
