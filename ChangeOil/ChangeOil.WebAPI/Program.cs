@@ -4,7 +4,9 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Services;
 using ChangeOil.Services.Database;
+using ChangeOil.Model.Enums;
 using ChangeOil.Services.Localization;
+using ChangeOil.Services.Payments;
 using ChangeOil.Services.Validators;
 using ChangeOil.WebAPI.Filters;
 using ChangeOil.WebAPI.Services;
@@ -83,7 +85,15 @@ TypeAdapterConfig<Repair, RepairResponse>.NewConfig()
     .Map(dest => dest.ReplacementVehicleLicensePlate, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.LicensePlate : null)
     .Map(dest => dest.ReplacementVehicleImageBase64, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.ImageBase64 : null)
     .Map(dest => dest.ReplacementDateFrom, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateFrom : (DateOnly?)null)
-    .Map(dest => dest.ReplacementDateTo, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateTo : (DateOnly?)null);
+    .Map(dest => dest.ReplacementDateTo, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateTo : (DateOnly?)null)
+    .Map(dest => dest.IsPaid, src => src.Payment != null)
+    .Map(dest => dest.PaymentMethod, src => src.Payment != null ? src.Payment.Method : (PaymentMethod?)null)
+    .Map(dest => dest.PaidAt, src => src.Payment != null ? src.Payment.PaidAt : (DateTime?)null);
+TypeAdapterConfig<Payment, PaymentResponse>.NewConfig()
+    .Map(dest => dest.ClientName, src => src.Repair.Appointment.Client != null ? src.Repair.Appointment.Client.FirstName + " " + src.Repair.Appointment.Client.LastName : src.Repair.Appointment.WalkInCustomerName ?? string.Empty)
+    .Map(dest => dest.VehicleName, src => src.Repair.Appointment.Vehicle != null ? src.Repair.Appointment.Vehicle.VehicleBrand.Name + " " + src.Repair.Appointment.Vehicle.Model : src.Repair.Appointment.WalkInVehicleDescription ?? string.Empty);
+TypeAdapterConfig<Activity, ActivityResponse>.NewConfig()
+    .Map(dest => dest.Description, src => ActivityText.Describe(src));
 TypeAdapterConfig<ReplacementVehicle, ReplacementVehicleResponse>.NewConfig()
     .Map(dest => dest.FuelTypeName, src => LocalizedText.Pick(src.FuelType.NameEn, src.FuelType.NameBs))
     .Map(dest => dest.IsAvailable, src => ReplacementAvailability.IsAvailableToday(src.Reservations))
@@ -118,6 +128,10 @@ builder.Services.AddScoped<IRepairService, RepairService>();
 builder.Services.AddScoped<IPartService, PartService>();
 builder.Services.AddScoped<IReplacementVehicleService, ReplacementVehicleService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<IActivityService, ActivityService>();
+builder.Services.AddSingleton(PayPalSettings.FromConfiguration(configuration));
+builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();

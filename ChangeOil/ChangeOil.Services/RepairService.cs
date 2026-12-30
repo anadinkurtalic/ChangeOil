@@ -69,7 +69,8 @@ namespace ChangeOil.Services
                 .Include(r => r.Appointment).ThenInclude(a => a.Vehicle).ThenInclude(v => v!.VehicleBrand)
                 .Include(r => r.Appointment).ThenInclude(a => a.ServiceCategory)
                 .Include(r => r.Parts).ThenInclude(rp => rp.Part)
-                .Include(r => r.ReplacementVehicleReservation).ThenInclude(res => res!.ReplacementVehicle).ThenInclude(v => v.VehicleBrand);
+                .Include(r => r.ReplacementVehicleReservation).ThenInclude(res => res!.ReplacementVehicle).ThenInclude(v => v.VehicleBrand)
+                .Include(r => r.Payment);
         }
 
         protected override IEnumerable<Repair> ApplyFilters(IEnumerable<Repair> query, RepairSearch? search)
@@ -323,6 +324,19 @@ namespace ChangeOil.Services
             {
                 entity.LabourPrice = labourPrice;
                 entity.FinishedAt = DateTime.Now;
+
+                var appointment = entity.Appointment;
+                var vehicleName = appointment.VehicleId == null
+                    ? appointment.WalkInVehicleDescription
+                    : await _dbContext.Vehicles.Where(v => v.Id == appointment.VehicleId)
+                        .Select(v => v.VehicleBrand.Name + " " + v.Model).FirstAsync();
+                _dbContext.Activities.Add(new Activity
+                {
+                    WorkshopId = appointment.WorkshopId,
+                    Type = ActivityType.RepairFinished,
+                    RepairId = entity.Id,
+                    VehicleName = vehicleName
+                });
             }
             entity.UpdatedAt = DateTime.UtcNow;
             await _dbContext.SaveChangesAsync();

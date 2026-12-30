@@ -221,6 +221,20 @@ namespace ChangeOil.Services.Database
                 .HasForeignKey(r => r.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Payment>()
+                .HasOne(p => p.Repair)
+                .WithOne(r => r.Payment)
+                .HasForeignKey<Payment>(p => p.RepairId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Activity>().HasIndex(a => new { a.WorkshopId, a.CreatedAt });
+
+            modelBuilder.Entity<Activity>()
+                .HasOne(a => a.Workshop)
+                .WithMany()
+                .HasForeignKey(a => a.WorkshopId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Workshop)
                 .WithMany(w => w.Administrators)

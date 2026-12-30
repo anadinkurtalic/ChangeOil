@@ -31,6 +31,8 @@ namespace ChangeOil.Services.Database
             SeedReplacementVehicles(modelBuilder);
             SeedReplacementVehicleReservations(modelBuilder);
             SeedReviews(modelBuilder);
+            SeedPayments(modelBuilder);
+            SeedActivities(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -623,6 +625,24 @@ namespace ChangeOil.Services.Database
                     Id = 1, ReplacementVehicleId = 1, RepairId = 1,
                     DateFrom = new DateOnly(2026, 12, 21), DateTo = new DateOnly(2027, 1, 4), CreatedAt = SeedDate
                 }
+            );
+        }
+
+        private void SeedPayments(ModelBuilder modelBuilder)
+        {
+            // The oil change of the Octavia (repair 2): 30 KM labour + 22 KM filter + 4 x 16 KM oil, paid in cash.
+            modelBuilder.Entity<Payment>().HasData(
+                new Payment { Id = 1, RepairId = 2, Amount = 116.00m, Method = PaymentMethod.Cash, PaidAt = new DateTime(2026, 12, 14, 10, 5, 0) }
+            );
+        }
+
+        private void SeedActivities(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Activity>().HasData(
+                new Activity { Id = 1, WorkshopId = 1, Type = ActivityType.RepairFinished, RepairId = 2, VehicleName = "Škoda Octavia", CreatedAt = new DateTime(2026, 12, 14, 9, 0, 0) },
+                new Activity { Id = 2, WorkshopId = 1, Type = ActivityType.PaymentReceived, RepairId = 2, Amount = 116.00m, PaymentMethod = PaymentMethod.Cash, CreatedAt = new DateTime(2026, 12, 14, 9, 5, 0) },
+                new Activity { Id = 3, WorkshopId = 1, Type = ActivityType.ReviewAdded, ClientName = "Client U.", Rating = 5, CreatedAt = new DateTime(2026, 12, 14, 17, 0, 0) },
+                new Activity { Id = 4, WorkshopId = 1, Type = ActivityType.AppointmentBooked, ClientName = "Client User", VehicleName = "Volkswagen Golf 7", AppointmentStartsAt = new DateTime(2027, 1, 11, 9, 0, 0), CreatedAt = SeedDate }
             );
         }
 

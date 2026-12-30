@@ -41,5 +41,7 @@ namespace ChangeOil.Services.Database
         public ICollection<RepairPart> Parts { get; set; } = new List<RepairPart>();
 
         public ReplacementVehicleReservation? ReplacementVehicleReservation { get; set; }
+
+        public Payment? Payment { get; set; }
     }
 }

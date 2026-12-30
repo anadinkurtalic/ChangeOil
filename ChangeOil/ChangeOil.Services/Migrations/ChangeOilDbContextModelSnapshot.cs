@@ -22,6 +22,93 @@ namespace ChangeOil.Services.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Activity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Amount")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime?>("AppointmentStartsAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ClientName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("PaymentMethod")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RepairId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VehicleName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("WorkshopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkshopId", "CreatedAt");
+
+                    b.ToTable("Activities");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            RepairId = 2,
+                            Type = 2,
+                            VehicleName = "Škoda Octavia",
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 116.00m,
+                            CreatedAt = new DateTime(2026, 12, 14, 9, 5, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 0,
+                            RepairId = 2,
+                            Type = 3,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClientName = "Client U.",
+                            CreatedAt = new DateTime(2026, 12, 14, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 5,
+                            Type = 4,
+                            WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AppointmentStartsAt = new DateTime(2027, 1, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            ClientName = "Client User",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Type = 0,
+                            VehicleName = "Volkswagen Golf 7",
+                            WorkshopId = 1
+                        });
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.Appointment", b =>
                 {
                     b.Property<int>("Id")
@@ -534,6 +621,48 @@ namespace ChangeOil.Services.Migrations
                             PartNumber = "530055032",
                             Price = 240.00m,
                             WorkshopId = 1
+                        });
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PaidAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PayPalOrderId")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("RepairId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairId")
+                        .IsUnique();
+
+                    b.ToTable("Payments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 116.00m,
+                            Method = 0,
+                            PaidAt = new DateTime(2026, 12, 14, 10, 5, 0, 0, DateTimeKind.Unspecified),
+                            RepairId = 2
                         });
                 });
 
@@ -2164,6 +2293,17 @@ namespace ChangeOil.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ChangeOil.Services.Database.Activity", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Workshop", "Workshop")
+                        .WithMany()
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Workshop");
+                });
+
             modelBuilder.Entity("ChangeOil.Services.Database.Appointment", b =>
                 {
                     b.HasOne("ChangeOil.Services.Database.User", "Client")
@@ -2217,6 +2357,17 @@ namespace ChangeOil.Services.Migrations
                         .IsRequired();
 
                     b.Navigation("Workshop");
+                });
+
+            modelBuilder.Entity("ChangeOil.Services.Database.Payment", b =>
+                {
+                    b.HasOne("ChangeOil.Services.Database.Repair", "Repair")
+                        .WithOne("Payment")
+                        .HasForeignKey("ChangeOil.Services.Database.Payment", "RepairId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Repair");
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
@@ -2446,6 +2597,8 @@ namespace ChangeOil.Services.Migrations
             modelBuilder.Entity("ChangeOil.Services.Database.Repair", b =>
                 {
                     b.Navigation("Parts");
+
+                    b.Navigation("Payment");
 
                     b.Navigation("ReplacementVehicleReservation");
                 });

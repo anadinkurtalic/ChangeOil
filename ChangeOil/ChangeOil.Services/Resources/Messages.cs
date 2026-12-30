@@ -425,5 +425,41 @@ namespace ChangeOil.Services.Resources
 
         /// <summary>You have already reviewed this repair; you can change your review instead.</summary>
         public static string RepairAlreadyReviewed => Get(nameof(RepairAlreadyReviewed));
+
+        /// <summary>Only a finished repair can be paid.</summary>
+        public static string RepairNotFinishedForPayment => Get(nameof(RepairNotFinishedForPayment));
+
+        /// <summary>This repair has already been paid.</summary>
+        public static string RepairAlreadyPaid => Get(nameof(RepairAlreadyPaid));
+
+        /// <summary>The PayPal order is missing.</summary>
+        public static string PayPalOrderRequired => Get(nameof(PayPalOrderRequired));
+
+        /// <summary>PayPal payments are not available at the moment. You can pay in cash at the workshop.</summary>
+        public static string PayPalNotConfigured => Get(nameof(PayPalNotConfigured));
+
+        /// <summary>The PayPal payment was not completed. Please try again.</summary>
+        public static string PayPalPaymentFailed => Get(nameof(PayPalPaymentFailed));
+
+        /// <summary>cash</summary>
+        public static string PaymentMethodCash => Get(nameof(PaymentMethodCash));
+
+        /// <summary>PayPal</summary>
+        public static string PaymentMethodPayPal => Get(nameof(PaymentMethodPayPal));
+
+        /// <summary>{0} booked an appointment for {1} on {2}.</summary>
+        public static string ActivityAppointmentBooked(object client, object vehicle, object time) => Format(nameof(ActivityAppointmentBooked), client, vehicle, time);
+
+        /// <summary>{0} cancelled the appointment on {1}.</summary>
+        public static string ActivityAppointmentCancelled(object client, object time) => Format(nameof(ActivityAppointmentCancelled), client, time);
+
+        /// <summary>Repair #{0} ({1}) is finished.</summary>
+        public static string ActivityRepairFinished(object repairId, object vehicle) => Format(nameof(ActivityRepairFinished), repairId, vehicle);
+
+        /// <summary>Payment of {0} KM ({1}) received for repair #{2}.</summary>
+        public static string ActivityPaymentReceived(object amount, object method, object repairId) => Format(nameof(ActivityPaymentReceived), amount, method, repairId);
+
+        /// <summary>{0} left a review with {1} stars.</summary>
+        public static string ActivityReviewAdded(object client, object rating) => Format(nameof(ActivityReviewAdded), client, rating);
     }
 }

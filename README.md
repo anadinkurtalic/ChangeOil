@@ -26,6 +26,7 @@ The main service publishes messages to RabbitMQ and the Worker processes them in
 
 All configuration lives in one place: the `.env` file in the repository root. It is used by `docker-compose.yml`, the WebAPI and the Worker.
 To send emails, fill in the SMTP account credentials (`SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER`).
+Payments with PayPal use the PayPal sandbox (test money only); its credentials (`PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`) are already in `.env`.
 
 The database is named `230362` (student index number).
 
@@ -80,9 +81,17 @@ The password of every account is `test`.
 
 | Application | Username | Role | Purpose |
 |---|---|---|---|
-| Desktop | `admin` | Admin | Platform administrator: reference data (countries, cities, vehicle brands, fuel types, service categories, tags) |
+| Desktop | `admin` | Admin | Platform administrator: workshops and their employee accounts, reference data (countries, cities, vehicle brands, fuel types, service categories, tags) |
 | Desktop | `workshop` | Workshop | Employee of the workshop "Neretva Auto Service": appointments, repairs, replacement vehicles, clients, reviews |
 | Mobile | `mobile` | Client | Vehicle owner |
 
 Additional workshop accounts (role Workshop, password `test`), one per seeded workshop:
 `bijelibrijeg`, `zalik`, `rodoc`, `premiummotors`, `capljina`, `sarajevocity`, `zavidovici`.
+
+### PayPal sandbox (test buyer)
+
+To pay a finished repair with PayPal, sign in on the PayPal page with this sandbox account. It only holds test money.
+
+| Email | Password |
+|---|---|
+| `sb-ezrzk54811457@personal.example.com` | `8Xc2$kwR` |

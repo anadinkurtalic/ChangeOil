@@ -151,6 +151,22 @@ namespace ChangeOil.Services
                 ? null
                 : _dbContext.Vehicles.Where(v => v.Id == request.VehicleId).Select(v => v.OwnerId).First();
 
+            if (IsClient)
+            {
+                var vehicle = _dbContext.Vehicles
+                    .Where(v => v.Id == request.VehicleId)
+                    .Select(v => new { Client = v.Owner.FirstName + " " + v.Owner.LastName, Vehicle = v.VehicleBrand.Name + " " + v.Model })
+                    .First();
+                _dbContext.Activities.Add(new Activity
+                {
+                    WorkshopId = appointment.WorkshopId,
+                    Type = ActivityType.AppointmentBooked,
+                    ClientName = vehicle.Client,
+                    VehicleName = vehicle.Vehicle,
+                    AppointmentStartsAt = request.StartsAt
+                });
+            }
+
             // The workshop confirms appointments it enters itself; a client's booking waits for the workshop.
             appointment.Status = IsClient ? AppointmentStatus.Pending : AppointmentStatus.Approved;
             return appointment;
@@ -217,6 +233,20 @@ namespace ChangeOil.Services
 
             entity.Status = status;
             entity.UpdatedAt = DateTime.UtcNow;
+
+            if (IsClient)
+            {
+                var clientName = await _dbContext.Users.Where(u => u.Id == entity.ClientId)
+                    .Select(u => u.FirstName + " " + u.LastName).FirstAsync();
+                _dbContext.Activities.Add(new Activity
+                {
+                    WorkshopId = entity.WorkshopId,
+                    Type = ActivityType.AppointmentCancelled,
+                    ClientName = clientName,
+                    AppointmentStartsAt = entity.StartsAt
+                });
+            }
+
             await _dbContext.SaveChangesAsync();
             return await GetByIdAsync(id);
         }

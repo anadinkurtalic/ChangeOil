@@ -101,6 +101,15 @@ namespace ChangeOil.Services
             var review = base.MapInsertRequestToEntity(request);
             review.WorkshopId = _repair!.Appointment.WorkshopId;
             review.ClientId = _repair.Appointment.ClientId!.Value;
+
+            var client = _dbContext.Users.Where(u => u.Id == review.ClientId).Select(u => new { u.FirstName, u.LastName }).First();
+            _dbContext.Activities.Add(new Activity
+            {
+                WorkshopId = review.WorkshopId,
+                Type = ActivityType.ReviewAdded,
+                ClientName = client.FirstName + " " + (client.LastName.Length > 0 ? client.LastName[..1] + "." : string.Empty),
+                Rating = request.Rating
+            });
             return review;
         }
 

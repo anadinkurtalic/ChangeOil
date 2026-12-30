@@ -420,4 +420,40 @@
   <data name="RepairAlreadyReviewed" xml:space="preserve">
     <value>Ovu popravku ste već ocijenili; umjesto toga možete izmijeniti svoju recenziju.</value>
   </data>
+  <data name="RepairNotFinishedForPayment" xml:space="preserve">
+    <value>Platiti se može samo završena popravka.</value>
+  </data>
+  <data name="RepairAlreadyPaid" xml:space="preserve">
+    <value>Ova popravka je već plaćena.</value>
+  </data>
+  <data name="PayPalOrderRequired" xml:space="preserve">
+    <value>Nedostaje PayPal narudžba.</value>
+  </data>
+  <data name="PayPalNotConfigured" xml:space="preserve">
+    <value>PayPal plaćanje trenutno nije dostupno. Možete platiti gotovinom u servisu.</value>
+  </data>
+  <data name="PayPalPaymentFailed" xml:space="preserve">
+    <value>PayPal plaćanje nije završeno. Pokušajte ponovo.</value>
+  </data>
+  <data name="PaymentMethodCash" xml:space="preserve">
+    <value>gotovina</value>
+  </data>
+  <data name="PaymentMethodPayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="ActivityAppointmentBooked" xml:space="preserve">
+    <value>{0} je zakazao/la termin za {1}, {2}.</value>
+  </data>
+  <data name="ActivityAppointmentCancelled" xml:space="preserve">
+    <value>{0} je otkazao/la termin {1}.</value>
+  </data>
+  <data name="ActivityRepairFinished" xml:space="preserve">
+    <value>Popravka #{0} ({1}) je završena.</value>
+  </data>
+  <data name="ActivityPaymentReceived" xml:space="preserve">
+    <value>Primljena uplata od {0} KM ({1}) za popravku #{2}.</value>
+  </data>
+  <data name="ActivityReviewAdded" xml:space="preserve">
+    <value>{0} je ostavio/la recenziju s ocjenom {1}.</value>
+  </data>
 </root>
