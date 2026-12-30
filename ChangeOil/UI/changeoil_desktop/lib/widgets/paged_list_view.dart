@@ -85,6 +85,17 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
 
   Locale? _locale;
 
+  // Visible scrollbars: a wide table scrolls sideways (the bar is always at the bottom of the card), a long one down.
+  final _horizontalScroll = ScrollController();
+  final _verticalScroll = ScrollController();
+
+  @override
+  void dispose() {
+    _horizontalScroll.dispose();
+    _verticalScroll.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -110,6 +121,8 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
+      // A new search (e.g. another tab with other columns) must not show the old rows in the meantime.
+      if (resetPage) _items = [];
     });
 
     try {
@@ -233,61 +246,83 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     }
 
     // The table fills the card; on a narrow window it scrolls sideways instead of overflowing.
+    // The default scrollbars are replaced by our own, so the horizontal one stays visible at the bottom of the card.
     return Card(
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: constraints.maxWidth),
-              child: DataTable(
-                columns: [
-                  ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
-                  DataColumn(label: Text(l10n.actions)),
-                ],
-                rows: _items
-                    .map(
-                      (item) => DataRow(
-                        cells: [
-                          ...widget.columns.map((c) => DataCell(c.cell(item))),
-                          DataCell(
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                ...?widget.rowActions?.call(item).map(
-                                  (action) => IconButton(
-                                    tooltip: action.tooltip,
-                                    icon: Icon(action.icon, color: action.color),
-                                    onPressed: () => _runAction(action),
-                                  ),
-                                ),
-                                if (widget.canEdit?.call(item) ?? true)
-                                  IconButton(
-                                    tooltip: l10n.edit,
-                                    icon: const Icon(Icons.edit_outlined),
-                                    onPressed: () => _edit(item),
-                                  ),
-                                if (widget.onDelete != null)
-                                  IconButton(
-                                    tooltip: l10n.delete,
-                                    icon: Icon(
-                                      Icons.delete_outline,
-                                      color: Theme.of(context).colorScheme.error,
-                                    ),
-                                    onPressed: () => _delete(item),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                    .toList(),
+      clipBehavior: Clip.antiAlias,
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: LayoutBuilder(
+          builder: (context, constraints) => Scrollbar(
+            controller: _horizontalScroll,
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              controller: _horizontalScroll,
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+                height: constraints.maxHeight,
+                child: Scrollbar(
+                  controller: _verticalScroll,
+                  thumbVisibility: true,
+                  child: SingleChildScrollView(
+                    controller: _verticalScroll,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                      child: _buildDataTable(l10n),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildDataTable(AppLocalizations l10n) {
+    return DataTable(
+      columns: [
+        ...widget.columns.map((c) => DataColumn(label: Text(c.label))),
+        DataColumn(label: Text(l10n.actions)),
+      ],
+      rows: _items
+          .map(
+            (item) => DataRow(
+              cells: [
+                ...widget.columns.map((c) => DataCell(c.cell(item))),
+                DataCell(
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ...?widget.rowActions?.call(item).map(
+                        (action) => IconButton(
+                          tooltip: action.tooltip,
+                          icon: Icon(action.icon, color: action.color),
+                          onPressed: () => _runAction(action),
+                        ),
+                      ),
+                      if (widget.canEdit?.call(item) ?? true)
+                        IconButton(
+                          tooltip: l10n.edit,
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => _edit(item),
+                        ),
+                      if (widget.onDelete != null)
+                        IconButton(
+                          tooltip: l10n.delete,
+                          icon: Icon(
+                            Icons.delete_outline,
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                          onPressed: () => _delete(item),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )
+          .toList(),
     );
   }
 

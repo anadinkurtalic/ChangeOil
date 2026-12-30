@@ -492,5 +492,122 @@
   "slotsHint": "Green times are free, red ones are booked.",
   "licensePlate": "License plate",
   "licensePlateHint": "e.g. A11-B-111",
-  "validationLicensePlate": "Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345."
+  "validationLicensePlate": "Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.",
+  "repairListTitle": "Repairs",
+  "tabInProgress": "In progress",
+  "tabWaitingForParts": "Waiting for parts",
+  "tabFinished": "Finished",
+  "repairOpen": "Open repair",
+  "repairEdit": "Edit repair",
+  "repairOpened": "Repair #{id} for {vehicle} opened.",
+  "@repairOpened": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "repairUpdated": "Repair #{id} updated.",
+  "@repairUpdated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "repairNumber": "No.",
+  "problemDescription": "Problem description",
+  "estimate": "Estimate",
+  "estimateRange": "{min}–{max} days",
+  "@estimateRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "started": "Started",
+  "finishedOn": "Finished",
+  "totalPrice": "Total",
+  "payment": "Payment",
+  "paidCash": "Paid in cash",
+  "paidPayPal": "Paid with PayPal",
+  "notPaid": "Not paid",
+  "markWaitingForParts": "Waiting for parts",
+  "resumeRepair": "Parts arrived, continue",
+  "finishRepair": "Finish repair",
+  "repairFinishTitle": "Finish repair #{id}",
+  "@repairFinishTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "repairFinishHint": "The client pays the labour and the parts used. The finished repair can no longer be changed.",
+  "labourPrice": "Labour price (KM)",
+  "partsPrice": "Parts",
+  "repairFinished": "Repair #{id} finished. Total: {total}.",
+  "@repairFinished": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "repairWaitingForParts": "Repair #{id} is waiting for parts.",
+  "@repairWaitingForParts": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "repairResumed": "Repair #{id} continues.",
+  "@repairResumed": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "recordCashPayment": "Record cash payment",
+  "recordCashPaymentConfirm": "Record a cash payment of {amount} for repair #{id}?",
+  "@recordCashPaymentConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cashPaymentRecorded": "Cash payment for repair #{id} recorded.",
+  "@cashPaymentRecorded": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "appointment": "Appointment",
+  "selectAppointment": "Select an appointment.",
+  "noApprovedAppointments": "There are no approved appointments to open a repair from.",
+  "estimatedDaysMin": "Shortest (days)",
+  "estimatedDaysMax": "Longest (days)",
+  "validationEstimatedDays": "Enter a number of days from 1 to 60.",
+  "validationEstimatedDaysOrder": "Cannot be shorter than the shortest estimate.",
+  "validationLabourPrice": "Enter a price greater than 0 and at most 100000 KM, e.g. 120 or 120.50.",
+  "searchRepairs": "No., client, vehicle or license plate",
+  "receiveVehicle": "Vehicle arrived – open repair"
 }

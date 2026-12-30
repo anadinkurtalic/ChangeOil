@@ -78,6 +78,18 @@ abstract class BaseProvider<T> with ChangeNotifier {
     validateResponse(response);
   }
 
+  /// Calls an action of a record, e.g. `PUT Appointments/5/Approve`, and returns the changed record.
+  Future<T> putAction(int id, String action, [dynamic request]) async {
+    final response = await http.put(
+      Uri.parse('$baseUrl$endpoint/$id/$action'),
+      headers: createHeaders(),
+      body: request == null ? null : jsonEncode(request),
+    );
+
+    validateResponse(response);
+    return fromJson(jsonDecode(response.body));
+  }
+
   T fromJson(dynamic data) {
     throw UnimplementedError('The provider must implement fromJson.');
   }

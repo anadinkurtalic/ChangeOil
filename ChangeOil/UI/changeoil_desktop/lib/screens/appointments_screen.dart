@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
@@ -15,6 +14,7 @@ import '../providers/vehicle_provider.dart';
 import '../providers/workshop_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/api_client_exception.dart';
+import '../utils/formatters.dart';
 import '../utils/messages.dart';
 import '../utils/server_field_errors.dart';
 import '../utils/validators.dart';
@@ -23,10 +23,7 @@ import '../widgets/form_dialog.dart';
 import '../widgets/paged_list_view.dart';
 import '../widgets/search_field.dart';
 import '../widgets/status_chip.dart';
-
-final DateFormat _dateTimeFormat = DateFormat('dd.MM.yyyy. HH:mm');
-final DateFormat _dateFormat = DateFormat('dd.MM.yyyy.');
-final DateFormat _timeFormat = DateFormat('HH:mm');
+import 'repairs_screen.dart';
 
 String _statusLabel(AppLocalizations l10n, String? status) {
   switch (status) {
@@ -127,8 +124,8 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   String _periodLabel(AppLocalizations l10n) {
     if (_dateFrom == null) return l10n.allDates;
-    if (_dateTo == null) return l10n.dateFrom(_dateFormat.format(_dateFrom!));
-    return '${_dateFormat.format(_dateFrom!)} – ${_dateFormat.format(_dateTo!)}';
+    if (_dateTo == null) return l10n.dateFrom(Formatters.date.format(_dateFrom!));
+    return '${Formatters.date.format(_dateFrom!)} – ${Formatters.date.format(_dateTo!)}';
   }
 
   Future<bool> _openForm([Appointment? appointment]) async {
@@ -141,7 +138,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
     final l10n = AppLocalizations.of(context);
     final client = saved.clientName ?? '';
-    final time = _dateTimeFormat.format(saved.startsAt!);
+    final time = Formatters.dateTime.format(saved.startsAt!);
     showSuccessMessage(
       context,
       appointment == null ? l10n.appointmentAdded(client, time) : l10n.appointmentUpdated(client, time),
@@ -167,7 +164,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     final confirmed = await showConfirmDialog(
       context,
       title: l10n.cancelAppointment,
-      message: l10n.cancelAppointmentConfirm(appointment.clientName ?? '', _dateTimeFormat.format(appointment.startsAt!)),
+      message: l10n.cancelAppointmentConfirm(appointment.clientName ?? '', Formatters.dateTime.format(appointment.startsAt!)),
       confirmLabel: l10n.cancelAppointment,
       cancelLabel: l10n.back,
       isDestructive: true,
@@ -194,7 +191,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
         key: _listKey,
         fetch: _fetch,
         columns: [
-          ListColumn(l10n.dateAndTime, (a) => Text(_dateTimeFormat.format(a.startsAt!))),
+          ListColumn(l10n.dateAndTime, (a) => Text(Formatters.dateTime.format(a.startsAt!))),
           ListColumn(l10n.client, (a) => _twoLines(a.clientName ?? '', a.clientPhone)),
           ListColumn(l10n.vehicle, (a) => _twoLines(a.vehicleName ?? '', a.licensePlate)),
           ListColumn(l10n.service, (a) => Text(a.serviceName ?? '')),
@@ -243,6 +240,13 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
         onEdit: _openForm,
         canEdit: (a) => a.isActive,
         rowActions: (a) => [
+          if (a.status == Appointment.approved)
+            RowAction(
+              icon: Icons.build_circle_outlined,
+              tooltip: l10n.receiveVehicle,
+              color: AppColors.primary,
+              onPressed: () async => await showOpenRepairDialog(context, appointment: a) != null,
+            ),
           if (a.status == Appointment.pending)
             RowAction(icon: Icons.check_circle_outline, tooltip: l10n.approve, color: AppColors.success, onPressed: () => _approve(a)),
           if (a.isActive)
@@ -532,7 +536,7 @@ class _AppointmentFormDialogState extends State<AppointmentFormDialog> {
             OutlinedButton.icon(
               onPressed: _pickDate,
               icon: const Icon(Icons.calendar_today_outlined),
-              label: Text(_date == null ? l10n.date : _dateFormat.format(_date!)),
+              label: Text(_date == null ? l10n.date : Formatters.date.format(_date!)),
             ),
             const SizedBox(height: 12),
             if (_isLoadingSlots)
@@ -550,7 +554,7 @@ class _AppointmentFormDialogState extends State<AppointmentFormDialog> {
                   final canChoose = _canChoose(slot);
                   final color = canChoose ? AppColors.success : AppColors.danger;
                   return ChoiceChip(
-                    label: Text(_timeFormat.format(slot.startsAt!)),
+                    label: Text(Formatters.time.format(slot.startsAt!)),
                     selected: slot.startsAt == _startsAt,
                     side: BorderSide(color: color),
                     labelStyle: TextStyle(color: slot.startsAt == _startsAt ? Colors.white : color),

@@ -15,9 +15,9 @@ class AppointmentProvider extends BaseProvider<Appointment> {
     return Appointment.fromJson(data);
   }
 
-  Future<Appointment> approve(int id) => _changeStatus(id, 'Approve');
+  Future<Appointment> approve(int id) => putAction(id, 'Approve');
 
-  Future<Appointment> cancel(int id) => _changeStatus(id, 'Cancel');
+  Future<Appointment> cancel(int id) => putAction(id, 'Cancel');
 
   /// One-hour slots of a day within the working hours of the workshop.
   Future<List<AppointmentSlot>> availableSlots(int workshopId, DateTime date) async {
@@ -29,15 +29,5 @@ class AppointmentProvider extends BaseProvider<Appointment> {
 
     validateResponse(response);
     return (jsonDecode(response.body) as List).map((e) => AppointmentSlot.fromJson(e)).toList();
-  }
-
-  Future<Appointment> _changeStatus(int id, String action) async {
-    final response = await http.put(
-      Uri.parse('${BaseProvider.baseUrl}$endpoint/$id/$action'),
-      headers: createHeaders(),
-    );
-
-    validateResponse(response);
-    return fromJson(jsonDecode(response.body));
   }
 }

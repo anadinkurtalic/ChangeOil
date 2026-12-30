@@ -1174,6 +1174,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.'**
   String get validationLicensePlate;
+
+  /// No description provided for @repairListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get repairListTitle;
+
+  /// No description provided for @tabInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get tabInProgress;
+
+  /// No description provided for @tabWaitingForParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for parts'**
+  String get tabWaitingForParts;
+
+  /// No description provided for @tabFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get tabFinished;
+
+  /// No description provided for @repairOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open repair'**
+  String get repairOpen;
+
+  /// No description provided for @repairEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repair'**
+  String get repairEdit;
+
+  /// No description provided for @repairOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id} for {vehicle} opened.'**
+  String repairOpened(String id, String vehicle);
+
+  /// No description provided for @repairUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id} updated.'**
+  String repairUpdated(String id);
+
+  /// No description provided for @repairNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get repairNumber;
+
+  /// No description provided for @problemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem description'**
+  String get problemDescription;
+
+  /// No description provided for @estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get estimate;
+
+  /// No description provided for @estimateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} days'**
+  String estimateRange(String min, String max);
+
+  /// No description provided for @started.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get started;
+
+  /// No description provided for @finishedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finishedOn;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalPrice;
+
+  /// No description provided for @payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payment;
+
+  /// No description provided for @paidCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in cash'**
+  String get paidCash;
+
+  /// No description provided for @paidPayPal.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with PayPal'**
+  String get paidPayPal;
+
+  /// No description provided for @notPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get notPaid;
+
+  /// No description provided for @markWaitingForParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for parts'**
+  String get markWaitingForParts;
+
+  /// No description provided for @resumeRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts arrived, continue'**
+  String get resumeRepair;
+
+  /// No description provided for @finishRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish repair'**
+  String get finishRepair;
+
+  /// No description provided for @repairFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish repair #{id}'**
+  String repairFinishTitle(String id);
+
+  /// No description provided for @repairFinishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The client pays the labour and the parts used. The finished repair can no longer be changed.'**
+  String get repairFinishHint;
+
+  /// No description provided for @labourPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour price (KM)'**
+  String get labourPrice;
+
+  /// No description provided for @partsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get partsPrice;
+
+  /// No description provided for @repairFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id} finished. Total: {total}.'**
+  String repairFinished(String id, String total);
+
+  /// No description provided for @repairWaitingForParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id} is waiting for parts.'**
+  String repairWaitingForParts(String id);
+
+  /// No description provided for @repairResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id} continues.'**
+  String repairResumed(String id);
+
+  /// No description provided for @recordCashPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record cash payment'**
+  String get recordCashPayment;
+
+  /// No description provided for @recordCashPaymentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a cash payment of {amount} for repair #{id}?'**
+  String recordCashPaymentConfirm(String amount, String id);
+
+  /// No description provided for @cashPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payment for repair #{id} recorded.'**
+  String cashPaymentRecorded(String id);
+
+  /// No description provided for @appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get appointment;
+
+  /// No description provided for @selectAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an appointment.'**
+  String get selectAppointment;
+
+  /// No description provided for @noApprovedAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no approved appointments to open a repair from.'**
+  String get noApprovedAppointments;
+
+  /// No description provided for @estimatedDaysMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest (days)'**
+  String get estimatedDaysMin;
+
+  /// No description provided for @estimatedDaysMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest (days)'**
+  String get estimatedDaysMax;
+
+  /// No description provided for @validationEstimatedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of days from 1 to 60.'**
+  String get validationEstimatedDays;
+
+  /// No description provided for @validationEstimatedDaysOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be shorter than the shortest estimate.'**
+  String get validationEstimatedDaysOrder;
+
+  /// No description provided for @validationLabourPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price greater than 0 and at most 100000 KM, e.g. 120 or 120.50.'**
+  String get validationLabourPrice;
+
+  /// No description provided for @searchRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'No., client, vehicle or license plate'**
+  String get searchRepairs;
+
+  /// No description provided for @receiveVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle arrived – open repair'**
+  String get receiveVehicle;
 }
 
 class _AppLocalizationsDelegate

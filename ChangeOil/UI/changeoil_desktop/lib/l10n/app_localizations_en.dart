@@ -642,4 +642,152 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get validationLicensePlate =>
       'Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.';
+
+  @override
+  String get repairListTitle => 'Repairs';
+
+  @override
+  String get tabInProgress => 'In progress';
+
+  @override
+  String get tabWaitingForParts => 'Waiting for parts';
+
+  @override
+  String get tabFinished => 'Finished';
+
+  @override
+  String get repairOpen => 'Open repair';
+
+  @override
+  String get repairEdit => 'Edit repair';
+
+  @override
+  String repairOpened(String id, String vehicle) {
+    return 'Repair #$id for $vehicle opened.';
+  }
+
+  @override
+  String repairUpdated(String id) {
+    return 'Repair #$id updated.';
+  }
+
+  @override
+  String get repairNumber => 'No.';
+
+  @override
+  String get problemDescription => 'Problem description';
+
+  @override
+  String get estimate => 'Estimate';
+
+  @override
+  String estimateRange(String min, String max) {
+    return '$min–$max days';
+  }
+
+  @override
+  String get started => 'Started';
+
+  @override
+  String get finishedOn => 'Finished';
+
+  @override
+  String get totalPrice => 'Total';
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get paidCash => 'Paid in cash';
+
+  @override
+  String get paidPayPal => 'Paid with PayPal';
+
+  @override
+  String get notPaid => 'Not paid';
+
+  @override
+  String get markWaitingForParts => 'Waiting for parts';
+
+  @override
+  String get resumeRepair => 'Parts arrived, continue';
+
+  @override
+  String get finishRepair => 'Finish repair';
+
+  @override
+  String repairFinishTitle(String id) {
+    return 'Finish repair #$id';
+  }
+
+  @override
+  String get repairFinishHint =>
+      'The client pays the labour and the parts used. The finished repair can no longer be changed.';
+
+  @override
+  String get labourPrice => 'Labour price (KM)';
+
+  @override
+  String get partsPrice => 'Parts';
+
+  @override
+  String repairFinished(String id, String total) {
+    return 'Repair #$id finished. Total: $total.';
+  }
+
+  @override
+  String repairWaitingForParts(String id) {
+    return 'Repair #$id is waiting for parts.';
+  }
+
+  @override
+  String repairResumed(String id) {
+    return 'Repair #$id continues.';
+  }
+
+  @override
+  String get recordCashPayment => 'Record cash payment';
+
+  @override
+  String recordCashPaymentConfirm(String amount, String id) {
+    return 'Record a cash payment of $amount for repair #$id?';
+  }
+
+  @override
+  String cashPaymentRecorded(String id) {
+    return 'Cash payment for repair #$id recorded.';
+  }
+
+  @override
+  String get appointment => 'Appointment';
+
+  @override
+  String get selectAppointment => 'Select an appointment.';
+
+  @override
+  String get noApprovedAppointments =>
+      'There are no approved appointments to open a repair from.';
+
+  @override
+  String get estimatedDaysMin => 'Shortest (days)';
+
+  @override
+  String get estimatedDaysMax => 'Longest (days)';
+
+  @override
+  String get validationEstimatedDays => 'Enter a number of days from 1 to 60.';
+
+  @override
+  String get validationEstimatedDaysOrder =>
+      'Cannot be shorter than the shortest estimate.';
+
+  @override
+  String get validationLabourPrice =>
+      'Enter a price greater than 0 and at most 100000 KM, e.g. 120 or 120.50.';
+
+  @override
+  String get searchRepairs => 'No., client, vehicle or license plate';
+
+  @override
+  String get receiveVehicle => 'Vehicle arrived – open repair';
 }

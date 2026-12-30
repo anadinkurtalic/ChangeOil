@@ -638,4 +638,152 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get validationLicensePlate =>
       'Unesite ispravne registarske tablice (slova, brojevi, razmaci i crtice), npr. A12-B-345.';
+
+  @override
+  String get repairListTitle => 'Popravke';
+
+  @override
+  String get tabInProgress => 'U toku';
+
+  @override
+  String get tabWaitingForParts => 'Čekanje dijelova';
+
+  @override
+  String get tabFinished => 'Završeno';
+
+  @override
+  String get repairOpen => 'Otvori popravku';
+
+  @override
+  String get repairEdit => 'Uredi popravku';
+
+  @override
+  String repairOpened(String id, String vehicle) {
+    return 'Popravka #$id za $vehicle je otvorena.';
+  }
+
+  @override
+  String repairUpdated(String id) {
+    return 'Popravka #$id je izmijenjena.';
+  }
+
+  @override
+  String get repairNumber => 'Br.';
+
+  @override
+  String get problemDescription => 'Opis kvara';
+
+  @override
+  String get estimate => 'Procjena';
+
+  @override
+  String estimateRange(String min, String max) {
+    return '$min–$max dana';
+  }
+
+  @override
+  String get started => 'Početak';
+
+  @override
+  String get finishedOn => 'Završeno';
+
+  @override
+  String get totalPrice => 'Ukupno';
+
+  @override
+  String get payment => 'Plaćanje';
+
+  @override
+  String get paidCash => 'Plaćeno gotovinom';
+
+  @override
+  String get paidPayPal => 'Plaćeno PayPalom';
+
+  @override
+  String get notPaid => 'Nije plaćeno';
+
+  @override
+  String get markWaitingForParts => 'Čeka dijelove';
+
+  @override
+  String get resumeRepair => 'Dijelovi stigli, nastavi';
+
+  @override
+  String get finishRepair => 'Završi popravku';
+
+  @override
+  String repairFinishTitle(String id) {
+    return 'Završi popravku #$id';
+  }
+
+  @override
+  String get repairFinishHint =>
+      'Klijent plaća rad i utrošene dijelove. Završena popravka se više ne može mijenjati.';
+
+  @override
+  String get labourPrice => 'Cijena rada (KM)';
+
+  @override
+  String get partsPrice => 'Dijelovi';
+
+  @override
+  String repairFinished(String id, String total) {
+    return 'Popravka #$id je završena. Ukupno: $total.';
+  }
+
+  @override
+  String repairWaitingForParts(String id) {
+    return 'Popravka #$id čeka dijelove.';
+  }
+
+  @override
+  String repairResumed(String id) {
+    return 'Popravka #$id se nastavlja.';
+  }
+
+  @override
+  String get recordCashPayment => 'Evidentiraj gotovinsku uplatu';
+
+  @override
+  String recordCashPaymentConfirm(String amount, String id) {
+    return 'Evidentirati gotovinsku uplatu od $amount za popravku #$id?';
+  }
+
+  @override
+  String cashPaymentRecorded(String id) {
+    return 'Gotovinska uplata za popravku #$id je evidentirana.';
+  }
+
+  @override
+  String get appointment => 'Termin';
+
+  @override
+  String get selectAppointment => 'Odaberite termin.';
+
+  @override
+  String get noApprovedAppointments =>
+      'Nema odobrenih termina iz kojih se može otvoriti popravka.';
+
+  @override
+  String get estimatedDaysMin => 'Najkraće (dana)';
+
+  @override
+  String get estimatedDaysMax => 'Najduže (dana)';
+
+  @override
+  String get validationEstimatedDays => 'Unesite broj dana od 1 do 60.';
+
+  @override
+  String get validationEstimatedDaysOrder =>
+      'Ne može biti kraće od najkraće procjene.';
+
+  @override
+  String get validationLabourPrice =>
+      'Unesite cijenu veću od 0 i najviše 100000 KM, npr. 120 ili 120,50.';
+
+  @override
+  String get searchRepairs => 'Br., klijent, vozilo ili tablice';
+
+  @override
+  String get receiveVehicle => 'Vozilo stiglo – otvori popravku';
 }
