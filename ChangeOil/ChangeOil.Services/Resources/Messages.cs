@@ -276,7 +276,7 @@ namespace ChangeOil.Services.Resources
         /// <summary>The workshop does not offer the selected service.</summary>
         public static string ServiceNotOfferedByWorkshop => Get(nameof(ServiceNotOfferedByWorkshop));
 
-        /// <summary>Select the client's vehicle, or enter the name, phone and vehicle of a client without an account.</summary>
+        /// <summary>Select the client's vehicle, or enter the name, phone, vehicle and license plate of a client without an account.</summary>
         public static string SelectVehicleOrCustomer => Get(nameof(SelectVehicleOrCustomer));
 
         /// <summary>The appointment cannot be in the past.</summary>

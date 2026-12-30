@@ -9,7 +9,9 @@ import 'providers/fuel_type_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/service_category_provider.dart';
 import 'providers/tag_provider.dart';
+import 'providers/appointment_provider.dart';
 import 'providers/vehicle_brand_provider.dart';
+import 'providers/vehicle_provider.dart';
 import 'providers/workshop_provider.dart';
 import 'providers/user_provider.dart';
 import 'screens/login_screen.dart';
@@ -32,6 +34,8 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ServiceCategoryProvider()),
         ChangeNotifierProvider(create: (_) => TagProvider()),
         ChangeNotifierProvider(create: (_) => WorkshopProvider()),
+        ChangeNotifierProvider(create: (_) => AppointmentProvider()),
+        ChangeNotifierProvider(create: (_) => VehicleProvider()),
       ],
       child: const ChangeOilDesktopApp(),
     ),

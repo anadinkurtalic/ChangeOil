@@ -24,6 +24,10 @@ namespace ChangeOil.Services.Validators
 
             RuleFor(x => x.WalkInVehicleDescription)
                 .MaximumLength(100).WithMessage(_ => Messages.MaxLength(Messages.FieldVehicleDescription, 100));
+
+            RuleFor(x => x.WalkInLicensePlate)
+                .Matches(VehicleRules.LicensePlatePattern).WithMessage(_ => Messages.InvalidLicensePlate)
+                .When(x => !string.IsNullOrWhiteSpace(x.WalkInLicensePlate));
         }
     }
 }

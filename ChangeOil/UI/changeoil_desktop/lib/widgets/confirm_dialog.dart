@@ -8,6 +8,7 @@ Future<bool> showConfirmDialog(
   required String title,
   required String message,
   required String confirmLabel,
+  String? cancelLabel,
   bool isDestructive = false,
 }) async {
   final colors = Theme.of(context).colorScheme;
@@ -20,7 +21,8 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(AppLocalizations.of(context).cancel),
+          // E.g. "Back" when the action itself is a cancellation, so the two buttons are not both "Cancel".
+          child: Text(cancelLabel ?? AppLocalizations.of(context).cancel),
         ),
         FilledButton(
           style: isDestructive

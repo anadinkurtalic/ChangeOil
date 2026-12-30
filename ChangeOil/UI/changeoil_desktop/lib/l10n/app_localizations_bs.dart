@@ -508,4 +508,134 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get servicesHint =>
       'Klijenti biraju jednu od ovih usluga pri zakazivanju termina. Cijena se određuje na popravci kada je posao završen.';
+
+  @override
+  String get appointmentListTitle => 'Termini';
+
+  @override
+  String get appointmentAdd => 'Novi termin';
+
+  @override
+  String get appointmentEdit => 'Izmjena termina';
+
+  @override
+  String appointmentAdded(String client, String time) {
+    return 'Termin za klijenta $client ($time) je dodan.';
+  }
+
+  @override
+  String appointmentUpdated(String client, String time) {
+    return 'Termin za klijenta $client je pomjeren na $time.';
+  }
+
+  @override
+  String appointmentApproved(String client) {
+    return 'Termin za klijenta $client je odobren.';
+  }
+
+  @override
+  String appointmentCancelled(String client) {
+    return 'Termin za klijenta $client je otkazan.';
+  }
+
+  @override
+  String get approve => 'Odobri';
+
+  @override
+  String get cancelAppointment => 'Otkaži termin';
+
+  @override
+  String cancelAppointmentConfirm(String client, String time) {
+    return 'Otkazati termin klijenta $client ($time)? Klijent će vidjeti da je termin otkazan.';
+  }
+
+  @override
+  String get back => 'Nazad';
+
+  @override
+  String get statusPending => 'Na čekanju';
+
+  @override
+  String get statusApproved => 'Odobren';
+
+  @override
+  String get statusCompleted => 'Završen';
+
+  @override
+  String get statusCancelled => 'Otkazan';
+
+  @override
+  String get dateAndTime => 'Datum i vrijeme';
+
+  @override
+  String get client => 'Klijent';
+
+  @override
+  String get vehicle => 'Vozilo';
+
+  @override
+  String get service => 'Usluga';
+
+  @override
+  String get searchAppointments => 'Klijent, vozilo ili tablice';
+
+  @override
+  String get allDates => 'Svi datumi';
+
+  @override
+  String dateFrom(String date) {
+    return 'Od $date';
+  }
+
+  @override
+  String get clearPeriod => 'Prikaži sve datume';
+
+  @override
+  String get registeredClient => 'Klijent s nalogom';
+
+  @override
+  String get walkInClient => 'Klijent bez naloga';
+
+  @override
+  String get vehicleSearchHint => 'Upišite tablice, vozilo ili vlasnika';
+
+  @override
+  String get selectVehicle => 'Odaberite vozilo klijenta.';
+
+  @override
+  String get selectService => 'Odaberite uslugu.';
+
+  @override
+  String get customerName => 'Ime i prezime klijenta';
+
+  @override
+  String get vehicleDescription => 'Vozilo (marka i model)';
+
+  @override
+  String get vehicleDescriptionHint => 'npr. Opel Astra';
+
+  @override
+  String get note => 'Napomena';
+
+  @override
+  String get date => 'Datum';
+
+  @override
+  String get selectDate => 'Odaberite datum.';
+
+  @override
+  String get noFreeSlots => 'Ovaj dan nema slobodnih termina.';
+
+  @override
+  String get slotsHint => 'Zeleni termini su slobodni, crveni su zauzeti.';
+
+  @override
+  String get licensePlate => 'Registarske tablice';
+
+  @override
+  String get licensePlateHint => 'npr. A11-B-111';
+
+  @override
+  String get validationLicensePlate =>
+      'Unesite ispravne registarske tablice (slova, brojevi, razmaci i crtice), npr. A12-B-345.';
 }

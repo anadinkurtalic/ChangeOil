@@ -42,8 +42,13 @@ namespace ChangeOil.Services.Database
         [MaxLength(20)]
         public string? WalkInCustomerPhone { get; set; }
 
+        /// <summary>E.g. "Opel Astra" (without the license plate).</summary>
         [MaxLength(100)]
         public string? WalkInVehicleDescription { get; set; }
+
+        /// <summary>Stored like the plates of registered vehicles, e.g. "A11-B-111".</summary>
+        [MaxLength(15)]
+        public string? WalkInLicensePlate { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

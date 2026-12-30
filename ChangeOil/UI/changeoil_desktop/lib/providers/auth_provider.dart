@@ -38,6 +38,9 @@ class AuthProvider extends ChangeNotifier {
   /// Name of the workshop the employee works in, taken from the JWT.
   String get workshopName => (_accessTokenDecoded?['WorkshopName'] ?? '').toString();
 
+  /// Id of the employee's workshop, taken from the JWT (empty for the platform administrator).
+  int? get workshopId => int.tryParse((_accessTokenDecoded?['WorkshopId'] ?? '').toString());
+
   Future<void> login(String username, String password) async {
     final uri = Uri.parse('${AppConfig.baseUrl}Access/Login');
 

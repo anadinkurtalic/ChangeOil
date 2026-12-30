@@ -85,13 +85,13 @@ The password of every account is `test`.
 |---|---|---|---|
 | Desktop | `admin` | Admin | Platform administrator: workshops and their employee accounts, reference data (countries, cities, vehicle brands, fuel types, service categories, tags) |
 | Desktop | `workshop` | Workshop | Employee of the workshop "Neretva Auto Service": appointments, repairs, replacement vehicles, clients, reviews |
-| Mobile | `mobile` | Client | Vehicle owner (Amar Delić) with repairs in several workshops, an unpaid finished repair, a repair in progress with a replacement vehicle and upcoming appointments |
+| Mobile | `mobile` | Client | Vehicle owner (Amar Delić) with repairs in several workshops, an unpaid finished repair, a repair in progress with a replacement vehicle and an upcoming appointment |
 
 Additional workshop accounts (role Workshop, password `test`), one per seeded workshop:
 `bijelibrijeg`, `zalik`, `rodoc`, `premiummotors`, `capljina`, `sarajevocity`, `zavidovici`.
 
 Additional client accounts (role Client, password `test`):
-`amra`, `kenan`, `ajla`, `tarik`, `dzenana`, `mirza`, `nejra`, `damir`.
+`amra`, `kenan`, `ajla`, `tarik`, `dzenana`, `mirza`, `nikola`, `jelena`, `milos`, `dragana`, `josip`, `ivana`, `marija`, `ante`, `nejra`, `damir`.
 
 ### PayPal sandbox (test buyer)
 

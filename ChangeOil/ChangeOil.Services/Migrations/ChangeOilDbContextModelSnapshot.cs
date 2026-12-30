@@ -110,6 +110,10 @@ namespace ChangeOil.Services.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("WalkInLicensePlate")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
                     b.Property<string>("WalkInVehicleDescription")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -465,7 +469,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 85.00m,
                             WorkshopId = 1
@@ -474,7 +478,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 65.00m,
                             WorkshopId = 1
@@ -483,7 +487,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 18.50m,
                             WorkshopId = 1
                         },
@@ -491,7 +495,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 4,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 22.00m,
                             WorkshopId = 1
@@ -500,7 +504,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 5,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 16.00m,
                             WorkshopId = 1
                         },
@@ -508,7 +512,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 6,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 28.00m,
                             WorkshopId = 1
@@ -517,7 +521,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 7,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 240.00m,
                             WorkshopId = 1
@@ -526,7 +530,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 8,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 76.50m,
                             WorkshopId = 2
@@ -535,7 +539,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 9,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 58.50m,
                             WorkshopId = 2
@@ -544,7 +548,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 10,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 16.50m,
                             WorkshopId = 2
                         },
@@ -552,7 +556,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 11,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 20.00m,
                             WorkshopId = 2
@@ -561,7 +565,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 12,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 14.50m,
                             WorkshopId = 2
                         },
@@ -569,7 +573,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 13,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 25.00m,
                             WorkshopId = 2
@@ -578,7 +582,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 14,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 216.00m,
                             WorkshopId = 2
@@ -587,7 +591,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 15,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 97.50m,
                             WorkshopId = 3
@@ -596,7 +600,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 16,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 75.00m,
                             WorkshopId = 3
@@ -605,7 +609,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 17,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 21.50m,
                             WorkshopId = 3
                         },
@@ -613,7 +617,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 18,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 25.50m,
                             WorkshopId = 3
@@ -622,7 +626,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 19,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 18.50m,
                             WorkshopId = 3
                         },
@@ -630,7 +634,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 20,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 32.00m,
                             WorkshopId = 3
@@ -639,7 +643,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 21,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 276.00m,
                             WorkshopId = 3
@@ -648,7 +652,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 22,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 81.00m,
                             WorkshopId = 4
@@ -657,7 +661,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 23,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 62.00m,
                             WorkshopId = 4
@@ -666,7 +670,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 24,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 17.50m,
                             WorkshopId = 4
                         },
@@ -674,7 +678,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 25,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 21.00m,
                             WorkshopId = 4
@@ -683,7 +687,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 26,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 15.00m,
                             WorkshopId = 4
                         },
@@ -691,7 +695,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 27,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 26.50m,
                             WorkshopId = 4
@@ -700,7 +704,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 28,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 228.00m,
                             WorkshopId = 4
@@ -709,7 +713,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 29,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 102.00m,
                             WorkshopId = 5
@@ -718,7 +722,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 30,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 78.00m,
                             WorkshopId = 5
@@ -727,7 +731,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 31,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 22.00m,
                             WorkshopId = 5
                         },
@@ -735,7 +739,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 32,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 26.50m,
                             WorkshopId = 5
@@ -744,7 +748,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 33,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 19.00m,
                             WorkshopId = 5
                         },
@@ -752,7 +756,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 34,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 33.50m,
                             WorkshopId = 5
@@ -761,7 +765,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 35,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 288.00m,
                             WorkshopId = 5
@@ -770,7 +774,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 36,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 76.50m,
                             WorkshopId = 6
@@ -779,7 +783,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 37,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 58.50m,
                             WorkshopId = 6
@@ -788,7 +792,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 38,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 16.50m,
                             WorkshopId = 6
                         },
@@ -796,7 +800,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 39,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 20.00m,
                             WorkshopId = 6
@@ -805,7 +809,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 40,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 14.50m,
                             WorkshopId = 6
                         },
@@ -813,7 +817,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 41,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 25.00m,
                             WorkshopId = 6
@@ -822,7 +826,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 42,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 216.00m,
                             WorkshopId = 6
@@ -831,7 +835,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 43,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 89.00m,
                             WorkshopId = 7
@@ -840,7 +844,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 44,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 68.00m,
                             WorkshopId = 7
@@ -849,7 +853,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 45,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 19.50m,
                             WorkshopId = 7
                         },
@@ -857,7 +861,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 46,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 23.00m,
                             WorkshopId = 7
@@ -866,7 +870,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 47,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 17.00m,
                             WorkshopId = 7
                         },
@@ -874,7 +878,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 48,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 29.50m,
                             WorkshopId = 7
@@ -883,7 +887,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 49,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 252.00m,
                             WorkshopId = 7
@@ -892,7 +896,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 50,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake disc",
+                            Name = "Prednji kočioni disk",
                             PartNumber = "1K0615301AA",
                             Price = 78.00m,
                             WorkshopId = 8
@@ -901,7 +905,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 51,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Front brake pads (set)",
+                            Name = "Prednje kočione pločice (set)",
                             PartNumber = "1K0698151",
                             Price = 60.00m,
                             WorkshopId = 8
@@ -910,7 +914,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 52,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Brake fluid DOT 4 (1 l)",
+                            Name = "Kočiona tečnost DOT 4 (1 l)",
                             Price = 17.00m,
                             WorkshopId = 8
                         },
@@ -918,7 +922,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 53,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Oil filter",
+                            Name = "Filter ulja",
                             PartNumber = "03N115562",
                             Price = 20.00m,
                             WorkshopId = 8
@@ -927,7 +931,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 54,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Engine oil 5W-30 (1 l)",
+                            Name = "Motorno ulje 5W-30 (1 l)",
                             Price = 14.50m,
                             WorkshopId = 8
                         },
@@ -935,7 +939,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 55,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Air filter",
+                            Name = "Filter zraka",
                             PartNumber = "5Q0129620B",
                             Price = 26.00m,
                             WorkshopId = 8
@@ -944,7 +948,7 @@ namespace ChangeOil.Services.Migrations
                         {
                             Id = 56,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Timing belt kit",
+                            Name = "Set zupčastog kaiša",
                             PartNumber = "530055032",
                             Price = 221.00m,
                             WorkshopId = 8
@@ -2085,7 +2089,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Kralja Tvrtka 12",
                             CityId = 1,
                             ClosesAt = new TimeOnly(17, 0, 0),
-                            Description = "Full service for all makes, specialised in the Volkswagen Group.",
+                            Description = "Kompletan servis za sve marke, specijalizirani za vozila VW grupe.",
                             Email = "info@neretva-auto.ba",
                             IsActive = true,
                             Latitude = 43.3446,
@@ -2100,7 +2104,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Bijeli Brijeg 45",
                             CityId = 1,
                             ClosesAt = new TimeOnly(16, 0, 0),
-                            Description = "Fast oil changes and minor services while you wait.",
+                            Description = "Brza zamjena ulja i mali servisi dok čekate.",
                             Email = "contact@bbcarcare.ba",
                             IsActive = true,
                             Latitude = 43.3489,
@@ -2115,7 +2119,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Zalik bb",
                             CityId = 1,
                             ClosesAt = new TimeOnly(18, 0, 0),
-                            Description = "Diagnostics and electrical repairs for modern and hybrid vehicles.",
+                            Description = "Dijagnostika i popravka elektrike na modernim i hibridnim vozilima.",
                             Email = "service@zalik-clinic.ba",
                             IsActive = true,
                             Latitude = 43.362000000000002,
@@ -2130,7 +2134,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Rodoč 7",
                             CityId = 1,
                             ClosesAt = new TimeOnly(15, 0, 0),
-                            Description = "Diesel engines, suspension and brakes for cars and vans.",
+                            Description = "Dizel motori, ovjes i kočnice za automobile i kombije.",
                             Email = "rodoc@truckandcar.ba",
                             IsActive = true,
                             Latitude = 43.313000000000002,
@@ -2145,7 +2149,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Fra Didaka Buntića 20",
                             CityId = 7,
                             ClosesAt = new TimeOnly(16, 30, 0),
-                            Description = "Premium service for German cars with genuine parts.",
+                            Description = "Premium servis za njemačka vozila s originalnim dijelovima.",
                             Email = "info@premium-motors.ba",
                             IsActive = true,
                             Latitude = 43.383000000000003,
@@ -2160,7 +2164,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Trg kralja Tomislava 3",
                             CityId = 8,
                             ClosesAt = new TimeOnly(17, 0, 0),
-                            Description = "Tyres, brakes and quick checks before a long trip.",
+                            Description = "Gume, kočnice i brzi pregledi prije dužeg puta.",
                             Email = "express@capljina-service.ba",
                             IsActive = true,
                             Latitude = 43.119,
@@ -2175,7 +2179,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Zmaja od Bosne 50",
                             CityId = 2,
                             ClosesAt = new TimeOnly(18, 0, 0),
-                            Description = "Major services and air conditioning for French and Asian cars.",
+                            Description = "Veliki servisi i klima uređaji za francuska i azijska vozila.",
                             Email = "garage@sarajevo-city.ba",
                             IsActive = true,
                             Latitude = 43.856299999999997,
@@ -2190,7 +2194,7 @@ namespace ChangeOil.Services.Migrations
                             Address = "Alije Izetbegovića 15",
                             CityId = 13,
                             ClosesAt = new TimeOnly(15, 30, 0),
-                            Description = "Family workshop for everyday repairs at fair prices.",
+                            Description = "Porodična radionica za svakodnevne popravke po fer cijenama.",
                             Email = "info@zavidovici-auto.ba",
                             IsActive = true,
                             Latitude = 44.445999999999998,

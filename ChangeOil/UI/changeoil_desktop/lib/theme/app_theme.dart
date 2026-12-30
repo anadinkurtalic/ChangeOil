@@ -14,6 +14,8 @@ class AppColors {
   static const Color textPrimary = Color(0xFF1A2233);
   static const Color textSecondary = Color(0xFF6B7385);
   static const Color success = Color(0xFF1E8E3E);
+  static const Color warning = Color(0xFFD97706);
+  static const Color danger = Color(0xFFD93025);
 }
 
 /// Application theme: white cards with thin borders on a light grey background, rounded inputs and buttons.

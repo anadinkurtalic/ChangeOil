@@ -402,5 +402,95 @@
   "services": "Services",
   "allServices": "All services",
   "selectAtLeastOneService": "Select at least one service.",
-  "servicesHint": "Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done."
+  "servicesHint": "Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done.",
+  "appointmentListTitle": "Appointments",
+  "appointmentAdd": "New appointment",
+  "appointmentEdit": "Change appointment",
+  "appointmentAdded": "Appointment for {client} on {time} added.",
+  "@appointmentAdded": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentUpdated": "Appointment for {client} changed to {time}.",
+  "@appointmentUpdated": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentApproved": "Appointment for {client} approved.",
+  "@appointmentApproved": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentCancelled": "Appointment for {client} cancelled.",
+  "@appointmentCancelled": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "approve": "Approve",
+  "cancelAppointment": "Cancel appointment",
+  "cancelAppointmentConfirm": "Cancel the appointment of {client} on {time}? The client will see that it was cancelled.",
+  "@cancelAppointmentConfirm": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "back": "Back",
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled",
+  "dateAndTime": "Date and time",
+  "client": "Client",
+  "vehicle": "Vehicle",
+  "service": "Service",
+  "searchAppointments": "Client, vehicle or license plate",
+  "allDates": "All dates",
+  "dateFrom": "From {date}",
+  "@dateFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clearPeriod": "Show all dates",
+  "registeredClient": "Client with an account",
+  "walkInClient": "Client without an account",
+  "vehicleSearchHint": "Type the license plate, vehicle or owner",
+  "selectVehicle": "Select the client's vehicle.",
+  "selectService": "Select a service.",
+  "customerName": "Client's first and last name",
+  "vehicleDescription": "Vehicle (make and model)",
+  "vehicleDescriptionHint": "e.g. Opel Astra",
+  "note": "Note",
+  "date": "Date",
+  "selectDate": "Select a date.",
+  "noFreeSlots": "There are no free times on this day.",
+  "slotsHint": "Green times are free, red ones are booked.",
+  "licensePlate": "License plate",
+  "licensePlateHint": "e.g. A11-B-111",
+  "validationLicensePlate": "Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345."
 }

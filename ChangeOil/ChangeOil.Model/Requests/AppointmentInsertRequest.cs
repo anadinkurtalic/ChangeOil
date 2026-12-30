@@ -23,7 +23,10 @@ namespace ChangeOil.Model.Requests
 
         public string? WalkInCustomerPhone { get; set; }
 
-        /// <summary>E.g. "Opel Astra, A11-B-111".</summary>
+        /// <summary>E.g. "Opel Astra".</summary>
         public string? WalkInVehicleDescription { get; set; }
+
+        /// <summary>E.g. "A11-B-111".</summary>
+        public string? WalkInLicensePlate { get; set; }
     }
 }

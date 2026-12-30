@@ -98,6 +98,7 @@ namespace ChangeOil.Services
                                       || Contains(r.Appointment.Client?.FirstName + " " + r.Appointment.Client?.LastName, text)
                                       || Contains(r.Appointment.WalkInCustomerName, text)
                                       || Contains(r.Appointment.WalkInVehicleDescription, text)
+                                      || Contains(r.Appointment.WalkInLicensePlate, text)
                                       || Contains(r.Appointment.Vehicle?.VehicleBrand.Name + " " + r.Appointment.Vehicle?.Model, text)
                                       || Contains(r.Appointment.Vehicle?.LicensePlate, text));
             }

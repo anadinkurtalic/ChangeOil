@@ -271,7 +271,7 @@
     <value>The workshop does not offer the selected service.</value>
   </data>
   <data name="SelectVehicleOrCustomer" xml:space="preserve">
-    <value>Select the client's vehicle, or enter the name, phone and vehicle of a client without an account.</value>
+    <value>Select the client's vehicle, or enter the name, phone, vehicle and license plate of a client without an account.</value>
   </data>
   <data name="AppointmentInPast" xml:space="preserve">
     <value>The appointment cannot be in the past.</value>

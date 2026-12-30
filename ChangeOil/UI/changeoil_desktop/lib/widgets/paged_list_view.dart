@@ -8,6 +8,17 @@ import '../utils/api_client_exception.dart';
 import '../utils/messages.dart';
 import 'confirm_dialog.dart';
 
+/// An extra button in a row of [PagedListView] (e.g. approve, cancel). [onPressed] returns true when the list
+/// must be reloaded.
+class RowAction {
+  const RowAction({required this.icon, required this.tooltip, required this.onPressed, this.color});
+
+  final IconData icon;
+  final String tooltip;
+  final Color? color;
+  final Future<bool> Function() onPressed;
+}
+
 /// One column of [PagedListView]: header text and how to show the value of a record.
 class ListColumn<T> {
   const ListColumn(this.label, this.cell);
@@ -30,6 +41,8 @@ class PagedListView<T> extends StatefulWidget {
     required this.onEdit,
     this.onDelete,
     this.deleteConfirmMessage,
+    this.canEdit,
+    this.rowActions,
     this.pageSize = 10,
   });
 
@@ -45,11 +58,16 @@ class PagedListView<T> extends StatefulWidget {
   /// Opens the edit form; returns true when the record was saved so the list is reloaded.
   final Future<bool> Function(T item) onEdit;
 
-  /// Deletes the record and returns the success message to show.
   /// Deletes the record and returns the success message to show; without it there is no delete button
   /// (e.g. workshops are deactivated instead of deleted).
   final Future<String> Function(T item)? onDelete;
   final String Function(T item)? deleteConfirmMessage;
+
+  /// Records that can no longer be changed (e.g. a cancelled appointment) have no edit button.
+  final bool Function(T item)? canEdit;
+
+  /// Extra buttons shown before the edit button of a row.
+  final List<RowAction> Function(T item)? rowActions;
   final int pageSize;
 
   @override
@@ -127,6 +145,12 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
 
   Future<void> _add() async {
     if (await widget.onAdd()) {
+      await reload();
+    }
+  }
+
+  Future<void> _runAction(RowAction action) async {
+    if (await action.onPressed()) {
       await reload();
     }
   }
@@ -230,11 +254,19 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  tooltip: l10n.edit,
-                                  icon: const Icon(Icons.edit_outlined),
-                                  onPressed: () => _edit(item),
+                                ...?widget.rowActions?.call(item).map(
+                                  (action) => IconButton(
+                                    tooltip: action.tooltip,
+                                    icon: Icon(action.icon, color: action.color),
+                                    onPressed: () => _runAction(action),
+                                  ),
                                 ),
+                                if (widget.canEdit?.call(item) ?? true)
+                                  IconButton(
+                                    tooltip: l10n.edit,
+                                    icon: const Icon(Icons.edit_outlined),
+                                    onPressed: () => _edit(item),
+                                  ),
                                 if (widget.onDelete != null)
                                   IconButton(
                                     tooltip: l10n.delete,

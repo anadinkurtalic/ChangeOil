@@ -940,6 +940,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done.'**
   String get servicesHint;
+
+  /// No description provided for @appointmentListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get appointmentListTitle;
+
+  /// No description provided for @appointmentAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New appointment'**
+  String get appointmentAdd;
+
+  /// No description provided for @appointmentEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change appointment'**
+  String get appointmentEdit;
+
+  /// No description provided for @appointmentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment for {client} on {time} added.'**
+  String appointmentAdded(String client, String time);
+
+  /// No description provided for @appointmentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment for {client} changed to {time}.'**
+  String appointmentUpdated(String client, String time);
+
+  /// No description provided for @appointmentApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment for {client} approved.'**
+  String appointmentApproved(String client);
+
+  /// No description provided for @appointmentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment for {client} cancelled.'**
+  String appointmentCancelled(String client);
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @cancelAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get cancelAppointment;
+
+  /// No description provided for @cancelAppointmentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the appointment of {client} on {time}? The client will see that it was cancelled.'**
+  String cancelAppointmentConfirm(String client, String time);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @dateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get dateAndTime;
+
+  /// No description provided for @client.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get client;
+
+  /// No description provided for @vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicle;
+
+  /// No description provided for @service.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get service;
+
+  /// No description provided for @searchAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Client, vehicle or license plate'**
+  String get searchAppointments;
+
+  /// No description provided for @allDates.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get allDates;
+
+  /// No description provided for @dateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String dateFrom(String date);
+
+  /// No description provided for @clearPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all dates'**
+  String get clearPeriod;
+
+  /// No description provided for @registeredClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client with an account'**
+  String get registeredClient;
+
+  /// No description provided for @walkInClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client without an account'**
+  String get walkInClient;
+
+  /// No description provided for @vehicleSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the license plate, vehicle or owner'**
+  String get vehicleSearchHint;
+
+  /// No description provided for @selectVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the client\'s vehicle.'**
+  String get selectVehicle;
+
+  /// No description provided for @selectService.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a service.'**
+  String get selectService;
+
+  /// No description provided for @customerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s first and last name'**
+  String get customerName;
+
+  /// No description provided for @vehicleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle (make and model)'**
+  String get vehicleDescription;
+
+  /// No description provided for @vehicleDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Opel Astra'**
+  String get vehicleDescriptionHint;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date.'**
+  String get selectDate;
+
+  /// No description provided for @noFreeSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no free times on this day.'**
+  String get noFreeSlots;
+
+  /// No description provided for @slotsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Green times are free, red ones are booked.'**
+  String get slotsHint;
+
+  /// No description provided for @licensePlate.
+  ///
+  /// In en, this message translates to:
+  /// **'License plate'**
+  String get licensePlate;
+
+  /// No description provided for @licensePlateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. A11-B-111'**
+  String get licensePlateHint;
+
+  /// No description provided for @validationLicensePlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.'**
+  String get validationLicensePlate;
 }
 
 class _AppLocalizationsDelegate

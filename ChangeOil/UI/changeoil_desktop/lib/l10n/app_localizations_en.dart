@@ -512,4 +512,134 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get servicesHint =>
       'Clients choose one of these services when they book an appointment. The price is set on the repair when the work is done.';
+
+  @override
+  String get appointmentListTitle => 'Appointments';
+
+  @override
+  String get appointmentAdd => 'New appointment';
+
+  @override
+  String get appointmentEdit => 'Change appointment';
+
+  @override
+  String appointmentAdded(String client, String time) {
+    return 'Appointment for $client on $time added.';
+  }
+
+  @override
+  String appointmentUpdated(String client, String time) {
+    return 'Appointment for $client changed to $time.';
+  }
+
+  @override
+  String appointmentApproved(String client) {
+    return 'Appointment for $client approved.';
+  }
+
+  @override
+  String appointmentCancelled(String client) {
+    return 'Appointment for $client cancelled.';
+  }
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get cancelAppointment => 'Cancel appointment';
+
+  @override
+  String cancelAppointmentConfirm(String client, String time) {
+    return 'Cancel the appointment of $client on $time? The client will see that it was cancelled.';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get dateAndTime => 'Date and time';
+
+  @override
+  String get client => 'Client';
+
+  @override
+  String get vehicle => 'Vehicle';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get searchAppointments => 'Client, vehicle or license plate';
+
+  @override
+  String get allDates => 'All dates';
+
+  @override
+  String dateFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String get clearPeriod => 'Show all dates';
+
+  @override
+  String get registeredClient => 'Client with an account';
+
+  @override
+  String get walkInClient => 'Client without an account';
+
+  @override
+  String get vehicleSearchHint => 'Type the license plate, vehicle or owner';
+
+  @override
+  String get selectVehicle => 'Select the client\'s vehicle.';
+
+  @override
+  String get selectService => 'Select a service.';
+
+  @override
+  String get customerName => 'Client\'s first and last name';
+
+  @override
+  String get vehicleDescription => 'Vehicle (make and model)';
+
+  @override
+  String get vehicleDescriptionHint => 'e.g. Opel Astra';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get selectDate => 'Select a date.';
+
+  @override
+  String get noFreeSlots => 'There are no free times on this day.';
+
+  @override
+  String get slotsHint => 'Green times are free, red ones are booked.';
+
+  @override
+  String get licensePlate => 'License plate';
+
+  @override
+  String get licensePlateHint => 'e.g. A11-B-111';
+
+  @override
+  String get validationLicensePlate =>
+      'Enter a valid license plate using letters, digits, spaces and dashes, e.g. A12-B-345.';
 }

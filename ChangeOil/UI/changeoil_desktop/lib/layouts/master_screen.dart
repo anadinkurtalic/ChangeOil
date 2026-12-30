@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
 import '../screens/cities_screen.dart';
+import '../screens/appointments_screen.dart';
 import '../screens/countries_screen.dart';
 import '../screens/dashboard_screen.dart';
 import '../screens/fuel_types_screen.dart';
@@ -117,8 +118,10 @@ class MasterScreen extends StatelessWidget {
                   _menuItem(context, Icons.local_gas_station_outlined, l10n.fuelTypeListTitle, () => const FuelTypesScreen()),
                   _menuItem(context, Icons.build_outlined, l10n.serviceCategoryListTitle, () => const ServiceCategoriesScreen()),
                   _menuItem(context, Icons.sell_outlined, l10n.tagListTitle, () => const TagsScreen()),
-                ] else
+                ] else ...[
                   _menuItem(context, Icons.dashboard_outlined, l10n.dashboard, () => const DashboardScreen()),
+                  _menuItem(context, Icons.event_note_outlined, l10n.appointmentListTitle, () => const AppointmentsScreen()),
+                ],
               ],
             ),
           ),

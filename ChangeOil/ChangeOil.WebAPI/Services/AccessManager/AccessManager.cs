@@ -119,10 +119,15 @@ namespace ChangeOil.WebAPI.Services.AccessManager
                 new Claim(ClaimNames.IsActive, user.IsActive.ToString())
             };
 
-            // Administrators see the name of their workshop in the desktop application.
+            // Workshop employees see the name of their workshop in the desktop application, which also needs its id
+            // (e.g. for the free appointment slots).
             if (!string.IsNullOrEmpty(user.WorkshopName))
             {
                 claims.Add(new Claim(ClaimNames.WorkshopName, user.WorkshopName));
+            }
+            if (user.WorkshopId.HasValue)
+            {
+                claims.Add(new Claim(ClaimNames.WorkshopId, user.WorkshopId.Value.ToString()));
             }
 
             var tokenDescriptor = new SecurityTokenDescriptor

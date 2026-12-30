@@ -45,6 +45,15 @@ class Validators {
     return _phonePattern.hasMatch(value!.trim()) ? null : l10n.validationPhone;
   }
 
+  // Same rule as the API: letters, digits, spaces and dashes, starting and ending with a letter or digit.
+  static final RegExp _licensePlatePattern = RegExp(r'^[\p{L}\p{N}][\p{L}\p{N} \-]{2,13}[\p{L}\p{N}]$', unicode: true);
+
+  static String? licensePlate(AppLocalizations l10n, String? value, String fieldName) {
+    final missing = required(l10n, value, fieldName);
+    if (missing != null) return missing;
+    return _licensePlatePattern.hasMatch(value!.trim()) ? null : l10n.validationLicensePlate;
+  }
+
   static String? password(AppLocalizations l10n, String? value, String fieldName) {
     final missing = required(l10n, value, fieldName, maxLength: 100);
     if (missing != null) return missing;

@@ -271,7 +271,7 @@
     <value>Servis ne nudi odabranu uslugu.</value>
   </data>
   <data name="SelectVehicleOrCustomer" xml:space="preserve">
-    <value>Odaberite vozilo klijenta ili unesite ime, telefon i vozilo klijenta koji nema nalog.</value>
+    <value>Odaberite vozilo klijenta ili unesite ime, telefon, vozilo i tablice klijenta koji nema nalog.</value>
   </data>
   <data name="AppointmentInPast" xml:space="preserve">
     <value>Termin ne može biti u prošlosti.</value>

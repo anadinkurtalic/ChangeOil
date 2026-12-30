@@ -83,6 +83,7 @@ namespace ChangeOil.Services
                 query = query.Where(a => Contains(a.Client?.FirstName + " " + a.Client?.LastName, text)
                                       || Contains(a.WalkInCustomerName, text)
                                       || Contains(a.WalkInVehicleDescription, text)
+                                      || Contains(a.WalkInLicensePlate, text)
                                       || Contains(a.Vehicle?.VehicleBrand.Name + " " + a.Vehicle?.Model, text)
                                       || Contains(a.Vehicle?.LicensePlate, text));
             }
@@ -96,11 +97,14 @@ namespace ChangeOil.Services
             request.WalkInCustomerName = TrimToNull(request.WalkInCustomerName);
             request.WalkInCustomerPhone = TrimToNull(request.WalkInCustomerPhone);
             request.WalkInVehicleDescription = TrimToNull(request.WalkInVehicleDescription);
+            request.WalkInLicensePlate = string.IsNullOrWhiteSpace(request.WalkInLicensePlate)
+                ? null
+                : LicensePlates.Normalize(request.WalkInLicensePlate);
 
             if (IsClient)
             {
                 // A client books only with their own vehicle; the walk-in fields are only for workshops.
-                request.WalkInCustomerName = request.WalkInCustomerPhone = request.WalkInVehicleDescription = null;
+                request.WalkInCustomerName = request.WalkInCustomerPhone = request.WalkInVehicleDescription = request.WalkInLicensePlate = null;
                 if (request.WorkshopId is null or <= 0)
                 {
                     throw Failure(nameof(request.WorkshopId), Messages.SelectWorkshop);
@@ -116,14 +120,15 @@ namespace ChangeOil.Services
                 if (request.VehicleId is null or <= 0)
                 {
                     request.VehicleId = null;
-                    if (request.WalkInCustomerName == null || request.WalkInCustomerPhone == null || request.WalkInVehicleDescription == null)
+                    if (request.WalkInCustomerName == null || request.WalkInCustomerPhone == null
+                        || request.WalkInVehicleDescription == null || request.WalkInLicensePlate == null)
                     {
                         throw Failure(nameof(request.VehicleId), Messages.SelectVehicleOrCustomer);
                     }
                 }
                 else
                 {
-                    request.WalkInCustomerName = request.WalkInCustomerPhone = request.WalkInVehicleDescription = null;
+                    request.WalkInCustomerName = request.WalkInCustomerPhone = request.WalkInVehicleDescription = request.WalkInLicensePlate = null;
                 }
             }
 

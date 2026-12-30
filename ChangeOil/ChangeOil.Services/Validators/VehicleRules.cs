@@ -11,7 +11,7 @@ namespace ChangeOil.Services.Validators
         public const int MaxImageMegabytes = 2;
 
         // Letters (including Č, Ć, Š, Đ, Ž), digits, spaces and dashes; starts and ends with a letter or digit.
-        private const string LicensePlatePattern = @"^[\p{L}\p{N}][\p{L}\p{N} \-]{2,13}[\p{L}\p{N}]$";
+        public const string LicensePlatePattern = @"^[\p{L}\p{N}][\p{L}\p{N} \-]{2,13}[\p{L}\p{N}]$";
 
         // Base64 needs about 4 characters for every 3 bytes.
         private const int MaxImageBase64Length = MaxImageMegabytes * 1024 * 1024 / 3 * 4 + 4;

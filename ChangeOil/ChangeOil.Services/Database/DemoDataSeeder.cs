@@ -26,42 +26,58 @@ namespace ChangeOil.Services.Database
         /// <summary>What a repair of a service usually looks like.</summary>
         private record ServiceProfile(string[] Problems, int LabourMin, int LabourMax, int DaysMin, int DaysMax, (string Part, int Quantity)[] Parts);
 
+        // Texts that people type into the applications (problems, comments, notes) are in Bosnian, like real data.
         private static readonly Dictionary<int, ServiceProfile> Profiles = new()
         {
-            [1] = new(new[] { "Regular oil change with a new oil filter.", "Oil change; the service light is on." },
-                25, 40, 1, 1, new[] { ("Oil filter", 1), ("Engine oil 5W-30 (1 l)", 4) }),
-            [2] = new(new[] { "Minor service: oil, oil filter and air filter.", "Minor service before a long trip." },
-                50, 80, 1, 1, new[] { ("Oil filter", 1), ("Engine oil 5W-30 (1 l)", 4), ("Air filter", 1) }),
-            [3] = new(new[] { "Major service with the timing belt kit.", "Major service at 120,000 km." },
-                180, 260, 1, 2, new[] { ("Oil filter", 1), ("Engine oil 5W-30 (1 l)", 5), ("Air filter", 1), ("Timing belt kit", 1) }),
-            [4] = new(new[] { "The brakes squeak; the front discs and pads are worn.", "The car pulls to one side when braking." },
-                60, 100, 1, 3, new[] { ("Front brake disc", 2), ("Front brake pads (set)", 1), ("Brake fluid DOT 4 (1 l)", 1) }),
-            [5] = new(new[] { "Change to winter tyres and balancing.", "A tyre loses air; repair and balancing." },
+            [1] = new(new[] { "Redovna zamjena ulja i filtera ulja.", "Zamjena ulja; upalila se lampica servisa." },
+                25, 40, 1, 1, new[] { ("Filter ulja", 1), ("Motorno ulje 5W-30 (1 l)", 4) }),
+            [2] = new(new[] { "Mali servis: ulje, filter ulja i filter zraka.", "Mali servis prije dužeg puta." },
+                50, 80, 1, 1, new[] { ("Filter ulja", 1), ("Motorno ulje 5W-30 (1 l)", 4), ("Filter zraka", 1) }),
+            [3] = new(new[] { "Veliki servis sa zamjenom seta zupčastog kaiša.", "Veliki servis na 120.000 km." },
+                180, 260, 1, 2, new[] { ("Filter ulja", 1), ("Motorno ulje 5W-30 (1 l)", 5), ("Filter zraka", 1), ("Set zupčastog kaiša", 1) }),
+            [4] = new(new[] { "Kočnice škripe; prednji diskovi i pločice su istrošeni.", "Auto vuče u stranu pri kočenju." },
+                60, 100, 1, 3, new[] { ("Prednji kočioni disk", 2), ("Prednje kočione pločice (set)", 1), ("Kočiona tečnost DOT 4 (1 l)", 1) }),
+            [5] = new(new[] { "Zamjena na zimske gume i balansiranje.", "Guma gubi zrak; krpljenje i balansiranje." },
                 30, 50, 1, 1, Array.Empty<(string, int)>()),
-            [6] = new(new[] { "The engine light is on; computer diagnostics.", "Does not start when cold." },
+            [6] = new(new[] { "Upalila se lampica motora; kompjuterska dijagnostika.", "Auto teško pali na hladno." },
                 30, 60, 1, 1, Array.Empty<(string, int)>()),
-            [7] = new(new[] { "The air conditioning does not cool; gas refill and leak test." },
+            [7] = new(new[] { "Klima ne hladi; punjenje plina i provjera curenja." },
                 60, 90, 1, 2, Array.Empty<(string, int)>()),
-            [8] = new(new[] { "Knocking from the front suspension; shock absorbers and links.", "Worn control arm bushings." },
+            [8] = new(new[] { "Lupka prednji ovjes; amortizeri i štangice stabilizatora.", "Istrošeni silen-blokovi na ramenima." },
                 120, 250, 4, 5, Array.Empty<(string, int)>()),
-            [9] = new(new[] { "The battery drains overnight; search for the electrical fault.", "The headlights and the dashboard flicker." },
+            [9] = new(new[] { "Akumulator se prazni preko noći; traženje kvara na elektrici.", "Trepere farovi i instrument tabla." },
                 80, 200, 2, 4, Array.Empty<(string, int)>()),
-            [10] = new(new[] { "Dent and scratch repair on the rear door after a parking accident.", "Front bumper replacement and painting." },
+            [10] = new(new[] { "Popravka udubljenja i ogrebotina na zadnjim vratima nakon parkiranja.", "Zamjena i farbanje prednjeg branika." },
                 300, 900, 4, 7, Array.Empty<(string, int)>())
         };
 
+        /// <summary>Clients with an account (password "test"); three of them registered this month.</summary>
         private static readonly (string FirstName, string LastName, string Username)[] DemoClients =
         {
             ("Amra", "Softić", "amra"), ("Kenan", "Zukić", "kenan"), ("Ajla", "Omerović", "ajla"), ("Tarik", "Hodžić", "tarik"),
-            ("Dženana", "Ramić", "dzenana"), ("Mirza", "Husić", "mirza"), ("Nejra", "Bašić", "nejra"), ("Damir", "Čolić", "damir")
+            ("Dženana", "Ramić", "dzenana"), ("Mirza", "Husić", "mirza"), ("Nikola", "Petrović", "nikola"), ("Jelena", "Savić", "jelena"),
+            ("Miloš", "Jovanović", "milos"), ("Dragana", "Simić", "dragana"), ("Josip", "Barbarić", "josip"), ("Ivana", "Jurić", "ivana"),
+            ("Marija", "Vidović", "marija"), ("Ante", "Zovko", "ante"), ("Nejra", "Bašić", "nejra"), ("Damir", "Čolić", "damir")
         };
 
-        private static readonly (string Name, string Phone, string Vehicle)[] WalkInClients =
+        private static readonly HashSet<string> NewThisMonth = new() { "amra", "nikola", "josip" };
+
+        /// <summary>Clients without an account, whose appointments the workshops enter when they call or come in person.</summary>
+        private static readonly string[] WalkInNames =
         {
-            ("Mirsad Hodžić", "+387 61 222 333", "Opel Astra, A11-B-111"),
-            ("Zehra Kurtović", "+387 62 444 555", "Fiat Punto, M21-E-222"),
-            ("Ivo Perić", "+387 63 666 777", "Peugeot 308, K31-T-333"),
-            ("Esad Mujić", "+387 61 888 999", "Renault Megane, J41-O-444")
+            "Mirsad Hodžić", "Zehra Kurtović", "Esad Mujić", "Senada Hasanović", "Edin Smajić", "Aida Begović", "Fikret Delalić",
+            "Dragan Ilić", "Milica Stanić", "Zoran Kovačević", "Snežana Đurić", "Goran Pavlović",
+            "Ivo Perić", "Kata Rajić", "Stjepan Matić", "Mirjana Bošković"
+        };
+
+        /// <summary>Notes some clients add when they book.</summary>
+        private static readonly string[] BookingNotes =
+        {
+            "Auto ostavljam ujutro, a preuzimam poslije posla.",
+            "Molim vas da me nazovete prije zamjene dijelova.",
+            "Čuje se lupkanje s prednje strane.",
+            "Ako je moguće, provjerite i pritisak u gumama.",
+            "Treba mi račun na firmu."
         };
 
         private static readonly (int BrandId, string Model)[] Models =
@@ -74,11 +90,11 @@ namespace ChangeOil.Services.Database
 
         private static readonly Dictionary<int, string[]> ReviewComments = new()
         {
-            [5] = new[] { "Fast and friendly, the car was ready on time.", "Excellent work and a fair price.", "Very professional, I recommend them." },
-            [4] = new[] { "Good work, but I waited a bit longer than agreed.", "Friendly staff, the price was a little high." },
-            [3] = new[] { "The repair was fine, but nobody called me when the car was ready." },
-            [2] = new[] { "It took two days longer than promised." },
-            [1] = new[] { "The problem came back after a week." }
+            [5] = new[] { "Brzo i ljubazno, auto je bio gotov na vrijeme.", "Odličan posao i korektna cijena.", "Vrlo profesionalni, preporučujem." },
+            [4] = new[] { "Dobar posao, ali je trajalo malo duže nego što je dogovoreno.", "Ljubazno osoblje, cijena je malo visoka." },
+            [3] = new[] { "Popravka je u redu, ali niko nije javio kad je auto bio gotov." },
+            [2] = new[] { "Trajalo je dva dana duže nego što su obećali." },
+            [1] = new[] { "Kvar se vratio nakon sedmicu dana." }
         };
 
         /// <summary>Average number of stars clients give each workshop, so the workshops differ in the search and the recommender.</summary>
@@ -92,6 +108,9 @@ namespace ChangeOil.Services.Database
             private const int MobileClientId = 2;
             private const int MainWorkshopId = 1;
 
+            /// <summary>A vehicle comes again only after this many days, so nobody books a service twice in a row.</summary>
+            private const int DaysBetweenVisits = 25;
+
             private readonly ChangeOilDbContext _db;
             private readonly Random _random = new(230362);
             private readonly DateTime _now;
@@ -100,6 +119,7 @@ namespace ChangeOil.Services.Database
             private readonly HashSet<(int WorkshopId, DateTime StartsAt)> _bookedSlots = new();
             private readonly HashSet<string> _plates = new();
             private readonly List<ReplacementVehicleReservation> _reservations = new();
+            private readonly Dictionary<Vehicle, List<DateTime>> _visits = new();
 
             // Activities need the ids of the repairs, so they are created after the first save.
             private readonly List<Func<Activity>> _activities = new();
@@ -160,7 +180,7 @@ namespace ChangeOil.Services.Database
                 for (var i = 0; i < DemoClients.Length; i++)
                 {
                     var (firstName, lastName, username) = DemoClients[i];
-                    var createdAt = _today.AddDays(i < 3 ? -_random.Next(3, 20) : -_random.Next(75, 120)).ToUniversalTime();
+                    var createdAt = _today.AddDays(NewThisMonth.Contains(username) ? -_random.Next(3, 20) : -_random.Next(75, 120)).ToUniversalTime();
                     var client = new User
                     {
                         FirstName = firstName,
@@ -200,7 +220,7 @@ namespace ChangeOil.Services.Database
             /// <summary>
             /// The history of the test client "mobile", so every screen of the mobile app has something to show:
             /// reviewed repairs in several workshops, a finished repair that is not paid yet, a repair in progress with
-            /// a replacement vehicle and two upcoming appointments.
+            /// a replacement vehicle and an upcoming appointment.
             /// </summary>
             private void AddMobileClientHistory()
             {
@@ -208,27 +228,26 @@ namespace ChangeOil.Services.Database
                 var golf = vehicles[0];
                 var octavia = vehicles[1];
 
+                // Visits of each car are weeks apart, like real ones.
                 AddVisit(MainWorkshopId, mobile, octavia, null, 1, At(-60, 9), true,
                     new Outcome { RepairStatus = RepairStatus.Finished, Paid = PaymentMethod.Cash, Rating = 5 });
-                AddVisit(MainWorkshopId, mobile, golf, null, 4, At(-40, 8), true,
+                AddVisit(MainWorkshopId, mobile, golf, null, 4, At(-50, 8), true,
                     new Outcome { RepairStatus = RepairStatus.Finished, Paid = PaymentMethod.PayPal, Rating = 4 });
+                AddVisit(2, mobile, octavia, null, 5, At(-35, 8, 30), true,
+                    new Outcome { RepairStatus = RepairStatus.Finished, Paid = PaymentMethod.Cash, Rating = 3 });
                 AddVisit(5, mobile, golf, null, 3, At(-25, 10), true,
                     new Outcome { RepairStatus = RepairStatus.Finished, Paid = PaymentMethod.Cash, Rating = 5 });
-                AddVisit(2, mobile, octavia, null, 5, At(-15, 8, 30), true,
-                    new Outcome { RepairStatus = RepairStatus.Finished, Paid = PaymentMethod.Cash, Rating = 3 });
-
-                // Finished yesterday, waiting for the client to pay (payment screen).
-                AddVisit(MainWorkshopId, mobile, octavia, null, 6, At(-1, 9), true,
-                    new Outcome { RepairStatus = RepairStatus.Finished, NotPaid = true });
 
                 // In the workshop now, waiting for parts; the client drives the Fabia meanwhile.
                 AddVisit(MainWorkshopId, mobile, golf, null, 8, At(-2, 8), true,
                     new Outcome { RepairStatus = RepairStatus.WaitingForParts, ReplacementVehicle = _fleets[MainWorkshopId][0] });
 
-                AddVisit(MainWorkshopId, mobile, octavia, null, 2, At(3, 10), true,
-                    new Outcome { AppointmentStatus = AppointmentStatus.Pending, Note = "Please check the tyre pressure as well." });
-                AddVisit(3, mobile, octavia, null, 7, At(6, 11), true,
-                    new Outcome { AppointmentStatus = AppointmentStatus.Approved });
+                // Finished yesterday, waiting for the client to pay (payment screen).
+                AddVisit(MainWorkshopId, mobile, octavia, null, 6, At(-1, 9), true,
+                    new Outcome { RepairStatus = RepairStatus.Finished, NotPaid = true });
+
+                AddVisit(3, mobile, octavia, null, 7, At(12, 11), true,
+                    new Outcome { AppointmentStatus = AppointmentStatus.Pending, Note = "Klima slabo hladi, molim vas provjerite i filter kabine." });
             }
 
             /// <summary>Appointments of all workshops from ten weeks ago to two weeks ahead; the main workshop is the busiest.</summary>
@@ -254,21 +273,48 @@ namespace ChangeOil.Services.Database
                             var services = _services[workshop.Id];
                             var serviceId = services[_random.Next(services.Count)];
 
-                            if (workshop.Id == MainWorkshopId && _random.NextDouble() < 0.15)
+                            var (client, vehicle) = PickRegisteredVehicle(startsAt);
+                            if (client != null && _random.NextDouble() < 0.6)
                             {
-                                var walkIn = WalkInClients[_random.Next(WalkInClients.Length)];
-                                AddVisit(workshop.Id, null, null, walkIn, serviceId, startsAt, false, new Outcome());
+                                AddVisit(workshop.Id, client, vehicle, null, serviceId, startsAt, _random.NextDouble() < 0.75, new Outcome
+                                {
+                                    Note = _random.NextDouble() < 0.3 ? BookingNotes[_random.Next(BookingNotes.Length)] : null
+                                });
                                 continue;
                             }
 
-                            // Demo clients only; the test client's history is fixed above.
-                            var (client, vehicles) = _clients[_random.Next(1, _clients.Count)];
-                            var vehicle = vehicles[_random.Next(vehicles.Count)];
-                            AddVisit(workshop.Id, client, vehicle, null, serviceId, startsAt, _random.NextDouble() < 0.75, new Outcome());
+                            var (brandId, model) = Models[_random.Next(Models.Length)];
+                            var walkIn = new WalkIn(
+                                WalkInNames[_random.Next(WalkInNames.Length)],
+                                $"+387 6{_random.Next(1, 4)} {_random.Next(100, 999)} {_random.Next(100, 999)}",
+                                $"{BrandName(brandId)} {model}",
+                                NewPlate());
+                            AddVisit(workshop.Id, null, null, walkIn, serviceId, startsAt, false, new Outcome());
                         }
                     }
                 }
             }
+
+            /// <summary>
+            /// A vehicle of a demo client that has no other visit within <see cref="DaysBetweenVisits"/> days
+            /// (the test client's history is fixed above); nothing when none is found after a few tries.
+            /// </summary>
+            private (User? Client, Vehicle? Vehicle) PickRegisteredVehicle(DateTime startsAt)
+            {
+                for (var attempt = 0; attempt < 8; attempt++)
+                {
+                    var (client, vehicles) = _clients[_random.Next(1, _clients.Count)];
+                    var vehicle = vehicles[_random.Next(vehicles.Count)];
+                    var visits = _visits.GetValueOrDefault(vehicle);
+                    if (visits == null || visits.All(v => Math.Abs((v - startsAt).TotalDays) >= DaysBetweenVisits))
+                    {
+                        return (client, vehicle);
+                    }
+                }
+                return (null, null);
+            }
+
+            private record WalkIn(string Name, string Phone, string Vehicle, string LicensePlate);
 
             /// <summary>Fixed parts of a visit; whatever is left empty is chosen at random.</summary>
             private sealed class Outcome
@@ -282,13 +328,21 @@ namespace ChangeOil.Services.Database
                 public string? Note { get; init; }
             }
 
-            private void AddVisit(int workshopId, User? client, Vehicle? vehicle, (string Name, string Phone, string Vehicle)? walkIn,
+            private void AddVisit(int workshopId, User? client, Vehicle? vehicle, WalkIn? walkIn,
                 int serviceId, DateTime startsAt, bool bookedByClient, Outcome outcome)
             {
                 _bookedSlots.Add((workshopId, startsAt));
+                if (vehicle != null)
+                {
+                    if (!_visits.TryGetValue(vehicle, out var visits))
+                    {
+                        _visits[vehicle] = visits = new List<DateTime>();
+                    }
+                    visits.Add(startsAt);
+                }
 
-                var clientName = client != null ? $"{client.FirstName} {client.LastName}" : walkIn!.Value.Name;
-                var vehicleName = vehicle != null ? $"{BrandName(vehicle.VehicleBrandId)} {vehicle.Model}" : walkIn!.Value.Vehicle;
+                var clientName = client != null ? $"{client.FirstName} {client.LastName}" : walkIn!.Name;
+                var vehicleName = vehicle != null ? $"{BrandName(vehicle.VehicleBrandId)} {vehicle.Model}" : walkIn!.Vehicle;
                 var createdAt = startsAt.AddDays(-_random.Next(1, 8)).AddHours(-_random.Next(0, 10));
                 if (createdAt > _now)
                 {
@@ -306,6 +360,7 @@ namespace ChangeOil.Services.Database
                     WalkInCustomerName = walkIn?.Name,
                     WalkInCustomerPhone = walkIn?.Phone,
                     WalkInVehicleDescription = walkIn?.Vehicle,
+                    WalkInLicensePlate = walkIn?.LicensePlate,
                     CreatedAt = createdAt.ToUniversalTime()
                 };
                 _db.Appointments.Add(appointment);
