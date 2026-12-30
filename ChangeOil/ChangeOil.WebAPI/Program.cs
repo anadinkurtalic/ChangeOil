@@ -250,7 +250,7 @@ app.MapControllers();
 
 app.Run();
 
-// Applies migrations on startup. SQL Server in Docker needs a few seconds to become available,
+// Applies migrations (and generates the demo data on the first start) on startup. SQL Server in Docker needs a few seconds to become available,
 // so the attempt is retried before giving up.
 static async Task ApplyMigrationsAsync(WebApplication app)
 {
@@ -264,6 +264,7 @@ static async Task ApplyMigrationsAsync(WebApplication app)
         try
         {
             await dbContext.Database.MigrateAsync();
+            await DemoDataSeeder.SeedAsync(dbContext);
             return;
         }
         catch (Exception ex) when (attempt < maxAttempts)

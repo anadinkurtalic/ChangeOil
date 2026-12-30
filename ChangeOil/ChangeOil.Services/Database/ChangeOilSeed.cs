@@ -1,12 +1,13 @@
 using ChangeOil.Model.Access;
-using ChangeOil.Model.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChangeOil.Services.Database
 {
     public partial class ChangeOilDbContext
     {
-        // Initial data is inserted through migrations (HasData). All dates are fixed because migrations must be deterministic.
+        // Data that does not depend on today's date is inserted through migrations (HasData); its dates are fixed because
+        // migrations must be deterministic. Appointments, repairs, payments, reviews and activities are generated around the
+        // current date on the first start (DemoDataSeeder).
         private static readonly DateTime SeedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         private void CreateSeed(ModelBuilder modelBuilder)
@@ -24,15 +25,8 @@ namespace ChangeOil.Services.Database
             SeedWorkshopTags(modelBuilder);
             SeedWorkshopServiceCategories(modelBuilder);
             SeedVehicles(modelBuilder);
-            SeedAppointments(modelBuilder);
-            SeedRepairs(modelBuilder);
             SeedParts(modelBuilder);
-            SeedRepairParts(modelBuilder);
             SeedReplacementVehicles(modelBuilder);
-            SeedReplacementVehicleReservations(modelBuilder);
-            SeedReviews(modelBuilder);
-            SeedPayments(modelBuilder);
-            SeedActivities(modelBuilder);
         }
 
         private void SeedRoles(ModelBuilder modelBuilder)
@@ -84,8 +78,9 @@ namespace ChangeOil.Services.Database
                 new
                 {
                     Id = 2,
-                    FirstName = "Client",
-                    LastName = "User",
+                    FirstName = "Amar",
+                    LastName = "Delić",
+                    PhoneNumber = "+387 61 123 456",
                     Email = "mobile@changeoil.ba",
                     Username = "mobile",
                     PasswordHash = "jwr7/1Dv/Re55iSJWC6bvWc28zU=",
@@ -488,6 +483,7 @@ namespace ChangeOil.Services.Database
                 new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 4 },
                 new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 6 },
                 new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 7 },
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 8 },
                 new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 1 },
                 new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 2 },
                 new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 4 },
@@ -539,51 +535,9 @@ namespace ChangeOil.Services.Database
             );
         }
 
-        private void SeedAppointments(ModelBuilder modelBuilder)
-        {
-            // Appointments in Neretva Auto Service (workshop 1, open 08:00-17:00): two of the test client "mobile"
-            // and one of a client without an account who called the workshop.
-            modelBuilder.Entity<Appointment>().HasData(
-                new Appointment
-                {
-                    Id = 1, WorkshopId = 1, ClientId = 2, VehicleId = 1, ServiceCategoryId = 3,
-                    StartsAt = new DateTime(2027, 1, 11, 9, 0, 0), Note = "Timing belt change as well, please.",
-                    Status = AppointmentStatus.Pending, CreatedAt = SeedDate
-                },
-                new Appointment
-                {
-                    Id = 2, WorkshopId = 1, ClientId = 2, VehicleId = 2, ServiceCategoryId = 1,
-                    StartsAt = new DateTime(2027, 1, 12, 10, 0, 0),
-                    Status = AppointmentStatus.Approved, CreatedAt = SeedDate
-                },
-                new Appointment
-                {
-                    Id = 3, WorkshopId = 1, ServiceCategoryId = 4,
-                    StartsAt = new DateTime(2027, 1, 11, 11, 0, 0),
-                    WalkInCustomerName = "Mirsad Hodžić", WalkInCustomerPhone = "+387 61 222 333",
-                    WalkInVehicleDescription = "Opel Astra, A11-B-111",
-                    Status = AppointmentStatus.Approved, CreatedAt = SeedDate
-                },
-                // The Golf was brought in for its brake appointment, so a repair was opened from it.
-                new Appointment
-                {
-                    Id = 4, WorkshopId = 1, ClientId = 2, VehicleId = 1, ServiceCategoryId = 4,
-                    StartsAt = new DateTime(2026, 12, 21, 8, 0, 0), Note = "The brakes squeak.",
-                    Status = AppointmentStatus.Completed, CreatedAt = SeedDate
-                },
-                // An earlier oil change of the Octavia, already finished, paid and reviewed.
-                new Appointment
-                {
-                    Id = 5, WorkshopId = 1, ClientId = 2, VehicleId = 2, ServiceCategoryId = 1,
-                    StartsAt = new DateTime(2026, 12, 14, 9, 0, 0),
-                    Status = AppointmentStatus.Completed, CreatedAt = SeedDate
-                }
-            );
-        }
-
         private void SeedParts(ModelBuilder modelBuilder)
         {
-            // Price list of Neretva Auto Service (workshop 1).
+            // Every workshop has the same basic parts, each at its own prices.
             modelBuilder.Entity<Part>().HasData(
                 new Part { Id = 1, WorkshopId = 1, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 85.00m, CreatedAt = SeedDate },
                 new Part { Id = 2, WorkshopId = 1, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 65.00m, CreatedAt = SeedDate },
@@ -591,93 +545,71 @@ namespace ChangeOil.Services.Database
                 new Part { Id = 4, WorkshopId = 1, Name = "Oil filter", PartNumber = "03N115562", Price = 22.00m, CreatedAt = SeedDate },
                 new Part { Id = 5, WorkshopId = 1, Name = "Engine oil 5W-30 (1 l)", Price = 16.00m, CreatedAt = SeedDate },
                 new Part { Id = 6, WorkshopId = 1, Name = "Air filter", PartNumber = "5Q0129620B", Price = 28.00m, CreatedAt = SeedDate },
-                new Part { Id = 7, WorkshopId = 1, Name = "Timing belt kit", PartNumber = "530055032", Price = 240.00m, CreatedAt = SeedDate }
-            );
-        }
-
-        private void SeedRepairParts(ModelBuilder modelBuilder)
-        {
-            // Parts used so far on the brake repair of the Golf (repair 1).
-            modelBuilder.Entity<RepairPart>().HasData(
-                new RepairPart { Id = 1, RepairId = 1, PartId = 2, Quantity = 1, UnitPrice = 65.00m },
-                new RepairPart { Id = 2, RepairId = 1, PartId = 3, Quantity = 1, UnitPrice = 18.50m },
-                new RepairPart { Id = 3, RepairId = 2, PartId = 4, Quantity = 1, UnitPrice = 22.00m },
-                new RepairPart { Id = 4, RepairId = 2, PartId = 5, Quantity = 4, UnitPrice = 16.00m }
+                new Part { Id = 7, WorkshopId = 1, Name = "Timing belt kit", PartNumber = "530055032", Price = 240.00m, CreatedAt = SeedDate },
+                new Part { Id = 8, WorkshopId = 2, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 76.50m, CreatedAt = SeedDate },
+                new Part { Id = 9, WorkshopId = 2, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 58.50m, CreatedAt = SeedDate },
+                new Part { Id = 10, WorkshopId = 2, Name = "Brake fluid DOT 4 (1 l)", Price = 16.50m, CreatedAt = SeedDate },
+                new Part { Id = 11, WorkshopId = 2, Name = "Oil filter", PartNumber = "03N115562", Price = 20.00m, CreatedAt = SeedDate },
+                new Part { Id = 12, WorkshopId = 2, Name = "Engine oil 5W-30 (1 l)", Price = 14.50m, CreatedAt = SeedDate },
+                new Part { Id = 13, WorkshopId = 2, Name = "Air filter", PartNumber = "5Q0129620B", Price = 25.00m, CreatedAt = SeedDate },
+                new Part { Id = 14, WorkshopId = 2, Name = "Timing belt kit", PartNumber = "530055032", Price = 216.00m, CreatedAt = SeedDate },
+                new Part { Id = 15, WorkshopId = 3, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 97.50m, CreatedAt = SeedDate },
+                new Part { Id = 16, WorkshopId = 3, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 75.00m, CreatedAt = SeedDate },
+                new Part { Id = 17, WorkshopId = 3, Name = "Brake fluid DOT 4 (1 l)", Price = 21.50m, CreatedAt = SeedDate },
+                new Part { Id = 18, WorkshopId = 3, Name = "Oil filter", PartNumber = "03N115562", Price = 25.50m, CreatedAt = SeedDate },
+                new Part { Id = 19, WorkshopId = 3, Name = "Engine oil 5W-30 (1 l)", Price = 18.50m, CreatedAt = SeedDate },
+                new Part { Id = 20, WorkshopId = 3, Name = "Air filter", PartNumber = "5Q0129620B", Price = 32.00m, CreatedAt = SeedDate },
+                new Part { Id = 21, WorkshopId = 3, Name = "Timing belt kit", PartNumber = "530055032", Price = 276.00m, CreatedAt = SeedDate },
+                new Part { Id = 22, WorkshopId = 4, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 81.00m, CreatedAt = SeedDate },
+                new Part { Id = 23, WorkshopId = 4, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 62.00m, CreatedAt = SeedDate },
+                new Part { Id = 24, WorkshopId = 4, Name = "Brake fluid DOT 4 (1 l)", Price = 17.50m, CreatedAt = SeedDate },
+                new Part { Id = 25, WorkshopId = 4, Name = "Oil filter", PartNumber = "03N115562", Price = 21.00m, CreatedAt = SeedDate },
+                new Part { Id = 26, WorkshopId = 4, Name = "Engine oil 5W-30 (1 l)", Price = 15.00m, CreatedAt = SeedDate },
+                new Part { Id = 27, WorkshopId = 4, Name = "Air filter", PartNumber = "5Q0129620B", Price = 26.50m, CreatedAt = SeedDate },
+                new Part { Id = 28, WorkshopId = 4, Name = "Timing belt kit", PartNumber = "530055032", Price = 228.00m, CreatedAt = SeedDate },
+                new Part { Id = 29, WorkshopId = 5, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 102.00m, CreatedAt = SeedDate },
+                new Part { Id = 30, WorkshopId = 5, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 78.00m, CreatedAt = SeedDate },
+                new Part { Id = 31, WorkshopId = 5, Name = "Brake fluid DOT 4 (1 l)", Price = 22.00m, CreatedAt = SeedDate },
+                new Part { Id = 32, WorkshopId = 5, Name = "Oil filter", PartNumber = "03N115562", Price = 26.50m, CreatedAt = SeedDate },
+                new Part { Id = 33, WorkshopId = 5, Name = "Engine oil 5W-30 (1 l)", Price = 19.00m, CreatedAt = SeedDate },
+                new Part { Id = 34, WorkshopId = 5, Name = "Air filter", PartNumber = "5Q0129620B", Price = 33.50m, CreatedAt = SeedDate },
+                new Part { Id = 35, WorkshopId = 5, Name = "Timing belt kit", PartNumber = "530055032", Price = 288.00m, CreatedAt = SeedDate },
+                new Part { Id = 36, WorkshopId = 6, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 76.50m, CreatedAt = SeedDate },
+                new Part { Id = 37, WorkshopId = 6, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 58.50m, CreatedAt = SeedDate },
+                new Part { Id = 38, WorkshopId = 6, Name = "Brake fluid DOT 4 (1 l)", Price = 16.50m, CreatedAt = SeedDate },
+                new Part { Id = 39, WorkshopId = 6, Name = "Oil filter", PartNumber = "03N115562", Price = 20.00m, CreatedAt = SeedDate },
+                new Part { Id = 40, WorkshopId = 6, Name = "Engine oil 5W-30 (1 l)", Price = 14.50m, CreatedAt = SeedDate },
+                new Part { Id = 41, WorkshopId = 6, Name = "Air filter", PartNumber = "5Q0129620B", Price = 25.00m, CreatedAt = SeedDate },
+                new Part { Id = 42, WorkshopId = 6, Name = "Timing belt kit", PartNumber = "530055032", Price = 216.00m, CreatedAt = SeedDate },
+                new Part { Id = 43, WorkshopId = 7, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 89.00m, CreatedAt = SeedDate },
+                new Part { Id = 44, WorkshopId = 7, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 68.00m, CreatedAt = SeedDate },
+                new Part { Id = 45, WorkshopId = 7, Name = "Brake fluid DOT 4 (1 l)", Price = 19.50m, CreatedAt = SeedDate },
+                new Part { Id = 46, WorkshopId = 7, Name = "Oil filter", PartNumber = "03N115562", Price = 23.00m, CreatedAt = SeedDate },
+                new Part { Id = 47, WorkshopId = 7, Name = "Engine oil 5W-30 (1 l)", Price = 17.00m, CreatedAt = SeedDate },
+                new Part { Id = 48, WorkshopId = 7, Name = "Air filter", PartNumber = "5Q0129620B", Price = 29.50m, CreatedAt = SeedDate },
+                new Part { Id = 49, WorkshopId = 7, Name = "Timing belt kit", PartNumber = "530055032", Price = 252.00m, CreatedAt = SeedDate },
+                new Part { Id = 50, WorkshopId = 8, Name = "Front brake disc", PartNumber = "1K0615301AA", Price = 78.00m, CreatedAt = SeedDate },
+                new Part { Id = 51, WorkshopId = 8, Name = "Front brake pads (set)", PartNumber = "1K0698151", Price = 60.00m, CreatedAt = SeedDate },
+                new Part { Id = 52, WorkshopId = 8, Name = "Brake fluid DOT 4 (1 l)", Price = 17.00m, CreatedAt = SeedDate },
+                new Part { Id = 53, WorkshopId = 8, Name = "Oil filter", PartNumber = "03N115562", Price = 20.00m, CreatedAt = SeedDate },
+                new Part { Id = 54, WorkshopId = 8, Name = "Engine oil 5W-30 (1 l)", Price = 14.50m, CreatedAt = SeedDate },
+                new Part { Id = 55, WorkshopId = 8, Name = "Air filter", PartNumber = "5Q0129620B", Price = 26.00m, CreatedAt = SeedDate },
+                new Part { Id = 56, WorkshopId = 8, Name = "Timing belt kit", PartNumber = "530055032", Price = 221.00m, CreatedAt = SeedDate }
             );
         }
 
         private void SeedReplacementVehicles(ModelBuilder modelBuilder)
         {
-            // Fleet of Neretva Auto Service (workshop 1).
+            // Fleets of the workshops that lend replacement vehicles.
             modelBuilder.Entity<ReplacementVehicle>().HasData(
                 new ReplacementVehicle { Id = 1, WorkshopId = 1, VehicleBrandId = 2, Model = "Fabia", LicensePlate = "A55-M-101", FuelTypeId = 1, Year = 2020, CreatedAt = SeedDate },
                 new ReplacementVehicle { Id = 2, WorkshopId = 1, VehicleBrandId = 1, Model = "Polo", LicensePlate = "A55-M-102", FuelTypeId = 2, Year = 2018, CreatedAt = SeedDate },
-                new ReplacementVehicle { Id = 3, WorkshopId = 1, VehicleBrandId = 7, Model = "Clio", LicensePlate = "A55-M-103", FuelTypeId = 1, Year = 2021, CreatedAt = SeedDate }
-            );
-        }
-
-        private void SeedReplacementVehicleReservations(ModelBuilder modelBuilder)
-        {
-            // The client of the brake repair (repair 1) drives the Fabia until the parts arrive and the car is done.
-            modelBuilder.Entity<ReplacementVehicleReservation>().HasData(
-                new ReplacementVehicleReservation
-                {
-                    Id = 1, ReplacementVehicleId = 1, RepairId = 1,
-                    DateFrom = new DateOnly(2026, 12, 21), DateTo = new DateOnly(2027, 1, 4), CreatedAt = SeedDate
-                }
-            );
-        }
-
-        private void SeedPayments(ModelBuilder modelBuilder)
-        {
-            // The oil change of the Octavia (repair 2): 30 KM labour + 22 KM filter + 4 x 16 KM oil, paid in cash.
-            modelBuilder.Entity<Payment>().HasData(
-                new Payment { Id = 1, RepairId = 2, Amount = 116.00m, Method = PaymentMethod.Cash, PaidAt = new DateTime(2026, 12, 14, 10, 5, 0) }
-            );
-        }
-
-        private void SeedActivities(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Activity>().HasData(
-                new Activity { Id = 1, WorkshopId = 1, Type = ActivityType.RepairFinished, RepairId = 2, VehicleName = "Škoda Octavia", CreatedAt = new DateTime(2026, 12, 14, 9, 0, 0) },
-                new Activity { Id = 2, WorkshopId = 1, Type = ActivityType.PaymentReceived, RepairId = 2, Amount = 116.00m, PaymentMethod = PaymentMethod.Cash, CreatedAt = new DateTime(2026, 12, 14, 9, 5, 0) },
-                new Activity { Id = 3, WorkshopId = 1, Type = ActivityType.ReviewAdded, ClientName = "Client U.", Rating = 5, CreatedAt = new DateTime(2026, 12, 14, 17, 0, 0) },
-                new Activity { Id = 4, WorkshopId = 1, Type = ActivityType.AppointmentBooked, ClientName = "Client User", VehicleName = "Volkswagen Golf 7", AppointmentStartsAt = new DateTime(2027, 1, 11, 9, 0, 0), CreatedAt = SeedDate }
-            );
-        }
-
-        private void SeedReviews(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Review>().HasData(
-                new Review
-                {
-                    Id = 1, RepairId = 2, WorkshopId = 1, ClientId = 2, Rating = 5,
-                    Comment = "Fast and friendly, the car was ready in an hour.",
-                    CreatedAt = new DateTime(2026, 12, 14, 18, 0, 0)
-                }
-            );
-        }
-
-        private void SeedRepairs(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Repair>().HasData(
-                new Repair
-                {
-                    Id = 1, AppointmentId = 4,
-                    ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
-                    EstimatedDaysMin = 3, EstimatedDaysMax = 4,
-                    Status = RepairStatus.WaitingForParts,
-                    StartedAt = new DateTime(2026, 12, 21, 8, 30, 0)
-                },
-                new Repair
-                {
-                    Id = 2, AppointmentId = 5,
-                    ProblemDescription = "Regular oil change with a new oil filter.",
-                    EstimatedDaysMin = 1, EstimatedDaysMax = 1,
-                    Status = RepairStatus.Finished, LabourPrice = 30.00m,
-                    StartedAt = new DateTime(2026, 12, 14, 9, 10, 0),
-                    FinishedAt = new DateTime(2026, 12, 14, 10, 0, 0)
-                }
+                new ReplacementVehicle { Id = 3, WorkshopId = 1, VehicleBrandId = 7, Model = "Clio", LicensePlate = "A55-M-103", FuelTypeId = 1, Year = 2021, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 4, WorkshopId = 2, VehicleBrandId = 16, Model = "Sandero", LicensePlate = "A55-M-104", FuelTypeId = 1, Year = 2019, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 5, WorkshopId = 4, VehicleBrandId = 16, Model = "Duster", LicensePlate = "A55-M-105", FuelTypeId = 2, Year = 2021, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 6, WorkshopId = 5, VehicleBrandId = 2, Model = "Octavia", LicensePlate = "K22-T-106", FuelTypeId = 2, Year = 2020, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 7, WorkshopId = 7, VehicleBrandId = 11, Model = "Yaris", LicensePlate = "E33-J-107", FuelTypeId = 4, Year = 2022, CreatedAt = SeedDate },
+                new ReplacementVehicle { Id = 8, WorkshopId = 7, VehicleBrandId = 7, Model = "Clio", LicensePlate = "E33-J-108", FuelTypeId = 2, Year = 2017, CreatedAt = SeedDate }
             );
         }
     }

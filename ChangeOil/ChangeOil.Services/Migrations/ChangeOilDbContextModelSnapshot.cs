@@ -67,46 +67,6 @@ namespace ChangeOil.Services.Migrations
                     b.HasIndex("WorkshopId", "CreatedAt");
 
                     b.ToTable("Activities");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2026, 12, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
-                            RepairId = 2,
-                            Type = 2,
-                            VehicleName = "Škoda Octavia",
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Amount = 116.00m,
-                            CreatedAt = new DateTime(2026, 12, 14, 9, 5, 0, 0, DateTimeKind.Unspecified),
-                            PaymentMethod = 0,
-                            RepairId = 2,
-                            Type = 3,
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ClientName = "Client U.",
-                            CreatedAt = new DateTime(2026, 12, 14, 17, 0, 0, 0, DateTimeKind.Unspecified),
-                            Rating = 5,
-                            Type = 4,
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AppointmentStartsAt = new DateTime(2027, 1, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
-                            ClientName = "Client User",
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Type = 0,
-                            VehicleName = "Volkswagen Golf 7",
-                            WorkshopId = 1
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Appointment", b =>
@@ -170,66 +130,6 @@ namespace ChangeOil.Services.Migrations
                         .HasFilter("[Status] IN (0, 1)");
 
                     b.ToTable("Appointments");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Note = "Timing belt change as well, please.",
-                            ServiceCategoryId = 3,
-                            StartsAt = new DateTime(2027, 1, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
-                            Status = 0,
-                            VehicleId = 1,
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ServiceCategoryId = 1,
-                            StartsAt = new DateTime(2027, 1, 12, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            Status = 1,
-                            VehicleId = 2,
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ServiceCategoryId = 4,
-                            StartsAt = new DateTime(2027, 1, 11, 11, 0, 0, 0, DateTimeKind.Unspecified),
-                            Status = 1,
-                            WalkInCustomerName = "Mirsad Hodžić",
-                            WalkInCustomerPhone = "+387 61 222 333",
-                            WalkInVehicleDescription = "Opel Astra, A11-B-111",
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 4,
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Note = "The brakes squeak.",
-                            ServiceCategoryId = 4,
-                            StartsAt = new DateTime(2026, 12, 21, 8, 0, 0, 0, DateTimeKind.Unspecified),
-                            Status = 2,
-                            VehicleId = 1,
-                            WorkshopId = 1
-                        },
-                        new
-                        {
-                            Id = 5,
-                            ClientId = 2,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ServiceCategoryId = 1,
-                            StartsAt = new DateTime(2026, 12, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
-                            Status = 2,
-                            VehicleId = 2,
-                            WorkshopId = 1
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.City", b =>
@@ -621,6 +521,433 @@ namespace ChangeOil.Services.Migrations
                             PartNumber = "530055032",
                             Price = 240.00m,
                             WorkshopId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 76.50m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 58.50m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 16.50m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 20.00m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 14.50m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 25.00m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 216.00m,
+                            WorkshopId = 2
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 97.50m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 75.00m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 21.50m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 25.50m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 18.50m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 32.00m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 276.00m,
+                            WorkshopId = 3
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 81.00m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 62.00m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 17.50m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 21.00m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 15.00m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 26.50m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 228.00m,
+                            WorkshopId = 4
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 102.00m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 78.00m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 22.00m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 26.50m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 19.00m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 33.50m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 288.00m,
+                            WorkshopId = 5
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 76.50m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 58.50m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 16.50m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 20.00m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 14.50m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 25.00m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 216.00m,
+                            WorkshopId = 6
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 89.00m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 68.00m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 19.50m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 46,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 23.00m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 47,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 17.00m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 48,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 29.50m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 49,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 252.00m,
+                            WorkshopId = 7
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake disc",
+                            PartNumber = "1K0615301AA",
+                            Price = 78.00m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Front brake pads (set)",
+                            PartNumber = "1K0698151",
+                            Price = 60.00m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Brake fluid DOT 4 (1 l)",
+                            Price = 17.00m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Oil filter",
+                            PartNumber = "03N115562",
+                            Price = 20.00m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 54,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Engine oil 5W-30 (1 l)",
+                            Price = 14.50m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 55,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Air filter",
+                            PartNumber = "5Q0129620B",
+                            Price = 26.00m,
+                            WorkshopId = 8
+                        },
+                        new
+                        {
+                            Id = 56,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Timing belt kit",
+                            PartNumber = "530055032",
+                            Price = 221.00m,
+                            WorkshopId = 8
                         });
                 });
 
@@ -654,16 +981,6 @@ namespace ChangeOil.Services.Migrations
                         .IsUnique();
 
                     b.ToTable("Payments");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Amount = 116.00m,
-                            Method = 0,
-                            PaidAt = new DateTime(2026, 12, 14, 10, 5, 0, 0, DateTimeKind.Unspecified),
-                            RepairId = 2
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.RefreshToken", b =>
@@ -735,30 +1052,6 @@ namespace ChangeOil.Services.Migrations
                         .IsUnique();
 
                     b.ToTable("Repairs");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AppointmentId = 4,
-                            EstimatedDaysMax = 4,
-                            EstimatedDaysMin = 3,
-                            ProblemDescription = "Front brake discs and pads are worn; the brake fluid has to be replaced.",
-                            StartedAt = new DateTime(2026, 12, 21, 8, 30, 0, 0, DateTimeKind.Unspecified),
-                            Status = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AppointmentId = 5,
-                            EstimatedDaysMax = 1,
-                            EstimatedDaysMin = 1,
-                            FinishedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            LabourPrice = 30.00m,
-                            ProblemDescription = "Regular oil change with a new oil filter.",
-                            StartedAt = new DateTime(2026, 12, 14, 9, 10, 0, 0, DateTimeKind.Unspecified),
-                            Status = 2
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.RepairPart", b =>
@@ -789,40 +1082,6 @@ namespace ChangeOil.Services.Migrations
                         .IsUnique();
 
                     b.ToTable("RepairParts");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            PartId = 2,
-                            Quantity = 1,
-                            RepairId = 1,
-                            UnitPrice = 65.00m
-                        },
-                        new
-                        {
-                            Id = 2,
-                            PartId = 3,
-                            Quantity = 1,
-                            RepairId = 1,
-                            UnitPrice = 18.50m
-                        },
-                        new
-                        {
-                            Id = 3,
-                            PartId = 4,
-                            Quantity = 1,
-                            RepairId = 2,
-                            UnitPrice = 22.00m
-                        },
-                        new
-                        {
-                            Id = 4,
-                            PartId = 5,
-                            Quantity = 4,
-                            RepairId = 2,
-                            UnitPrice = 16.00m
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.ReplacementVehicle", b =>
@@ -910,6 +1169,61 @@ namespace ChangeOil.Services.Migrations
                             VehicleBrandId = 7,
                             WorkshopId = 1,
                             Year = 2021
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 1,
+                            LicensePlate = "A55-M-104",
+                            Model = "Sandero",
+                            VehicleBrandId = 16,
+                            WorkshopId = 2,
+                            Year = 2019
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 2,
+                            LicensePlate = "A55-M-105",
+                            Model = "Duster",
+                            VehicleBrandId = 16,
+                            WorkshopId = 4,
+                            Year = 2021
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 2,
+                            LicensePlate = "K22-T-106",
+                            Model = "Octavia",
+                            VehicleBrandId = 2,
+                            WorkshopId = 5,
+                            Year = 2020
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 4,
+                            LicensePlate = "E33-J-107",
+                            Model = "Yaris",
+                            VehicleBrandId = 11,
+                            WorkshopId = 7,
+                            Year = 2022
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FuelTypeId = 2,
+                            LicensePlate = "E33-J-108",
+                            Model = "Clio",
+                            VehicleBrandId = 7,
+                            WorkshopId = 7,
+                            Year = 2017
                         });
                 });
 
@@ -944,17 +1258,6 @@ namespace ChangeOil.Services.Migrations
                     b.HasIndex("ReplacementVehicleId");
 
                     b.ToTable("ReplacementVehicleReservations");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            DateFrom = new DateOnly(2026, 12, 21),
-                            DateTo = new DateOnly(2027, 1, 4),
-                            RepairId = 1,
-                            ReplacementVehicleId = 1
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Review", b =>
@@ -997,18 +1300,6 @@ namespace ChangeOil.Services.Migrations
                     b.HasIndex("WorkshopId");
 
                     b.ToTable("Reviews");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            ClientId = 2,
-                            Comment = "Fast and friendly, the car was ready in an hour.",
-                            CreatedAt = new DateTime(2026, 12, 14, 18, 0, 0, 0, DateTimeKind.Unspecified),
-                            Rating = 5,
-                            RepairId = 2,
-                            WorkshopId = 1
-                        });
                 });
 
             modelBuilder.Entity("ChangeOil.Services.Database.Role", b =>
@@ -1339,11 +1630,12 @@ namespace ChangeOil.Services.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "mobile@changeoil.ba",
-                            FirstName = "Client",
+                            FirstName = "Amar",
                             IsActive = true,
-                            LastName = "User",
+                            LastName = "Delić",
                             PasswordHash = "jwr7/1Dv/Re55iSJWC6bvWc28zU=",
                             PasswordSalt = "hcPbNAvwDAWl0g2Ky8Itgw==",
+                            PhoneNumber = "+387 61 123 456",
                             Username = "mobile"
                         },
                         new
@@ -1953,6 +2245,11 @@ namespace ChangeOil.Services.Migrations
                         {
                             WorkshopId = 1,
                             ServiceCategoryId = 7
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 8
                         },
                         new
                         {

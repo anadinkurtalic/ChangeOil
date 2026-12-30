@@ -39,6 +39,8 @@ docker compose up --build
 ```
 
 Starts SQL Server, RabbitMQ, the API and the Worker. The API applies migrations and seeds the database automatically.
+On the first start with an empty database it also generates demo data around the current date (appointments of the last ten weeks
+and the next two weeks, repairs, payments, reviews, replacement vehicle reservations), so the dashboard and the calendars always show recent data.
 
 - Scalar documentation: http://localhost:5126/scalar
 - Swagger: http://localhost:5126/swagger
@@ -83,10 +85,13 @@ The password of every account is `test`.
 |---|---|---|---|
 | Desktop | `admin` | Admin | Platform administrator: workshops and their employee accounts, reference data (countries, cities, vehicle brands, fuel types, service categories, tags) |
 | Desktop | `workshop` | Workshop | Employee of the workshop "Neretva Auto Service": appointments, repairs, replacement vehicles, clients, reviews |
-| Mobile | `mobile` | Client | Vehicle owner |
+| Mobile | `mobile` | Client | Vehicle owner (Amar Delić) with repairs in several workshops, an unpaid finished repair, a repair in progress with a replacement vehicle and upcoming appointments |
 
 Additional workshop accounts (role Workshop, password `test`), one per seeded workshop:
 `bijelibrijeg`, `zalik`, `rodoc`, `premiummotors`, `capljina`, `sarajevocity`, `zavidovici`.
+
+Additional client accounts (role Client, password `test`):
+`amra`, `kenan`, `ajla`, `tarik`, `dzenana`, `mirza`, `nejra`, `damir`.
 
 ### PayPal sandbox (test buyer)
 
