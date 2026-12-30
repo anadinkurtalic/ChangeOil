@@ -609,5 +609,131 @@
   "validationEstimatedDaysOrder": "Cannot be shorter than the shortest estimate.",
   "validationLabourPrice": "Enter a price greater than 0 and at most 100000 KM, e.g. 120 or 120.50.",
   "searchRepairs": "No., client, vehicle or license plate",
-  "receiveVehicle": "Vehicle arrived – open repair"
+  "receiveVehicle": "Vehicle arrived – open repair",
+  "partListTitle": "Parts",
+  "partAdd": "Add part",
+  "partEdit": "Edit part",
+  "partAdded": "Part '{name}' added.",
+  "@partAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partUpdated": "Part '{name}' updated.",
+  "@partUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partDeleted": "Part '{name}' deleted.",
+  "@partDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partDeleteConfirm": "Are you sure you want to delete part '{name}'?",
+  "@partDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partNumber": "Part number",
+  "partNumberHint": "Optional, e.g. 1K0615301AA",
+  "partNameExample": "e.g. Oil filter",
+  "price": "Price (KM)",
+  "searchParts": "Name or part number",
+  "validationPrice": "Enter a price greater than 0 and at most 100000 KM, e.g. 85 or 85.50.",
+  "repairDetails": "Details",
+  "repairDetailsTitle": "Repair #{id}",
+  "@repairDetailsTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "usedParts": "Used parts",
+  "noUsedParts": "No parts have been entered yet.",
+  "part": "Part",
+  "quantity": "Quantity",
+  "unitPrice": "Price per piece",
+  "addPart": "Add part",
+  "removePart": "Remove part",
+  "selectPart": "Select a part.",
+  "validationQuantity": "Enter a quantity from 1 to 1000.",
+  "partAddedToRepair": "{part} added to repair #{id}.",
+  "@partAddedToRepair": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "partRemovedFromRepair": "{part} removed from repair #{id}.",
+  "@partRemovedFromRepair": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labour": "Labour",
+  "replacementVehicle": "Replacement vehicle",
+  "noReplacementVehicle": "No replacement vehicle is assigned.",
+  "assignReplacementVehicle": "Assign replacement vehicle",
+  "cancelReservation": "Cancel reservation",
+  "cancelReservationConfirm": "Cancel the reservation of {vehicle}? The vehicle becomes free again.",
+  "@cancelReservationConfirm": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "replacementVehicleAssigned": "{vehicle} is reserved until {date}.",
+  "@replacementVehicleAssigned": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reservationCancelled": "The reservation of {vehicle} is cancelled.",
+  "@reservationCancelled": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "freeNow": "free",
+  "freeFrom": "free from {date}",
+  "@freeFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "selectReplacementVehicle": "Select a replacement vehicle.",
+  "period": "Period",
+  "noReplacementVehicles": "The workshop has no replacement vehicles.",
+  "close": "Close"
 }

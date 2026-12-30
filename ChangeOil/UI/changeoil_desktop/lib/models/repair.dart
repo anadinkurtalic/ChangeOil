@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'repair_part.dart';
+
 part 'repair.g.dart';
 
 @JsonSerializable()
@@ -31,6 +33,14 @@ class Repair {
   final DateTime? finishedAt;
   final bool? isPaid;
   final String? paymentMethod;
+  final List<RepairPart>? parts;
+
+  /// Replacement vehicle reserved for the time of the repair (empty when there is none).
+  final int? replacementVehicleId;
+  final String? replacementVehicleName;
+  final String? replacementVehicleLicensePlate;
+  final DateTime? replacementDateFrom;
+  final DateTime? replacementDateTo;
 
   Repair({
     this.id,
@@ -51,6 +61,12 @@ class Repair {
     this.finishedAt,
     this.isPaid,
     this.paymentMethod,
+    this.parts,
+    this.replacementVehicleId,
+    this.replacementVehicleName,
+    this.replacementVehicleLicensePlate,
+    this.replacementDateFrom,
+    this.replacementDateTo,
   });
 
   factory Repair.fromJson(Map<String, dynamic> json) => _$RepairFromJson(json);

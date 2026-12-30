@@ -786,4 +786,147 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get receiveVehicle => 'Vozilo stiglo – otvori popravku';
+
+  @override
+  String get partListTitle => 'Dijelovi';
+
+  @override
+  String get partAdd => 'Dodaj dio';
+
+  @override
+  String get partEdit => 'Uredi dio';
+
+  @override
+  String partAdded(String name) {
+    return 'Dio \'$name\' je dodan.';
+  }
+
+  @override
+  String partUpdated(String name) {
+    return 'Dio \'$name\' je izmijenjen.';
+  }
+
+  @override
+  String partDeleted(String name) {
+    return 'Dio \'$name\' je obrisan.';
+  }
+
+  @override
+  String partDeleteConfirm(String name) {
+    return 'Da li ste sigurni da želite obrisati dio \'$name\'?';
+  }
+
+  @override
+  String get partNumber => 'Kataloški broj';
+
+  @override
+  String get partNumberHint => 'Nije obavezno, npr. 1K0615301AA';
+
+  @override
+  String get partNameExample => 'npr. Filter ulja';
+
+  @override
+  String get price => 'Cijena (KM)';
+
+  @override
+  String get searchParts => 'Naziv ili kataloški broj';
+
+  @override
+  String get validationPrice =>
+      'Unesite cijenu veću od 0 i najviše 100000 KM, npr. 85 ili 85,50.';
+
+  @override
+  String get repairDetails => 'Detalji';
+
+  @override
+  String repairDetailsTitle(String id) {
+    return 'Popravka #$id';
+  }
+
+  @override
+  String get usedParts => 'Utrošeni dijelovi';
+
+  @override
+  String get noUsedParts => 'Još nisu upisani dijelovi.';
+
+  @override
+  String get part => 'Dio';
+
+  @override
+  String get quantity => 'Količina';
+
+  @override
+  String get unitPrice => 'Cijena po komadu';
+
+  @override
+  String get addPart => 'Dodaj dio';
+
+  @override
+  String get removePart => 'Ukloni dio';
+
+  @override
+  String get selectPart => 'Odaberite dio.';
+
+  @override
+  String get validationQuantity => 'Unesite količinu od 1 do 1000.';
+
+  @override
+  String partAddedToRepair(String part, String id) {
+    return '$part: dodano na popravku #$id.';
+  }
+
+  @override
+  String partRemovedFromRepair(String part, String id) {
+    return '$part: uklonjeno s popravke #$id.';
+  }
+
+  @override
+  String get labour => 'Rad';
+
+  @override
+  String get replacementVehicle => 'Zamjensko vozilo';
+
+  @override
+  String get noReplacementVehicle => 'Zamjensko vozilo nije dodijeljeno.';
+
+  @override
+  String get assignReplacementVehicle => 'Dodijeli zamjensko vozilo';
+
+  @override
+  String get cancelReservation => 'Otkaži rezervaciju';
+
+  @override
+  String cancelReservationConfirm(String vehicle) {
+    return 'Otkazati rezervaciju vozila $vehicle? Vozilo ponovo postaje slobodno.';
+  }
+
+  @override
+  String replacementVehicleAssigned(String vehicle, String date) {
+    return '$vehicle je rezervisano do $date.';
+  }
+
+  @override
+  String reservationCancelled(String vehicle) {
+    return 'Rezervacija vozila $vehicle je otkazana.';
+  }
+
+  @override
+  String get freeNow => 'slobodno';
+
+  @override
+  String freeFrom(String date) {
+    return 'slobodno od $date';
+  }
+
+  @override
+  String get selectReplacementVehicle => 'Odaberite zamjensko vozilo.';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get noReplacementVehicles => 'Servis nema zamjenskih vozila.';
+
+  @override
+  String get close => 'Zatvori';
 }

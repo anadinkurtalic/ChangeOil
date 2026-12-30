@@ -20,6 +20,7 @@ import '../widgets/form_dialog.dart';
 import '../widgets/paged_list_view.dart';
 import '../widgets/search_field.dart';
 import '../widgets/status_chip.dart';
+import 'repair_details_dialog.dart';
 
 /// Opens a repair from an approved appointment (when the vehicle arrives). Returns the opened repair.
 /// Used by the repairs screen and by the appointments screen.
@@ -144,6 +145,15 @@ class _RepairsScreenState extends State<RepairsScreen> with SingleTickerProvider
       ListColumn(l10n.client, (r) => _twoLines(r.clientName ?? '', r.clientPhone)),
       ListColumn(l10n.vehicle, (r) => _twoLines(r.vehicleName ?? '', r.licensePlate)),
       ListColumn(
+        l10n.replacementVehicle,
+        (r) => r.replacementVehicleId == null
+            ? const SizedBox()
+            : Tooltip(
+                message: '${r.replacementVehicleName} · ${r.replacementVehicleLicensePlate}',
+                child: const Icon(Icons.car_rental, color: AppColors.primary),
+              ),
+      ),
+      ListColumn(
         l10n.problemDescription,
         (r) => SizedBox(
           width: 240,
@@ -221,6 +231,11 @@ class _RepairsScreenState extends State<RepairsScreen> with SingleTickerProvider
               onEdit: _edit,
               canEdit: (r) => r.status != Repair.finished,
               rowActions: (r) => [
+                RowAction(
+                  icon: Icons.receipt_long_outlined,
+                  tooltip: l10n.repairDetails,
+                  onPressed: () => showRepairDetailsDialog(context, r),
+                ),
                 if (r.status == Repair.inProgress) ...[
                   RowAction(
                     icon: Icons.inventory_2_outlined,
@@ -501,10 +516,7 @@ class _FinishRepairDialogState extends State<FinishRepairDialog> {
   }
 
   String? _validatePrice(AppLocalizations l10n, String? value) {
-    final price = Formatters.parseAmount(value);
-    final hasTwoDecimalsAtMost = RegExp(r'^\d+([.,]\d{1,2})?$').hasMatch((value ?? '').trim());
-    if (price == null || price <= 0 || price > 100000 || !hasTwoDecimalsAtMost) return l10n.validationLabourPrice;
-    return _serverErrors.of('labourPrice');
+    return Validators.amount(value, l10n.validationLabourPrice) ?? _serverErrors.of('labourPrice');
   }
 
   Widget _amountRow(String label, double amount, {bool bold = false}) {

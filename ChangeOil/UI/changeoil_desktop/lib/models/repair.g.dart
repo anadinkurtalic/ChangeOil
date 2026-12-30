@@ -29,6 +29,19 @@ Repair _$RepairFromJson(Map<String, dynamic> json) => Repair(
       : DateTime.parse(json['finishedAt'] as String),
   isPaid: json['isPaid'] as bool?,
   paymentMethod: json['paymentMethod'] as String?,
+  parts: (json['parts'] as List<dynamic>?)
+      ?.map((e) => RepairPart.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  replacementVehicleId: (json['replacementVehicleId'] as num?)?.toInt(),
+  replacementVehicleName: json['replacementVehicleName'] as String?,
+  replacementVehicleLicensePlate:
+      json['replacementVehicleLicensePlate'] as String?,
+  replacementDateFrom: json['replacementDateFrom'] == null
+      ? null
+      : DateTime.parse(json['replacementDateFrom'] as String),
+  replacementDateTo: json['replacementDateTo'] == null
+      ? null
+      : DateTime.parse(json['replacementDateTo'] as String),
 );
 
 Map<String, dynamic> _$RepairToJson(Repair instance) => <String, dynamic>{
@@ -50,4 +63,10 @@ Map<String, dynamic> _$RepairToJson(Repair instance) => <String, dynamic>{
   'finishedAt': instance.finishedAt?.toIso8601String(),
   'isPaid': instance.isPaid,
   'paymentMethod': instance.paymentMethod,
+  'parts': instance.parts,
+  'replacementVehicleId': instance.replacementVehicleId,
+  'replacementVehicleName': instance.replacementVehicleName,
+  'replacementVehicleLicensePlate': instance.replacementVehicleLicensePlate,
+  'replacementDateFrom': instance.replacementDateFrom?.toIso8601String(),
+  'replacementDateTo': instance.replacementDateTo?.toIso8601String(),
 };

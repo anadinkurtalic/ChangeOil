@@ -54,6 +54,16 @@ class Validators {
     return _licensePlatePattern.hasMatch(value!.trim()) ? null : l10n.validationLicensePlate;
   }
 
+  /// An amount in KM greater than 0 and at most 100000, with at most two decimals ("85", "85,50" or "85.50").
+  static String? amount(String? value, String message) {
+    final text = (value ?? '').trim();
+    final number = double.tryParse(text.replaceAll(',', '.'));
+    if (!RegExp(r'^\d+([.,]\d{1,2})?$').hasMatch(text) || number == null || number <= 0 || number > 100000) {
+      return message;
+    }
+    return null;
+  }
+
   static String? password(AppLocalizations l10n, String? value, String fieldName) {
     final missing = required(l10n, value, fieldName, maxLength: 100);
     if (missing != null) return missing;

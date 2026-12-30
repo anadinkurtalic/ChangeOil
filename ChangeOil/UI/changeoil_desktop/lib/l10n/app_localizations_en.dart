@@ -790,4 +790,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiveVehicle => 'Vehicle arrived – open repair';
+
+  @override
+  String get partListTitle => 'Parts';
+
+  @override
+  String get partAdd => 'Add part';
+
+  @override
+  String get partEdit => 'Edit part';
+
+  @override
+  String partAdded(String name) {
+    return 'Part \'$name\' added.';
+  }
+
+  @override
+  String partUpdated(String name) {
+    return 'Part \'$name\' updated.';
+  }
+
+  @override
+  String partDeleted(String name) {
+    return 'Part \'$name\' deleted.';
+  }
+
+  @override
+  String partDeleteConfirm(String name) {
+    return 'Are you sure you want to delete part \'$name\'?';
+  }
+
+  @override
+  String get partNumber => 'Part number';
+
+  @override
+  String get partNumberHint => 'Optional, e.g. 1K0615301AA';
+
+  @override
+  String get partNameExample => 'e.g. Oil filter';
+
+  @override
+  String get price => 'Price (KM)';
+
+  @override
+  String get searchParts => 'Name or part number';
+
+  @override
+  String get validationPrice =>
+      'Enter a price greater than 0 and at most 100000 KM, e.g. 85 or 85.50.';
+
+  @override
+  String get repairDetails => 'Details';
+
+  @override
+  String repairDetailsTitle(String id) {
+    return 'Repair #$id';
+  }
+
+  @override
+  String get usedParts => 'Used parts';
+
+  @override
+  String get noUsedParts => 'No parts have been entered yet.';
+
+  @override
+  String get part => 'Part';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get unitPrice => 'Price per piece';
+
+  @override
+  String get addPart => 'Add part';
+
+  @override
+  String get removePart => 'Remove part';
+
+  @override
+  String get selectPart => 'Select a part.';
+
+  @override
+  String get validationQuantity => 'Enter a quantity from 1 to 1000.';
+
+  @override
+  String partAddedToRepair(String part, String id) {
+    return '$part added to repair #$id.';
+  }
+
+  @override
+  String partRemovedFromRepair(String part, String id) {
+    return '$part removed from repair #$id.';
+  }
+
+  @override
+  String get labour => 'Labour';
+
+  @override
+  String get replacementVehicle => 'Replacement vehicle';
+
+  @override
+  String get noReplacementVehicle => 'No replacement vehicle is assigned.';
+
+  @override
+  String get assignReplacementVehicle => 'Assign replacement vehicle';
+
+  @override
+  String get cancelReservation => 'Cancel reservation';
+
+  @override
+  String cancelReservationConfirm(String vehicle) {
+    return 'Cancel the reservation of $vehicle? The vehicle becomes free again.';
+  }
+
+  @override
+  String replacementVehicleAssigned(String vehicle, String date) {
+    return '$vehicle is reserved until $date.';
+  }
+
+  @override
+  String reservationCancelled(String vehicle) {
+    return 'The reservation of $vehicle is cancelled.';
+  }
+
+  @override
+  String get freeNow => 'free';
+
+  @override
+  String freeFrom(String date) {
+    return 'free from $date';
+  }
+
+  @override
+  String get selectReplacementVehicle => 'Select a replacement vehicle.';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get noReplacementVehicles =>
+      'The workshop has no replacement vehicles.';
+
+  @override
+  String get close => 'Close';
 }

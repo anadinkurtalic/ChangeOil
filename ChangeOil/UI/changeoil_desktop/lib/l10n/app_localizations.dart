@@ -1426,6 +1426,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vehicle arrived – open repair'**
   String get receiveVehicle;
+
+  /// No description provided for @partListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get partListTitle;
+
+  /// No description provided for @partAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add part'**
+  String get partAdd;
+
+  /// No description provided for @partEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit part'**
+  String get partEdit;
+
+  /// No description provided for @partAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Part \'{name}\' added.'**
+  String partAdded(String name);
+
+  /// No description provided for @partUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Part \'{name}\' updated.'**
+  String partUpdated(String name);
+
+  /// No description provided for @partDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Part \'{name}\' deleted.'**
+  String partDeleted(String name);
+
+  /// No description provided for @partDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete part \'{name}\'?'**
+  String partDeleteConfirm(String name);
+
+  /// No description provided for @partNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Part number'**
+  String get partNumber;
+
+  /// No description provided for @partNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, e.g. 1K0615301AA'**
+  String get partNumberHint;
+
+  /// No description provided for @partNameExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Oil filter'**
+  String get partNameExample;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (KM)'**
+  String get price;
+
+  /// No description provided for @searchParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or part number'**
+  String get searchParts;
+
+  /// No description provided for @validationPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price greater than 0 and at most 100000 KM, e.g. 85 or 85.50.'**
+  String get validationPrice;
+
+  /// No description provided for @repairDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get repairDetails;
+
+  /// No description provided for @repairDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair #{id}'**
+  String repairDetailsTitle(String id);
+
+  /// No description provided for @usedParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Used parts'**
+  String get usedParts;
+
+  /// No description provided for @noUsedParts.
+  ///
+  /// In en, this message translates to:
+  /// **'No parts have been entered yet.'**
+  String get noUsedParts;
+
+  /// No description provided for @part.
+  ///
+  /// In en, this message translates to:
+  /// **'Part'**
+  String get part;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per piece'**
+  String get unitPrice;
+
+  /// No description provided for @addPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add part'**
+  String get addPart;
+
+  /// No description provided for @removePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove part'**
+  String get removePart;
+
+  /// No description provided for @selectPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a part.'**
+  String get selectPart;
+
+  /// No description provided for @validationQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity from 1 to 1000.'**
+  String get validationQuantity;
+
+  /// No description provided for @partAddedToRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} added to repair #{id}.'**
+  String partAddedToRepair(String part, String id);
+
+  /// No description provided for @partRemovedFromRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} removed from repair #{id}.'**
+  String partRemovedFromRepair(String part, String id);
+
+  /// No description provided for @labour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get labour;
+
+  /// No description provided for @replacementVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement vehicle'**
+  String get replacementVehicle;
+
+  /// No description provided for @noReplacementVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement vehicle is assigned.'**
+  String get noReplacementVehicle;
+
+  /// No description provided for @assignReplacementVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign replacement vehicle'**
+  String get assignReplacementVehicle;
+
+  /// No description provided for @cancelReservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reservation'**
+  String get cancelReservation;
+
+  /// No description provided for @cancelReservationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the reservation of {vehicle}? The vehicle becomes free again.'**
+  String cancelReservationConfirm(String vehicle);
+
+  /// No description provided for @replacementVehicleAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} is reserved until {date}.'**
+  String replacementVehicleAssigned(String vehicle, String date);
+
+  /// No description provided for @reservationCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The reservation of {vehicle} is cancelled.'**
+  String reservationCancelled(String vehicle);
+
+  /// No description provided for @freeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'free'**
+  String get freeNow;
+
+  /// No description provided for @freeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'free from {date}'**
+  String freeFrom(String date);
+
+  /// No description provided for @selectReplacementVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a replacement vehicle.'**
+  String get selectReplacementVehicle;
+
+  /// No description provided for @period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get period;
+
+  /// No description provided for @noReplacementVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'The workshop has no replacement vehicles.'**
+  String get noReplacementVehicles;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate
