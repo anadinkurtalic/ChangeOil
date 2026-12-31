@@ -2134,6 +2134,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, =1{1 day} other{{days} days}}'**
   String estimateDays(int days);
+
+  /// No description provided for @businessReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Business reports'**
+  String get businessReports;
+
+  /// No description provided for @backToRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to repairs'**
+  String get backToRepairs;
+
+  /// No description provided for @downloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get downloadPdf;
+
+  /// No description provided for @pdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was saved to {path}.'**
+  String pdfSaved(String path);
+
+  /// No description provided for @earnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get earnings;
+
+  /// No description provided for @earningsSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash {cash} · PayPal {paypal}'**
+  String earningsSplit(String cash, String paypal);
+
+  /// No description provided for @finishedRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished repairs'**
+  String get finishedRepairs;
+
+  /// No description provided for @averageDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Average duration: {days}'**
+  String averageDuration(String days);
+
+  /// No description provided for @averagePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price of a repair'**
+  String get averagePrice;
+
+  /// No description provided for @unpaidRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished, not paid yet'**
+  String get unpaidRepairs;
+
+  /// No description provided for @workByService.
+  ///
+  /// In en, this message translates to:
+  /// **'Work by service'**
+  String get workByService;
+
+  /// No description provided for @mostUsedParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Most used parts'**
+  String get mostUsedParts;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @noDataInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No data in this period.'**
+  String get noDataInPeriod;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get thisMonth;
+
+  /// No description provided for @lastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get lastMonth;
+
+  /// No description provided for @daysAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String daysAmount(String days);
+
+  /// No description provided for @repairCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}'**
+  String repairCount(int count);
 }
 
 class _AppLocalizationsDelegate

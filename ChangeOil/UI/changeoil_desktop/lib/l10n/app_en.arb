@@ -921,5 +921,61 @@
         "type": "int"
       }
     }
+  },
+  "businessReports": "Business reports",
+  "backToRepairs": "Back to repairs",
+  "downloadPdf": "Save as PDF",
+  "pdfSaved": "The report was saved to {path}.",
+  "@pdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "earnings": "Earnings",
+  "earningsSplit": "Cash {cash} · PayPal {paypal}",
+  "@earningsSplit": {
+    "placeholders": {
+      "cash": {
+        "type": "String"
+      },
+      "paypal": {
+        "type": "String"
+      }
+    }
+  },
+  "finishedRepairs": "Finished repairs",
+  "averageDuration": "Average duration: {days}",
+  "@averageDuration": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "averagePrice": "Average price of a repair",
+  "unpaidRepairs": "Finished, not paid yet",
+  "workByService": "Work by service",
+  "mostUsedParts": "Most used parts",
+  "amount": "Amount",
+  "noDataInPeriod": "No data in this period.",
+  "thisMonth": "This month",
+  "lastMonth": "Last month",
+  "daysAmount": "{days} days",
+  "@daysAmount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "repairCount": "{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}",
+  "@repairCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

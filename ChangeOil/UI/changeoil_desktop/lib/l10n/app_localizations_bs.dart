@@ -1210,4 +1210,76 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get businessReports => 'Poslovni izvještaji';
+
+  @override
+  String get backToRepairs => 'Nazad na popravke';
+
+  @override
+  String get downloadPdf => 'Spremi kao PDF';
+
+  @override
+  String pdfSaved(String path) {
+    return 'Izvještaj je spremljen: $path.';
+  }
+
+  @override
+  String get earnings => 'Zarada';
+
+  @override
+  String earningsSplit(String cash, String paypal) {
+    return 'Gotovina $cash · PayPal $paypal';
+  }
+
+  @override
+  String get finishedRepairs => 'Završene popravke';
+
+  @override
+  String averageDuration(String days) {
+    return 'Prosječno trajanje: $days';
+  }
+
+  @override
+  String get averagePrice => 'Prosječna cijena popravke';
+
+  @override
+  String get unpaidRepairs => 'Završeno, još nije plaćeno';
+
+  @override
+  String get workByService => 'Posao po uslugama';
+
+  @override
+  String get mostUsedParts => 'Najviše trošeni dijelovi';
+
+  @override
+  String get amount => 'Iznos';
+
+  @override
+  String get noDataInPeriod => 'Nema podataka u ovom periodu.';
+
+  @override
+  String get thisMonth => 'Ovaj mjesec';
+
+  @override
+  String get lastMonth => 'Prošli mjesec';
+
+  @override
+  String daysAmount(String days) {
+    return '$days dana';
+  }
+
+  @override
+  String repairCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count popravki',
+      few: '$count popravke',
+      one: '$count popravka',
+      zero: 'Nema popravki',
+    );
+    return '$_temp0';
+  }
 }

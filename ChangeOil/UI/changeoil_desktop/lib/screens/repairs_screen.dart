@@ -21,6 +21,7 @@ import '../widgets/paged_list_view.dart';
 import '../widgets/search_field.dart';
 import '../widgets/status_chip.dart';
 import 'repair_details_dialog.dart';
+import 'reports_screen.dart';
 
 /// The estimate of a repair, e.g. "3–4 dana", or "1 dan" when both estimates are the same.
 String estimateText(AppLocalizations l10n, Repair repair) {
@@ -210,14 +211,29 @@ class _RepairsScreenState extends State<RepairsScreen> with SingleTickerProvider
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-            child: TabBar(
-              controller: _tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: [
-                Tab(text: l10n.tabInProgress),
-                Tab(text: l10n.tabWaitingForParts),
-                Tab(text: l10n.tabFinished),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TabBar(
+                    controller: _tabController,
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    tabs: [
+                      Tab(text: l10n.tabInProgress),
+                      Tab(text: l10n.tabWaitingForParts),
+                      Tab(text: l10n.tabFinished),
+                    ],
+                  ),
+                ),
+                FilledButton.icon(
+                  // Opened like the screens of the side menu, so the navigation history does not grow.
+                  onPressed: () => Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(pageBuilder: (_, _, _) => const ReportsScreen(), transitionDuration: Duration.zero),
+                  ),
+                  icon: const Icon(Icons.bar_chart),
+                  label: Text(l10n.businessReports),
+                ),
               ],
             ),
           ),

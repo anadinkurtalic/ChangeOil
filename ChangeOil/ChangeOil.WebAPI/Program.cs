@@ -135,6 +135,7 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IActivityService, ActivityService>();
 builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddSingleton(PayPalSettings.FromConfiguration(configuration));
 builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
 
@@ -231,6 +232,9 @@ builder.Services.AddSwaggerGen(options =>
         { jwtSecurityScheme, Array.Empty<string>() }
     });
 });
+
+// PDF reports (QuestPDF): free Community license for individuals and small organisations.
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 
 var app = builder.Build();
 

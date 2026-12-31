@@ -16,6 +16,7 @@ import 'providers/dashboard_provider.dart';
 import 'providers/part_provider.dart';
 import 'providers/payment_provider.dart';
 import 'providers/repair_provider.dart';
+import 'providers/report_provider.dart';
 import 'providers/replacement_vehicle_provider.dart';
 import 'providers/review_provider.dart';
 import 'providers/vehicle_brand_provider.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ReviewProvider()),
         ChangeNotifierProvider(create: (_) => DashboardProvider()),
         ChangeNotifierProvider(create: (_) => ActivityProvider()),
+        ChangeNotifierProvider(create: (_) => ReportProvider()),
       ],
       child: const ChangeOilDesktopApp(),
     ),

@@ -477,4 +477,73 @@
   <data name="ActivityReplacementReservationCancelled" xml:space="preserve">
     <value>Rezervacija vozila {0} za popravku #{1} ({2}) je otkazana jer vozilo duže ostaje kod drugog klijenta.</value>
   </data>
+  <data name="InvalidReportPeriod" xml:space="preserve">
+    <value>Odaberite period od najviše godinu dana, s početkom prije kraja.</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Poslovni izvještaj</value>
+  </data>
+  <data name="ReportPeriod" xml:space="preserve">
+    <value>Period: {0} – {1}</value>
+  </data>
+  <data name="ReportGeneratedAt" xml:space="preserve">
+    <value>Izrađeno {0}</value>
+  </data>
+  <data name="ReportEarnings" xml:space="preserve">
+    <value>Zarada (primljene uplate)</value>
+  </data>
+  <data name="ReportCash" xml:space="preserve">
+    <value>Gotovina</value>
+  </data>
+  <data name="ReportPayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="ReportFinishedRepairs" xml:space="preserve">
+    <value>Završene popravke</value>
+  </data>
+  <data name="ReportLabour" xml:space="preserve">
+    <value>Rad</value>
+  </data>
+  <data name="ReportParts" xml:space="preserve">
+    <value>Dijelovi</value>
+  </data>
+  <data name="ReportTotal" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="ReportAveragePrice" xml:space="preserve">
+    <value>Prosječna cijena popravke</value>
+  </data>
+  <data name="ReportAverageDuration" xml:space="preserve">
+    <value>Prosječno trajanje</value>
+  </data>
+  <data name="ReportDays" xml:space="preserve">
+    <value>{0} dana</value>
+  </data>
+  <data name="ReportUnpaid" xml:space="preserve">
+    <value>Završeno, još nije plaćeno</value>
+  </data>
+  <data name="ReportByService" xml:space="preserve">
+    <value>Posao po uslugama</value>
+  </data>
+  <data name="ReportService" xml:space="preserve">
+    <value>Usluga</value>
+  </data>
+  <data name="ReportCount" xml:space="preserve">
+    <value>Popravke</value>
+  </data>
+  <data name="ReportRevenue" xml:space="preserve">
+    <value>Iznos</value>
+  </data>
+  <data name="ReportTopParts" xml:space="preserve">
+    <value>Najviše trošeni dijelovi</value>
+  </data>
+  <data name="ReportPart" xml:space="preserve">
+    <value>Dio</value>
+  </data>
+  <data name="ReportQuantity" xml:space="preserve">
+    <value>Količina</value>
+  </data>
+  <data name="ReportNoData" xml:space="preserve">
+    <value>Nema podataka u ovom periodu.</value>
+  </data>
 </root>

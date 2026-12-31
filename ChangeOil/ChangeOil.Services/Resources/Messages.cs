@@ -426,6 +426,75 @@ namespace ChangeOil.Services.Resources
         /// <summary>The reservation of {0} for repair #{1} ({2}) was cancelled because the vehicle stays longer with another client.</summary>
         public static string ActivityReplacementReservationCancelled(object vehicle, object repairId, object client) => Format(nameof(ActivityReplacementReservationCancelled), vehicle, repairId, client);
 
+        /// <summary>Select a period of at most one year, with the start before the end.</summary>
+        public static string InvalidReportPeriod => Get(nameof(InvalidReportPeriod));
+
+        /// <summary>Business report</summary>
+        public static string ReportTitle => Get(nameof(ReportTitle));
+
+        /// <summary>Period: {0} – {1}</summary>
+        public static string ReportPeriod(object from, object to) => Format(nameof(ReportPeriod), from, to);
+
+        /// <summary>Generated on {0}</summary>
+        public static string ReportGeneratedAt(object date) => Format(nameof(ReportGeneratedAt), date);
+
+        /// <summary>Earnings (payments received)</summary>
+        public static string ReportEarnings => Get(nameof(ReportEarnings));
+
+        /// <summary>Cash</summary>
+        public static string ReportCash => Get(nameof(ReportCash));
+
+        /// <summary>PayPal</summary>
+        public static string ReportPayPal => Get(nameof(ReportPayPal));
+
+        /// <summary>Finished repairs</summary>
+        public static string ReportFinishedRepairs => Get(nameof(ReportFinishedRepairs));
+
+        /// <summary>Labour</summary>
+        public static string ReportLabour => Get(nameof(ReportLabour));
+
+        /// <summary>Parts</summary>
+        public static string ReportParts => Get(nameof(ReportParts));
+
+        /// <summary>Total</summary>
+        public static string ReportTotal => Get(nameof(ReportTotal));
+
+        /// <summary>Average price of a repair</summary>
+        public static string ReportAveragePrice => Get(nameof(ReportAveragePrice));
+
+        /// <summary>Average duration</summary>
+        public static string ReportAverageDuration => Get(nameof(ReportAverageDuration));
+
+        /// <summary>{0} days</summary>
+        public static string ReportDays(object days) => Format(nameof(ReportDays), days);
+
+        /// <summary>Finished, not paid yet</summary>
+        public static string ReportUnpaid => Get(nameof(ReportUnpaid));
+
+        /// <summary>Work by service</summary>
+        public static string ReportByService => Get(nameof(ReportByService));
+
+        /// <summary>Service</summary>
+        public static string ReportService => Get(nameof(ReportService));
+
+        /// <summary>Repairs</summary>
+        public static string ReportCount => Get(nameof(ReportCount));
+
+        /// <summary>Amount</summary>
+        public static string ReportRevenue => Get(nameof(ReportRevenue));
+
+        /// <summary>Most used parts</summary>
+        public static string ReportTopParts => Get(nameof(ReportTopParts));
+
+        /// <summary>Part</summary>
+        public static string ReportPart => Get(nameof(ReportPart));
+
+        /// <summary>Quantity</summary>
+        public static string ReportQuantity => Get(nameof(ReportQuantity));
+
+        /// <summary>No data in this period.</summary>
+        public static string ReportNoData => Get(nameof(ReportNoData));
+
         /// <summary>Replacement vehicle '{0}' cannot be deleted because it has reservations.</summary>
         public static string ReplacementVehicleHasReservations(object plate) => Format(nameof(ReplacementVehicleHasReservations), plate);
 

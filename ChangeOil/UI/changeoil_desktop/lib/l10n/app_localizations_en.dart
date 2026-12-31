@@ -1213,4 +1213,75 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get businessReports => 'Business reports';
+
+  @override
+  String get backToRepairs => 'Back to repairs';
+
+  @override
+  String get downloadPdf => 'Save as PDF';
+
+  @override
+  String pdfSaved(String path) {
+    return 'The report was saved to $path.';
+  }
+
+  @override
+  String get earnings => 'Earnings';
+
+  @override
+  String earningsSplit(String cash, String paypal) {
+    return 'Cash $cash · PayPal $paypal';
+  }
+
+  @override
+  String get finishedRepairs => 'Finished repairs';
+
+  @override
+  String averageDuration(String days) {
+    return 'Average duration: $days';
+  }
+
+  @override
+  String get averagePrice => 'Average price of a repair';
+
+  @override
+  String get unpaidRepairs => 'Finished, not paid yet';
+
+  @override
+  String get workByService => 'Work by service';
+
+  @override
+  String get mostUsedParts => 'Most used parts';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get noDataInPeriod => 'No data in this period.';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get lastMonth => 'Last month';
+
+  @override
+  String daysAmount(String days) {
+    return '$days days';
+  }
+
+  @override
+  String repairCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repairs',
+      one: '1 repair',
+      zero: 'No repairs',
+    );
+    return '$_temp0';
+  }
 }

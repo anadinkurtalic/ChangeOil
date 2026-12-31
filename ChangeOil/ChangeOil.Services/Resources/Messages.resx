@@ -477,4 +477,73 @@
   <data name="ActivityReplacementReservationCancelled" xml:space="preserve">
     <value>The reservation of {0} for repair #{1} ({2}) was cancelled because the vehicle stays longer with another client.</value>
   </data>
+  <data name="InvalidReportPeriod" xml:space="preserve">
+    <value>Select a period of at most one year, with the start before the end.</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Business report</value>
+  </data>
+  <data name="ReportPeriod" xml:space="preserve">
+    <value>Period: {0} – {1}</value>
+  </data>
+  <data name="ReportGeneratedAt" xml:space="preserve">
+    <value>Generated on {0}</value>
+  </data>
+  <data name="ReportEarnings" xml:space="preserve">
+    <value>Earnings (payments received)</value>
+  </data>
+  <data name="ReportCash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="ReportPayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="ReportFinishedRepairs" xml:space="preserve">
+    <value>Finished repairs</value>
+  </data>
+  <data name="ReportLabour" xml:space="preserve">
+    <value>Labour</value>
+  </data>
+  <data name="ReportParts" xml:space="preserve">
+    <value>Parts</value>
+  </data>
+  <data name="ReportTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ReportAveragePrice" xml:space="preserve">
+    <value>Average price of a repair</value>
+  </data>
+  <data name="ReportAverageDuration" xml:space="preserve">
+    <value>Average duration</value>
+  </data>
+  <data name="ReportDays" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="ReportUnpaid" xml:space="preserve">
+    <value>Finished, not paid yet</value>
+  </data>
+  <data name="ReportByService" xml:space="preserve">
+    <value>Work by service</value>
+  </data>
+  <data name="ReportService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="ReportCount" xml:space="preserve">
+    <value>Repairs</value>
+  </data>
+  <data name="ReportRevenue" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="ReportTopParts" xml:space="preserve">
+    <value>Most used parts</value>
+  </data>
+  <data name="ReportPart" xml:space="preserve">
+    <value>Part</value>
+  </data>
+  <data name="ReportQuantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="ReportNoData" xml:space="preserve">
+    <value>No data in this period.</value>
+  </data>
 </root>
