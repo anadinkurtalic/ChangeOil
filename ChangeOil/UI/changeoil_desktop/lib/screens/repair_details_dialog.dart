@@ -381,6 +381,7 @@ class ReplacementVehicleReservationDialog extends StatefulWidget {
 
 class _ReplacementVehicleReservationDialogState extends State<ReplacementVehicleReservationDialog> {
   final _formKey = GlobalKey<FormState>();
+  final _periodKey = GlobalKey<FormFieldState<DateTimeRange>>();
   final _serverErrors = ServerFieldErrors();
   List<ReplacementVehicle>? _fleet;
   ReplacementVehicle? _vehicle;
@@ -420,8 +421,17 @@ class _ReplacementVehicleReservationDialogState extends State<ReplacementVehicle
     );
     if (picked == null) return;
     setState(() => _period = picked);
+    _clearAvailabilityErrors();
+  }
+
+  /// "Already reserved in the selected period" belongs to the vehicle and the period together,
+  /// so it disappears when either of them changes and the form can be saved again.
+  void _clearAvailabilityErrors() {
+    _serverErrors.clear('replacementVehicleId');
     _serverErrors.clear('dateFrom');
     _serverErrors.clear('dateTo');
+    setState(() => _generalError = null);
+    _periodKey.currentState?.validate();
   }
 
   String _vehicleLabel(AppLocalizations l10n, ReplacementVehicle v) {
@@ -467,12 +477,13 @@ class _ReplacementVehicleReservationDialogState extends State<ReplacementVehicle
                         .toList(),
                     onChanged: (value) {
                       _vehicle = value;
-                      _serverErrors.clear('replacementVehicleId');
+                      _clearAvailabilityErrors();
                     },
                     validator: (value) => value == null ? l10n.selectReplacementVehicle : _serverErrors.of('replacementVehicleId'),
                   ),
                   const SizedBox(height: 16),
                   FormField<DateTimeRange>(
+                    key: _periodKey,
                     validator: (_) => _serverErrors.of('dateFrom') ?? _serverErrors.of('dateTo'),
                     builder: (field) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

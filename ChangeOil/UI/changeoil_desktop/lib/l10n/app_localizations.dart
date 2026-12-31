@@ -1666,6 +1666,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @replacementVehicleListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement vehicles'**
+  String get replacementVehicleListTitle;
+
+  /// No description provided for @replacementVehicleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get replacementVehicleAdd;
+
+  /// No description provided for @replacementVehicleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vehicle'**
+  String get replacementVehicleEdit;
+
+  /// No description provided for @replacementVehicleAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} added to the fleet.'**
+  String replacementVehicleAdded(String vehicle);
+
+  /// No description provided for @replacementVehicleUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} updated.'**
+  String replacementVehicleUpdated(String vehicle);
+
+  /// No description provided for @replacementVehicleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} removed from the fleet.'**
+  String replacementVehicleDeleted(String vehicle);
+
+  /// No description provided for @replacementVehicleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {vehicle} from the fleet?'**
+  String replacementVehicleDeleteConfirm(String vehicle);
+
+  /// No description provided for @allVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allVehicles;
+
+  /// No description provided for @availableVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availableVehicles;
+
+  /// No description provided for @busyVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get busyVehicles;
+
+  /// No description provided for @available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get available;
+
+  /// No description provided for @busyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy until {date}'**
+  String busyUntil(String date);
+
+  /// No description provided for @photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photo;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get choosePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo can be at most 2 MB.'**
+  String get photoTooLarge;
+
+  /// No description provided for @vehicleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get vehicleBrand;
+
+  /// No description provided for @selectVehicleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a brand.'**
+  String get selectVehicleBrand;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get model;
+
+  /// No description provided for @modelExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Fabia'**
+  String get modelExample;
+
+  /// No description provided for @fuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get fuelType;
+
+  /// No description provided for @selectFuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a fuel type.'**
+  String get selectFuelType;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of manufacture'**
+  String get year;
+
+  /// No description provided for @validationYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from 1950 to {max}.'**
+  String validationYear(String max);
+
+  /// No description provided for @searchReplacementVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand, model or license plate'**
+  String get searchReplacementVehicles;
 }
 
 class _AppLocalizationsDelegate

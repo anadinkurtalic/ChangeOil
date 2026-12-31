@@ -929,4 +929,91 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get close => 'Zatvori';
+
+  @override
+  String get replacementVehicleListTitle => 'Zamjenska vozila';
+
+  @override
+  String get replacementVehicleAdd => 'Dodaj vozilo';
+
+  @override
+  String get replacementVehicleEdit => 'Uredi vozilo';
+
+  @override
+  String replacementVehicleAdded(String vehicle) {
+    return '$vehicle je dodano u vozni park.';
+  }
+
+  @override
+  String replacementVehicleUpdated(String vehicle) {
+    return '$vehicle je izmijenjeno.';
+  }
+
+  @override
+  String replacementVehicleDeleted(String vehicle) {
+    return '$vehicle je uklonjeno iz voznog parka.';
+  }
+
+  @override
+  String replacementVehicleDeleteConfirm(String vehicle) {
+    return 'Ukloniti $vehicle iz voznog parka?';
+  }
+
+  @override
+  String get allVehicles => 'Sva';
+
+  @override
+  String get availableVehicles => 'Dostupna';
+
+  @override
+  String get busyVehicles => 'Zauzeta';
+
+  @override
+  String get available => 'Slobodno';
+
+  @override
+  String busyUntil(String date) {
+    return 'Zauzeto do $date';
+  }
+
+  @override
+  String get photo => 'Slika';
+
+  @override
+  String get choosePhoto => 'Odaberi sliku';
+
+  @override
+  String get removePhoto => 'Ukloni sliku';
+
+  @override
+  String get photoTooLarge => 'Slika može imati najviše 2 MB.';
+
+  @override
+  String get vehicleBrand => 'Marka';
+
+  @override
+  String get selectVehicleBrand => 'Odaberite marku.';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get modelExample => 'npr. Fabia';
+
+  @override
+  String get fuelType => 'Gorivo';
+
+  @override
+  String get selectFuelType => 'Odaberite vrstu goriva.';
+
+  @override
+  String get year => 'Godina proizvodnje';
+
+  @override
+  String validationYear(String max) {
+    return 'Unesite godinu od 1950 do $max.';
+  }
+
+  @override
+  String get searchReplacementVehicles => 'Marka, model ili tablice';
 }

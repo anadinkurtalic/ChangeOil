@@ -934,4 +934,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get replacementVehicleListTitle => 'Replacement vehicles';
+
+  @override
+  String get replacementVehicleAdd => 'Add vehicle';
+
+  @override
+  String get replacementVehicleEdit => 'Edit vehicle';
+
+  @override
+  String replacementVehicleAdded(String vehicle) {
+    return '$vehicle added to the fleet.';
+  }
+
+  @override
+  String replacementVehicleUpdated(String vehicle) {
+    return '$vehicle updated.';
+  }
+
+  @override
+  String replacementVehicleDeleted(String vehicle) {
+    return '$vehicle removed from the fleet.';
+  }
+
+  @override
+  String replacementVehicleDeleteConfirm(String vehicle) {
+    return 'Remove $vehicle from the fleet?';
+  }
+
+  @override
+  String get allVehicles => 'All';
+
+  @override
+  String get availableVehicles => 'Available';
+
+  @override
+  String get busyVehicles => 'Busy';
+
+  @override
+  String get available => 'Available';
+
+  @override
+  String busyUntil(String date) {
+    return 'Busy until $date';
+  }
+
+  @override
+  String get photo => 'Photo';
+
+  @override
+  String get choosePhoto => 'Choose photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoTooLarge => 'The photo can be at most 2 MB.';
+
+  @override
+  String get vehicleBrand => 'Brand';
+
+  @override
+  String get selectVehicleBrand => 'Select a brand.';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get modelExample => 'e.g. Fabia';
+
+  @override
+  String get fuelType => 'Fuel';
+
+  @override
+  String get selectFuelType => 'Select a fuel type.';
+
+  @override
+  String get year => 'Year of manufacture';
+
+  @override
+  String validationYear(String max) {
+    return 'Enter a year from 1950 to $max.';
+  }
+
+  @override
+  String get searchReplacementVehicles => 'Brand, model or license plate';
 }

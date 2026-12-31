@@ -735,5 +735,72 @@
   "selectReplacementVehicle": "Select a replacement vehicle.",
   "period": "Period",
   "noReplacementVehicles": "The workshop has no replacement vehicles.",
-  "close": "Close"
+  "close": "Close",
+  "replacementVehicleListTitle": "Replacement vehicles",
+  "replacementVehicleAdd": "Add vehicle",
+  "replacementVehicleEdit": "Edit vehicle",
+  "replacementVehicleAdded": "{vehicle} added to the fleet.",
+  "@replacementVehicleAdded": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "replacementVehicleUpdated": "{vehicle} updated.",
+  "@replacementVehicleUpdated": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "replacementVehicleDeleted": "{vehicle} removed from the fleet.",
+  "@replacementVehicleDeleted": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "replacementVehicleDeleteConfirm": "Remove {vehicle} from the fleet?",
+  "@replacementVehicleDeleteConfirm": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "allVehicles": "All",
+  "availableVehicles": "Available",
+  "busyVehicles": "Busy",
+  "available": "Available",
+  "busyUntil": "Busy until {date}",
+  "@busyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "photo": "Photo",
+  "choosePhoto": "Choose photo",
+  "removePhoto": "Remove photo",
+  "photoTooLarge": "The photo can be at most 2 MB.",
+  "vehicleBrand": "Brand",
+  "selectVehicleBrand": "Select a brand.",
+  "model": "Model",
+  "modelExample": "e.g. Fabia",
+  "fuelType": "Fuel",
+  "selectFuelType": "Select a fuel type.",
+  "year": "Year of manufacture",
+  "validationYear": "Enter a year from 1950 to {max}.",
+  "@validationYear": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "searchReplacementVehicles": "Brand, model or license plate"
 }

@@ -17,6 +17,7 @@ dependencies:
   http: ^1.6.0
   json_annotation: ^4.11.0
   jwt_decoder: ^2.0.1
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:
