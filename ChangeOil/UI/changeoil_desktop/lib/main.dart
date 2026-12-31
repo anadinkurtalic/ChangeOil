@@ -10,6 +10,7 @@ import 'providers/locale_provider.dart';
 import 'providers/service_category_provider.dart';
 import 'providers/tag_provider.dart';
 import 'providers/appointment_provider.dart';
+import 'providers/client_provider.dart';
 import 'providers/part_provider.dart';
 import 'providers/payment_provider.dart';
 import 'providers/repair_provider.dart';
@@ -44,6 +45,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => PaymentProvider()),
         ChangeNotifierProvider(create: (_) => PartProvider()),
         ChangeNotifierProvider(create: (_) => ReplacementVehicleProvider()),
+        ChangeNotifierProvider(create: (_) => ClientProvider()),
       ],
       child: const ChangeOilDesktopApp(),
     ),

@@ -1016,4 +1016,47 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get searchReplacementVehicles => 'Marka, model ili tablice';
+
+  @override
+  String get clientListTitle => 'Klijenti';
+
+  @override
+  String get searchClients => 'Ime, email, telefon ili tablice';
+
+  @override
+  String get contact => 'Kontakt';
+
+  @override
+  String get vehicles => 'Vozila';
+
+  @override
+  String get repairs => 'Popravke';
+
+  @override
+  String get firstVisit => 'Klijent od';
+
+  @override
+  String get lastVisit => 'Zadnja posjeta';
+
+  @override
+  String get totalPaid => 'Plaćeno';
+
+  @override
+  String get repairHistory => 'Historija popravki';
+
+  @override
+  String clientHistoryTitle(String name) {
+    return '$name – historija popravki';
+  }
+
+  @override
+  String get noRepairsForVehicle => 'Još nema popravki u ovom servisu.';
+
+  @override
+  String get noVehicles => 'Klijent nema vozila.';
+
+  @override
+  String partsUsed(String parts) {
+    return 'Dijelovi: $parts';
+  }
 }

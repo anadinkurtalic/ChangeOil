@@ -802,5 +802,32 @@
       }
     }
   },
-  "searchReplacementVehicles": "Brand, model or license plate"
+  "searchReplacementVehicles": "Brand, model or license plate",
+  "clientListTitle": "Clients",
+  "searchClients": "Name, email, phone or license plate",
+  "contact": "Contact",
+  "vehicles": "Vehicles",
+  "repairs": "Repairs",
+  "firstVisit": "Client since",
+  "lastVisit": "Last visit",
+  "totalPaid": "Paid",
+  "repairHistory": "Repair history",
+  "clientHistoryTitle": "{name} – repair history",
+  "@clientHistoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noRepairsForVehicle": "No repairs in this workshop yet.",
+  "noVehicles": "The client has no vehicles.",
+  "partsUsed": "Parts: {parts}",
+  "@partsUsed": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  }
 }

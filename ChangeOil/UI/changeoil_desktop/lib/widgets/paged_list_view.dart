@@ -36,9 +36,9 @@ class PagedListView<T> extends StatefulWidget {
     required this.fetch,
     required this.columns,
     required this.filters,
-    required this.addLabel,
-    required this.onAdd,
-    required this.onEdit,
+    this.addLabel,
+    this.onAdd,
+    this.onEdit,
     this.onDelete,
     this.deleteConfirmMessage,
     this.canEdit,
@@ -50,13 +50,13 @@ class PagedListView<T> extends StatefulWidget {
   final Future<SearchResult<T>> Function(Map<String, dynamic> paging) fetch;
   final List<ListColumn<T>> columns;
   final Widget filters;
-  final String addLabel;
+  final String? addLabel;
 
   /// Opens the add form; returns true when a record was saved so the list is reloaded.
-  final Future<bool> Function() onAdd;
+  final Future<bool> Function()? onAdd;
 
   /// Opens the edit form; returns true when the record was saved so the list is reloaded.
-  final Future<bool> Function(T item) onEdit;
+  final Future<bool> Function(T item)? onEdit;
 
   /// Deletes the record and returns the success message to show; without it there is no delete button
   /// (e.g. workshops are deactivated instead of deleted).
@@ -157,7 +157,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   }
 
   Future<void> _add() async {
-    if (await widget.onAdd()) {
+    if (await widget.onAdd!()) {
       await reload();
     }
   }
@@ -169,7 +169,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   }
 
   Future<void> _edit(T item) async {
-    if (await widget.onEdit(item)) {
+    if (await widget.onEdit!(item)) {
       await reload();
     }
   }
@@ -211,12 +211,14 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
           Row(
             children: [
               Expanded(child: widget.filters),
-              const SizedBox(width: 16),
-              FilledButton.icon(
-                onPressed: _add,
-                icon: const Icon(Icons.add),
-                label: Text(widget.addLabel),
-              ),
+              if (widget.onAdd != null) ...[
+                const SizedBox(width: 16),
+                FilledButton.icon(
+                  onPressed: _add,
+                  icon: const Icon(Icons.add),
+                  label: Text(widget.addLabel ?? ''),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 16),
@@ -301,7 +303,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                           onPressed: () => _runAction(action),
                         ),
                       ),
-                      if (widget.canEdit?.call(item) ?? true)
+                      if (widget.onEdit != null && (widget.canEdit?.call(item) ?? true))
                         IconButton(
                           tooltip: l10n.edit,
                           icon: const Icon(Icons.edit_outlined),

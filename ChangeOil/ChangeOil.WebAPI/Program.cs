@@ -130,6 +130,7 @@ builder.Services.AddScoped<IReplacementVehicleService, ReplacementVehicleService
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IActivityService, ActivityService>();
+builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddSingleton(PayPalSettings.FromConfiguration(configuration));
 builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
 

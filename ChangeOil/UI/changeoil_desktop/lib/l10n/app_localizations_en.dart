@@ -1021,4 +1021,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchReplacementVehicles => 'Brand, model or license plate';
+
+  @override
+  String get clientListTitle => 'Clients';
+
+  @override
+  String get searchClients => 'Name, email, phone or license plate';
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get vehicles => 'Vehicles';
+
+  @override
+  String get repairs => 'Repairs';
+
+  @override
+  String get firstVisit => 'Client since';
+
+  @override
+  String get lastVisit => 'Last visit';
+
+  @override
+  String get totalPaid => 'Paid';
+
+  @override
+  String get repairHistory => 'Repair history';
+
+  @override
+  String clientHistoryTitle(String name) {
+    return '$name – repair history';
+  }
+
+  @override
+  String get noRepairsForVehicle => 'No repairs in this workshop yet.';
+
+  @override
+  String get noVehicles => 'The client has no vehicles.';
+
+  @override
+  String partsUsed(String parts) {
+    return 'Parts: $parts';
+  }
 }

@@ -286,5 +286,18 @@
   "selectFuelType": "Odaberite vrstu goriva.",
   "year": "Godina proizvodnje",
   "validationYear": "Unesite godinu od 1950 do {max}.",
-  "searchReplacementVehicles": "Marka, model ili tablice"
+  "searchReplacementVehicles": "Marka, model ili tablice",
+  "clientListTitle": "Klijenti",
+  "searchClients": "Ime, email, telefon ili tablice",
+  "contact": "Kontakt",
+  "vehicles": "Vozila",
+  "repairs": "Popravke",
+  "firstVisit": "Klijent od",
+  "lastVisit": "Zadnja posjeta",
+  "totalPaid": "Plaćeno",
+  "repairHistory": "Historija popravki",
+  "clientHistoryTitle": "{name} – historija popravki",
+  "noRepairsForVehicle": "Još nema popravki u ovom servisu.",
+  "noVehicles": "Klijent nema vozila.",
+  "partsUsed": "Dijelovi: {parts}"
 }

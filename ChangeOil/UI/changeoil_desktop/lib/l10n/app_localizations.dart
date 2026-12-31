@@ -1816,6 +1816,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brand, model or license plate'**
   String get searchReplacementVehicles;
+
+  /// No description provided for @clientListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get clientListTitle;
+
+  /// No description provided for @searchClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email, phone or license plate'**
+  String get searchClients;
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get vehicles;
+
+  /// No description provided for @repairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get repairs;
+
+  /// No description provided for @firstVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Client since'**
+  String get firstVisit;
+
+  /// No description provided for @lastVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit'**
+  String get lastVisit;
+
+  /// No description provided for @totalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get totalPaid;
+
+  /// No description provided for @repairHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair history'**
+  String get repairHistory;
+
+  /// No description provided for @clientHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} – repair history'**
+  String clientHistoryTitle(String name);
+
+  /// No description provided for @noRepairsForVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'No repairs in this workshop yet.'**
+  String get noRepairsForVehicle;
+
+  /// No description provided for @noVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'The client has no vehicles.'**
+  String get noVehicles;
+
+  /// No description provided for @partsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts: {parts}'**
+  String partsUsed(String parts);
 }
 
 class _AppLocalizationsDelegate
