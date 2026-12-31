@@ -844,5 +844,31 @@
         "type": "int"
       }
     }
-  }
+  },
+  "earningsThisMonth": "Earnings this month",
+  "appointmentsThisMonth": "Appointments this month",
+  "vehiclesInWorkshop": "Vehicles in the workshop",
+  "newClientsThisMonth": "New clients this month",
+  "changeVsLastMonth": "{change} vs. the same days last month",
+  "@changeVsLastMonth": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "noComparison": "Nothing to compare with last month",
+  "inWorkshopNow": "In progress or waiting for parts",
+  "weeklyChartTitle": "Appointments per day",
+  "thisWeek": "This week",
+  "lastWeek": "Last week",
+  "recentActivities": "Recent activities",
+  "noActivities": "No activities yet.",
+  "refresh": "Refresh",
+  "mondayShort": "Mon",
+  "tuesdayShort": "Tue",
+  "wednesdayShort": "Wed",
+  "thursdayShort": "Thu",
+  "fridayShort": "Fri",
+  "saturdayShort": "Sat"
 }

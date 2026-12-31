@@ -93,7 +93,9 @@ TypeAdapterConfig<Payment, PaymentResponse>.NewConfig()
     .Map(dest => dest.ClientName, src => src.Repair.Appointment.Client != null ? src.Repair.Appointment.Client.FirstName + " " + src.Repair.Appointment.Client.LastName : src.Repair.Appointment.WalkInCustomerName ?? string.Empty)
     .Map(dest => dest.VehicleName, src => src.Repair.Appointment.Vehicle != null ? src.Repair.Appointment.Vehicle.VehicleBrand.Name + " " + src.Repair.Appointment.Vehicle.Model : src.Repair.Appointment.WalkInVehicleDescription ?? string.Empty);
 TypeAdapterConfig<Activity, ActivityResponse>.NewConfig()
-    .Map(dest => dest.Description, src => ActivityText.Describe(src));
+    .Map(dest => dest.Description, src => ActivityText.Describe(src))
+    // Stored in UTC; marked as such so the apps show it in local time.
+    .Map(dest => dest.CreatedAt, src => DateTime.SpecifyKind(src.CreatedAt, DateTimeKind.Utc));
 TypeAdapterConfig<ReplacementVehicle, ReplacementVehicleResponse>.NewConfig()
     .Map(dest => dest.FuelTypeName, src => LocalizedText.Pick(src.FuelType.NameEn, src.FuelType.NameBs))
     .Map(dest => dest.IsAvailable, src => ReplacementAvailability.IsAvailableToday(src.Reservations))
@@ -131,6 +133,7 @@ builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IActivityService, ActivityService>();
 builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddSingleton(PayPalSettings.FromConfiguration(configuration));
 builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
 

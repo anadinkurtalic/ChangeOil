@@ -1942,6 +1942,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}'**
   String reviewCount(int count);
+
+  /// No description provided for @earningsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings this month'**
+  String get earningsThisMonth;
+
+  /// No description provided for @appointmentsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments this month'**
+  String get appointmentsThisMonth;
+
+  /// No description provided for @vehiclesInWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles in the workshop'**
+  String get vehiclesInWorkshop;
+
+  /// No description provided for @newClientsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'New clients this month'**
+  String get newClientsThisMonth;
+
+  /// No description provided for @changeVsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} vs. the same days last month'**
+  String changeVsLastMonth(String change);
+
+  /// No description provided for @noComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to compare with last month'**
+  String get noComparison;
+
+  /// No description provided for @inWorkshopNow.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress or waiting for parts'**
+  String get inWorkshopNow;
+
+  /// No description provided for @weeklyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments per day'**
+  String get weeklyChartTitle;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @lastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get lastWeek;
+
+  /// No description provided for @recentActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activities'**
+  String get recentActivities;
+
+  /// No description provided for @noActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities yet.'**
+  String get noActivities;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @mondayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get mondayShort;
+
+  /// No description provided for @tuesdayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get tuesdayShort;
+
+  /// No description provided for @wednesdayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get wednesdayShort;
+
+  /// No description provided for @thursdayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get thursdayShort;
+
+  /// No description provided for @fridayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get fridayShort;
+
+  /// No description provided for @saturdayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get saturdayShort;
 }
 
 class _AppLocalizationsDelegate

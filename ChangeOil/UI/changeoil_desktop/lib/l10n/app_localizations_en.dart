@@ -1097,4 +1097,63 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get earningsThisMonth => 'Earnings this month';
+
+  @override
+  String get appointmentsThisMonth => 'Appointments this month';
+
+  @override
+  String get vehiclesInWorkshop => 'Vehicles in the workshop';
+
+  @override
+  String get newClientsThisMonth => 'New clients this month';
+
+  @override
+  String changeVsLastMonth(String change) {
+    return '$change vs. the same days last month';
+  }
+
+  @override
+  String get noComparison => 'Nothing to compare with last month';
+
+  @override
+  String get inWorkshopNow => 'In progress or waiting for parts';
+
+  @override
+  String get weeklyChartTitle => 'Appointments per day';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get lastWeek => 'Last week';
+
+  @override
+  String get recentActivities => 'Recent activities';
+
+  @override
+  String get noActivities => 'No activities yet.';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get mondayShort => 'Mon';
+
+  @override
+  String get tuesdayShort => 'Tue';
+
+  @override
+  String get wednesdayShort => 'Wed';
+
+  @override
+  String get thursdayShort => 'Thu';
+
+  @override
+  String get fridayShort => 'Fri';
+
+  @override
+  String get saturdayShort => 'Sat';
 }

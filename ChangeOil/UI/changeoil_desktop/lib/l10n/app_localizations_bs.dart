@@ -1093,4 +1093,63 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get earningsThisMonth => 'Zarada ovog mjeseca';
+
+  @override
+  String get appointmentsThisMonth => 'Termini ovog mjeseca';
+
+  @override
+  String get vehiclesInWorkshop => 'Vozila na popravci';
+
+  @override
+  String get newClientsThisMonth => 'Novi klijenti ovog mjeseca';
+
+  @override
+  String changeVsLastMonth(String change) {
+    return '$change u odnosu na iste dane prošlog mjeseca';
+  }
+
+  @override
+  String get noComparison => 'Nema poređenja s prošlim mjesecom';
+
+  @override
+  String get inWorkshopNow => 'U toku ili čekaju dijelove';
+
+  @override
+  String get weeklyChartTitle => 'Termini po danima';
+
+  @override
+  String get thisWeek => 'Ova sedmica';
+
+  @override
+  String get lastWeek => 'Prošla sedmica';
+
+  @override
+  String get recentActivities => 'Zadnje aktivnosti';
+
+  @override
+  String get noActivities => 'Još nema aktivnosti.';
+
+  @override
+  String get refresh => 'Osvježi';
+
+  @override
+  String get mondayShort => 'Pon';
+
+  @override
+  String get tuesdayShort => 'Uto';
+
+  @override
+  String get wednesdayShort => 'Sri';
+
+  @override
+  String get thursdayShort => 'Čet';
+
+  @override
+  String get fridayShort => 'Pet';
+
+  @override
+  String get saturdayShort => 'Sub';
 }
