@@ -870,5 +870,56 @@
   "wednesdayShort": "Wed",
   "thursdayShort": "Thu",
   "fridayShort": "Fri",
-  "saturdayShort": "Sat"
+  "saturdayShort": "Sat",
+  "extendReservation": "Extend",
+  "extendReservationHelp": "New return date",
+  "extendConflictTitle": "Other reservations will be cancelled",
+  "extendConflictMessage": "The vehicle is promised to other clients in this period. If you extend, these reservations are cancelled:",
+  "extendAndCancel": "Extend and cancel",
+  "reservationExtended": "{vehicle} is now reserved until {date}.",
+  "@reservationExtended": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelledReservationsTitle": "Cancelled reservations",
+  "cancelledReservationsMessage": "Assign these clients another replacement vehicle in the details of their repair:",
+  "markReturned": "Vehicle returned",
+  "markReturnedConfirm": "Confirm that the client returned {vehicle} today? The vehicle is free again from today.",
+  "@markReturnedConfirm": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleReturned": "{vehicle} was returned and is free again.",
+  "@vehicleReturned": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "returnedOn": "returned on {date}",
+  "@returnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "estimateDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@estimateDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

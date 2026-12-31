@@ -27,7 +27,19 @@ namespace ChangeOil.Services
         /// </summary>
         Task<RepairResponse> ReserveReplacementVehicleAsync(int id, ReplacementVehicleReservationRequest request);
 
-        /// <summary>Cancels the reservation (a client only before the pick-up day).</summary>
+        /// <summary>Cancels a reservation that has not started yet (a started one is returned instead).</summary>
         Task<RepairResponse> CancelReplacementVehicleAsync(int id);
+
+        /// <summary>Reservations of other clients that extending the reservation until <paramref name="dateTo"/> would cancel.</summary>
+        Task<List<ReservationConflictResponse>> GetExtensionConflictsAsync(int id, DateOnly dateTo);
+
+        /// <summary>
+        /// Moves the return day of the replacement vehicle later. A later reservation of another client that has not started yet
+        /// gives way: it is cancelled and recorded as an activity, so the workshop assigns that client another vehicle.
+        /// </summary>
+        Task<ReplacementVehicleExtensionResponse> ExtendReplacementVehicleAsync(int id, ReplacementVehicleExtensionRequest request);
+
+        /// <summary>The workshop confirms that the client brought the vehicle back today; it is free again from today.</summary>
+        Task<RepairResponse> ReturnReplacementVehicleAsync(int id);
     }
 }

@@ -326,5 +326,18 @@
   "wednesdayShort": "Sri",
   "thursdayShort": "Čet",
   "fridayShort": "Pet",
-  "saturdayShort": "Sub"
+  "saturdayShort": "Sub",
+  "extendReservation": "Produži",
+  "extendReservationHelp": "Novi datum vraćanja",
+  "extendConflictTitle": "Druge rezervacije će biti otkazane",
+  "extendConflictMessage": "Vozilo je u ovom periodu obećano drugim klijentima. Ako produžite, ove rezervacije se otkazuju:",
+  "extendAndCancel": "Produži i otkaži",
+  "reservationExtended": "{vehicle} je sada rezervisano do {date}.",
+  "cancelledReservationsTitle": "Otkazane rezervacije",
+  "cancelledReservationsMessage": "Dodijelite ovim klijentima drugo zamjensko vozilo u detaljima njihove popravke:",
+  "markReturned": "Vozilo vraćeno",
+  "markReturnedConfirm": "Potvrditi da je klijent danas vratio {vehicle}? Vozilo je ponovo slobodno od danas.",
+  "vehicleReturned": "{vehicle} je vraćeno i ponovo je slobodno.",
+  "returnedOn": "vraćeno {date}",
+  "estimateDays": "{days, plural, one{{days} dan} few{{days} dana} other{{days} dana}}"
 }

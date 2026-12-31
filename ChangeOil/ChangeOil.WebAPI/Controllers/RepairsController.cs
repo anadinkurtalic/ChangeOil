@@ -80,6 +80,29 @@ public class RepairsController
         return Ok(await _service.CancelReplacementVehicleAsync(id));
     }
 
+    /// <summary>Reservations of other clients that an extension until <paramref name="dateTo"/> would cancel.</summary>
+    [HttpGet("{id}/ReplacementVehicle/Conflicts")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<List<ReservationConflictResponse>>> GetExtensionConflicts(int id, [FromQuery] DateOnly dateTo)
+    {
+        return Ok(await _service.GetExtensionConflictsAsync(id, dateTo));
+    }
+
+    [HttpPut("{id}/ReplacementVehicle/Extend")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<ReplacementVehicleExtensionResponse>> ExtendReplacementVehicle(int id, [FromBody] ReplacementVehicleExtensionRequest request)
+    {
+        return Ok(await _service.ExtendReplacementVehicleAsync(id, request));
+    }
+
+    /// <summary>The workshop confirms that the client brought the replacement vehicle back today.</summary>
+    [HttpPut("{id}/ReplacementVehicle/Return")]
+    [Authorization(RoleNames.Workshop)]
+    public async Task<ActionResult<RepairResponse>> ReturnReplacementVehicle(int id)
+    {
+        return Ok(await _service.ReturnReplacementVehicleAsync(id));
+    }
+
     [HttpDelete("{id}/Parts/{repairPartId}")]
     [Authorization(RoleNames.Workshop)]
     public async Task<ActionResult<RepairResponse>> RemovePart(int id, int repairPartId)

@@ -405,6 +405,27 @@ namespace ChangeOil.Services.Resources
         /// <summary>A reservation that has already started cannot be cancelled. Contact the workshop.</summary>
         public static string StartedReservationCannotBeCancelled => Get(nameof(StartedReservationCannotBeCancelled));
 
+        /// <summary>The replacement vehicle has already been returned.</summary>
+        public static string ReservationAlreadyReturned => Get(nameof(ReservationAlreadyReturned));
+
+        /// <summary>The client already has the vehicle; mark it as returned instead of cancelling the reservation.</summary>
+        public static string ReservationStartedUseReturn => Get(nameof(ReservationStartedUseReturn));
+
+        /// <summary>The reservation has not started yet; cancel it instead.</summary>
+        public static string ReservationNotStarted => Get(nameof(ReservationNotStarted));
+
+        /// <summary>The new return date must be later than {0}.</summary>
+        public static string ExtensionMustBeLater(object date) => Format(nameof(ExtensionMustBeLater), date);
+
+        /// <summary>A replacement vehicle can be lent for at most 60 days in total.</summary>
+        public static string ReservationExtensionTooLong => Get(nameof(ReservationExtensionTooLong));
+
+        /// <summary>Another client already has this vehicle in the selected period, so the reservation cannot be extended.</summary>
+        public static string ReplacementVehicleWithAnotherClient => Get(nameof(ReplacementVehicleWithAnotherClient));
+
+        /// <summary>The reservation of {0} for repair #{1} ({2}) was cancelled because the vehicle stays longer with another client.</summary>
+        public static string ActivityReplacementReservationCancelled(object vehicle, object repairId, object client) => Format(nameof(ActivityReplacementReservationCancelled), vehicle, repairId, client);
+
         /// <summary>Replacement vehicle '{0}' cannot be deleted because it has reservations.</summary>
         public static string ReplacementVehicleHasReservations(object plate) => Format(nameof(ReplacementVehicleHasReservations), plate);
 

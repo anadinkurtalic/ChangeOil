@@ -14,13 +14,14 @@ namespace ChangeOil.Services
         public static DateOnly FirstFreeDay(IEnumerable<ReplacementVehicleReservation> reservations)
         {
             var day = Today;
-            foreach (var reservation in reservations.Where(r => r.DateTo >= day).OrderBy(r => r.DateFrom))
+            // A vehicle returned on the day it was taken never took a whole day.
+            foreach (var reservation in reservations.Where(r => r.LastDay >= day && r.LastDay >= r.DateFrom).OrderBy(r => r.DateFrom))
             {
                 if (reservation.DateFrom > day)
                 {
                     break;
                 }
-                day = reservation.DateTo.AddDays(1);
+                day = reservation.LastDay.AddDays(1);
             }
             return day;
         }

@@ -11,6 +11,7 @@ class Activity {
   static const String appointmentCancelled = 'AppointmentCancelled';
   static const String repairFinished = 'RepairFinished';
   static const String paymentReceived = 'PaymentReceived';
+  static const String replacementReservationCancelled = 'ReplacementReservationCancelled';
 
   final int? id;
   final String? type;

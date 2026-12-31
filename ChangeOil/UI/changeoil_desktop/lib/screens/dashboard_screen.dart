@@ -325,6 +325,8 @@ class _ActivityList extends StatelessWidget {
         return (Icons.task_alt, AppColors.success);
       case Activity.paymentReceived:
         return (Icons.payments_outlined, AppColors.success);
+      case Activity.replacementReservationCancelled:
+        return (Icons.car_rental, AppColors.danger);
       default:
         return (Icons.star_outline, AppColors.warning);
     }

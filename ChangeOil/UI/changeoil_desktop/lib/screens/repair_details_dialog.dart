@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/part.dart';
 import '../models/repair.dart';
+import '../models/reservation_conflict.dart';
 import '../models/replacement_vehicle.dart';
 import '../providers/part_provider.dart';
 import '../providers/repair_provider.dart';
@@ -15,6 +16,7 @@ import '../utils/messages.dart';
 import '../utils/server_field_errors.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/form_dialog.dart';
+import 'repairs_screen.dart';
 
 /// Shows a repair with its used parts and replacement vehicle; returns true when something was changed,
 /// so the list of repairs is loaded again.
@@ -37,6 +39,8 @@ class RepairDetailsDialog extends StatefulWidget {
 }
 
 class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
+  static const double _contentWidth = 780;
+
   final _quantity = TextEditingController(text: '1');
   late final RepairProvider _provider;
   late Repair _repair;
@@ -157,6 +161,85 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
     await _run(() => _provider.cancelReplacementVehicle(_repair.id!), (_) => l10n.reservationCancelled(vehicle));
   }
 
+  Future<void> _markReturned(AppLocalizations l10n) async {
+    final vehicle = _repair.replacementVehicleName ?? '';
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l10n.markReturned,
+      message: l10n.markReturnedConfirm(vehicle),
+      confirmLabel: l10n.markReturned,
+      cancelLabel: l10n.back,
+    );
+    if (!confirmed) return;
+
+    await _run(() => _provider.returnReplacementVehicle(_repair.id!), (_) => l10n.vehicleReturned(vehicle));
+  }
+
+  /// A later return date; when the vehicle is promised to other clients in that time, their reservations give way
+  /// after a confirmation.
+  Future<void> _extend(AppLocalizations l10n) async {
+    final from = _repair.replacementDateFrom!;
+    final currentEnd = _repair.replacementDateTo!;
+    final dateTo = await showDatePicker(
+      context: context,
+      helpText: l10n.extendReservationHelp,
+      firstDate: currentEnd.add(const Duration(days: 1)),
+      initialDate: currentEnd.add(const Duration(days: 1)),
+      lastDate: from.add(const Duration(days: 59)),
+    );
+    if (dateTo == null || !mounted) return;
+
+    setState(() => _isBusy = true);
+    try {
+      final conflicts = await _provider.extensionConflicts(_repair.id!, dateTo);
+      if (!mounted) return;
+      if (conflicts.isNotEmpty) {
+        final confirmed = await showConfirmDialog(
+          context,
+          title: l10n.extendConflictTitle,
+          message: '${l10n.extendConflictMessage}\n\n${conflicts.map(_conflictLine).join('\n')}',
+          confirmLabel: l10n.extendAndCancel,
+          cancelLabel: l10n.back,
+          isDestructive: true,
+        );
+        if (!confirmed || !mounted) return;
+      }
+
+      final extension = await _provider.extendReplacementVehicle(_repair.id!, dateTo);
+      if (!mounted) return;
+      final repair = extension.repair!;
+      setState(() {
+        _repair = repair;
+        _changed = true;
+      });
+      showSuccessMessage(
+        context,
+        l10n.reservationExtended(repair.replacementVehicleName ?? '', Formatters.date.format(repair.replacementDateTo!)),
+      );
+
+      final cancelled = extension.cancelledReservations ?? [];
+      if (cancelled.isNotEmpty) {
+        await showDialog<void>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(l10n.cancelledReservationsTitle),
+            content: Text('${l10n.cancelledReservationsMessage}\n\n${cancelled.map(_conflictLine).join('\n')}'),
+            actions: [FilledButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close))],
+          ),
+        );
+      }
+    } on ApiClientException catch (e) {
+      if (mounted) showErrorMessage(context, e.message);
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  /// E.g. "#18 · Amra Softić · 04.01.2027. – 06.01.2027.".
+  static String _conflictLine(ReservationConflict c) {
+    return '#${c.repairId} · ${c.clientName} · ${Formatters.date.format(c.dateFrom!)} – ${Formatters.date.format(c.dateTo!)}';
+  }
+
   Widget _section(String title) {
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
@@ -197,8 +280,11 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
       return Text(l10n.noUsedParts, style: const TextStyle(color: AppColors.textSecondary));
     }
 
-    return DataTable(
+    // Narrower spacing than the main tables, so the parts fit the dialog; a very narrow window scrolls sideways.
+    final table = DataTable(
       headingRowHeight: 40,
+      columnSpacing: 20,
+      horizontalMargin: 12,
       columns: [
         DataColumn(label: Text(l10n.part)),
         DataColumn(label: Text(l10n.partNumber)),
@@ -231,6 +317,11 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
             ]),
           )
           .toList(),
+    );
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: ConstrainedBox(constraints: const BoxConstraints(minWidth: _contentWidth), child: table),
     );
   }
 
@@ -287,6 +378,8 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
 
   Widget _replacementSection(AppLocalizations l10n) {
     if (_repair.replacementVehicleId != null) {
+      final returnedOn = _repair.replacementReturnedOn;
+      final hasStarted = !_repair.replacementDateFrom!.isAfter(DateUtils.dateOnly(DateTime.now()));
       return Row(
         children: [
           const Icon(Icons.car_rental, color: AppColors.primary),
@@ -294,14 +387,30 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
           Expanded(
             child: Text(
               '${_repair.replacementVehicleName} · ${_repair.replacementVehicleLicensePlate} · '
-              '${Formatters.date.format(_repair.replacementDateFrom!)} – ${Formatters.date.format(_repair.replacementDateTo!)}',
+              '${Formatters.date.format(_repair.replacementDateFrom!)} – ${Formatters.date.format(_repair.replacementDateTo!)}'
+              '${returnedOn == null ? '' : ' · ${l10n.returnedOn(Formatters.date.format(returnedOn))}'}',
             ),
           ),
-          TextButton.icon(
-            onPressed: _isBusy ? null : () => _cancelReservation(l10n),
-            icon: const Icon(Icons.close, color: AppColors.danger),
-            label: Text(l10n.cancelReservation, style: const TextStyle(color: AppColors.danger)),
-          ),
+          // Before pick-up the reservation can be cancelled; once the client has the vehicle it is extended or returned.
+          if (returnedOn == null && !hasStarted)
+            TextButton.icon(
+              onPressed: _isBusy ? null : () => _cancelReservation(l10n),
+              icon: const Icon(Icons.close, color: AppColors.danger),
+              label: Text(l10n.cancelReservation, style: const TextStyle(color: AppColors.danger)),
+            ),
+          if (returnedOn == null && hasStarted) ...[
+            if (_isOpen)
+              TextButton.icon(
+                onPressed: _isBusy ? null : () => _extend(l10n),
+                icon: const Icon(Icons.update),
+                label: Text(l10n.extendReservation),
+              ),
+            OutlinedButton.icon(
+              onPressed: _isBusy ? null : () => _markReturned(l10n),
+              icon: const Icon(Icons.assignment_return_outlined, color: AppColors.success),
+              label: Text(l10n.markReturned),
+            ),
+          ],
         ],
       );
     }
@@ -333,7 +442,7 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
       title: Text(l10n.repairDetailsTitle('${repair.id}')),
       scrollable: true,
       content: SizedBox(
-        width: 780,
+        width: _contentWidth,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -341,7 +450,7 @@ class _RepairDetailsDialogState extends State<RepairDetailsDialog> {
             _info(l10n.client, [repair.clientName, repair.clientPhone].whereType<String>().join(' · ')),
             _info(l10n.service, repair.serviceName ?? ''),
             _info(l10n.problemDescription, repair.problemDescription ?? ''),
-            _info(l10n.estimate, l10n.estimateRange('${repair.estimatedDaysMin}', '${repair.estimatedDaysMax}')),
+            _info(l10n.estimate, estimateText(l10n, repair)),
             _info(l10n.status, status),
             _info(l10n.started, Formatters.dateTime.format(repair.startedAt!)),
             if (repair.finishedAt != null) _info(l10n.finishedOn, Formatters.dateTime.format(repair.finishedAt!)),

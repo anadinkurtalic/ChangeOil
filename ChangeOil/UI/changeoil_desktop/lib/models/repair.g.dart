@@ -42,6 +42,9 @@ Repair _$RepairFromJson(Map<String, dynamic> json) => Repair(
   replacementDateTo: json['replacementDateTo'] == null
       ? null
       : DateTime.parse(json['replacementDateTo'] as String),
+  replacementReturnedOn: json['replacementReturnedOn'] == null
+      ? null
+      : DateTime.parse(json['replacementReturnedOn'] as String),
 );
 
 Map<String, dynamic> _$RepairToJson(Repair instance) => <String, dynamic>{
@@ -69,4 +72,5 @@ Map<String, dynamic> _$RepairToJson(Repair instance) => <String, dynamic>{
   'replacementVehicleLicensePlate': instance.replacementVehicleLicensePlate,
   'replacementDateFrom': instance.replacementDateFrom?.toIso8601String(),
   'replacementDateTo': instance.replacementDateTo?.toIso8601String(),
+  'replacementReturnedOn': instance.replacementReturnedOn?.toIso8601String(),
 };

@@ -1156,4 +1156,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saturdayShort => 'Sat';
+
+  @override
+  String get extendReservation => 'Extend';
+
+  @override
+  String get extendReservationHelp => 'New return date';
+
+  @override
+  String get extendConflictTitle => 'Other reservations will be cancelled';
+
+  @override
+  String get extendConflictMessage =>
+      'The vehicle is promised to other clients in this period. If you extend, these reservations are cancelled:';
+
+  @override
+  String get extendAndCancel => 'Extend and cancel';
+
+  @override
+  String reservationExtended(String vehicle, String date) {
+    return '$vehicle is now reserved until $date.';
+  }
+
+  @override
+  String get cancelledReservationsTitle => 'Cancelled reservations';
+
+  @override
+  String get cancelledReservationsMessage =>
+      'Assign these clients another replacement vehicle in the details of their repair:';
+
+  @override
+  String get markReturned => 'Vehicle returned';
+
+  @override
+  String markReturnedConfirm(String vehicle) {
+    return 'Confirm that the client returned $vehicle today? The vehicle is free again from today.';
+  }
+
+  @override
+  String vehicleReturned(String vehicle) {
+    return '$vehicle was returned and is free again.';
+  }
+
+  @override
+  String returnedOn(String date) {
+    return 'returned on $date';
+  }
+
+  @override
+  String estimateDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
 }

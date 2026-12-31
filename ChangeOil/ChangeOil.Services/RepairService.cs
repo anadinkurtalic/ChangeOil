@@ -28,6 +28,9 @@ namespace ChangeOil.Services
         /// <summary>A client can reserve a replacement vehicle only for repairs estimated to take longer than this.</summary>
         private const int MinDaysForReplacementVehicle = 3;
 
+        /// <summary>A reservation (30 days at most) can be extended for a repair that takes longer, up to this many days in total.</summary>
+        private const int MaxReservationDaysWithExtension = 60;
+
         // The appointment checked in BeforeInsertAsync; it is marked as completed together with the new repair.
         private Appointment? _appointment;
 
@@ -238,7 +241,8 @@ namespace ChangeOil.Services
 
             var overlaps = await _dbContext.ReplacementVehicleReservations
                 .AnyAsync(r => r.ReplacementVehicleId == request.ReplacementVehicleId
-                            && r.DateFrom <= request.DateTo && r.DateTo >= request.DateFrom);
+                            && r.DateFrom <= request.DateTo
+                            && ((r.ReturnedOn == null && r.DateTo >= request.DateFrom) || (r.ReturnedOn != null && r.ReturnedOn > request.DateFrom)));
             if (overlaps)
             {
                 throw Failure(nameof(request.DateFrom), Messages.ReplacementVehicleNotAvailable);
@@ -261,15 +265,133 @@ namespace ChangeOil.Services
             var reservation = await _dbContext.ReplacementVehicleReservations.FirstOrDefaultAsync(r => r.RepairId == id)
                 ?? throw new ClientException(Messages.RepairHasNoReplacementVehicle);
 
-            // The workshop can end a reservation at any time (e.g. the car came back early); the client only before pick-up.
-            if (IsClient && reservation.DateFrom <= ReplacementAvailability.Today)
+            // Once the client has the vehicle, the reservation is history: the workshop marks it as returned instead.
+            if (reservation.DateFrom <= ReplacementAvailability.Today)
             {
-                throw new ClientException(Messages.StartedReservationCannotBeCancelled);
+                throw new ClientException(IsClient ? Messages.StartedReservationCannotBeCancelled : Messages.ReservationStartedUseReturn);
             }
 
             _dbContext.ReplacementVehicleReservations.Remove(reservation);
             await _dbContext.SaveChangesAsync();
             return await GetByIdAsync(id);
+        }
+
+        public async Task<List<ReservationConflictResponse>> GetExtensionConflictsAsync(int id, DateOnly dateTo)
+        {
+            var reservation = await GetExtendableReservationAsync(id, dateTo);
+            var conflicts = await FindConflictsAsync(reservation, dateTo);
+            return conflicts.Select(ToConflictResponse).ToList();
+        }
+
+        public async Task<ReplacementVehicleExtensionResponse> ExtendReplacementVehicleAsync(int id, ReplacementVehicleExtensionRequest request)
+        {
+            var reservation = await GetExtendableReservationAsync(id, request.DateTo);
+            var conflicts = await FindConflictsAsync(reservation, request.DateTo);
+
+            // Another client who already drives the vehicle cannot lose it.
+            if (conflicts.Any(c => c.DateFrom <= ReplacementAvailability.Today))
+            {
+                throw Failure(nameof(request.DateTo), Messages.ReplacementVehicleWithAnotherClient);
+            }
+
+            var vehicleName = $"{reservation.ReplacementVehicle.VehicleBrand.Name} {reservation.ReplacementVehicle.Model}";
+            foreach (var conflict in conflicts)
+            {
+                _dbContext.ReplacementVehicleReservations.Remove(conflict);
+                _dbContext.Activities.Add(new Activity
+                {
+                    WorkshopId = conflict.Repair.Appointment.WorkshopId,
+                    Type = ActivityType.ReplacementReservationCancelled,
+                    RepairId = conflict.RepairId,
+                    ClientName = ClientNameOf(conflict.Repair.Appointment),
+                    VehicleName = vehicleName
+                });
+            }
+
+            reservation.DateTo = request.DateTo;
+            await _dbContext.SaveChangesAsync();
+
+            return new ReplacementVehicleExtensionResponse
+            {
+                Repair = await GetByIdAsync(id),
+                CancelledReservations = conflicts.Select(ToConflictResponse).ToList()
+            };
+        }
+
+        public async Task<RepairResponse> ReturnReplacementVehicleAsync(int id)
+        {
+            var repair = await GetAccessibleRepairAsync(id);
+            var reservation = await _dbContext.ReplacementVehicleReservations.FirstOrDefaultAsync(r => r.RepairId == repair.Id)
+                ?? throw new ClientException(Messages.RepairHasNoReplacementVehicle);
+
+            if (reservation.ReturnedOn != null)
+            {
+                throw new ClientException(Messages.ReservationAlreadyReturned);
+            }
+            if (reservation.DateFrom > ReplacementAvailability.Today)
+            {
+                throw new ClientException(Messages.ReservationNotStarted);
+            }
+
+            reservation.ReturnedOn = ReplacementAvailability.Today;
+            await _dbContext.SaveChangesAsync();
+            return await GetByIdAsync(id);
+        }
+
+        /// <summary>The reservation of an open repair of the workshop that can be extended until <paramref name="dateTo"/>.</summary>
+        private async Task<ReplacementVehicleReservation> GetExtendableReservationAsync(int id, DateOnly dateTo)
+        {
+            var repair = await GetOpenRepairAsync(id);
+            var reservation = await _dbContext.ReplacementVehicleReservations
+                .Include(r => r.ReplacementVehicle).ThenInclude(v => v.VehicleBrand)
+                .FirstOrDefaultAsync(r => r.RepairId == repair.Id)
+                ?? throw new ClientException(Messages.RepairHasNoReplacementVehicle);
+
+            if (reservation.ReturnedOn != null)
+            {
+                throw new ClientException(Messages.ReservationAlreadyReturned);
+            }
+            if (dateTo <= reservation.DateTo)
+            {
+                throw Failure(nameof(ReplacementVehicleExtensionRequest.DateTo), Messages.ExtensionMustBeLater(reservation.DateTo.ToString("dd.MM.yyyy.")));
+            }
+            if (dateTo.DayNumber - reservation.DateFrom.DayNumber + 1 > MaxReservationDaysWithExtension)
+            {
+                throw Failure(nameof(ReplacementVehicleExtensionRequest.DateTo), Messages.ReservationExtensionTooLong);
+            }
+            return reservation;
+        }
+
+        /// <summary>Reservations of the same vehicle that take any day of the extension (after the current return day).</summary>
+        private async Task<List<ReplacementVehicleReservation>> FindConflictsAsync(ReplacementVehicleReservation reservation, DateOnly dateTo)
+        {
+            var currentEnd = reservation.DateTo;
+            return await _dbContext.ReplacementVehicleReservations
+                .Include(r => r.Repair).ThenInclude(rp => rp.Appointment).ThenInclude(a => a.Client)
+                .Where(r => r.Id != reservation.Id
+                         && r.ReplacementVehicleId == reservation.ReplacementVehicleId
+                         && r.DateFrom <= dateTo
+                         && ((r.ReturnedOn == null && r.DateTo > currentEnd) || (r.ReturnedOn != null && r.ReturnedOn > currentEnd.AddDays(1))))
+                .OrderBy(r => r.DateFrom)
+                .ToListAsync();
+        }
+
+        private static ReservationConflictResponse ToConflictResponse(ReplacementVehicleReservation reservation)
+        {
+            return new ReservationConflictResponse
+            {
+                RepairId = reservation.RepairId,
+                ClientName = ClientNameOf(reservation.Repair.Appointment),
+                DateFrom = reservation.DateFrom,
+                DateTo = reservation.DateTo
+            };
+        }
+
+        private static string ClientNameOf(Appointment appointment)
+        {
+            return appointment.Client != null
+                ? $"{appointment.Client.FirstName} {appointment.Client.LastName}"
+                : appointment.WalkInCustomerName ?? string.Empty;
         }
 
         /// <summary>A repair the signed-in user may see: their own (client) or of their workshop (employee).</summary>

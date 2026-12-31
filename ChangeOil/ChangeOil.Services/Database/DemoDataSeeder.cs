@@ -452,7 +452,7 @@ namespace ChangeOil.Services.Database
                         : repair.Parts.Count > 0 && _random.NextDouble() < 0.35 ? RepairStatus.WaitingForParts : RepairStatus.InProgress);
                 repair.Status = status;
 
-                AddReplacementVehicle(repair, startedAt, estimatedMax, outcome.ReplacementVehicle);
+                var reservation = AddReplacementVehicle(repair, startedAt, estimatedMax, outcome.ReplacementVehicle);
 
                 if (status != RepairStatus.Finished)
                 {
@@ -464,6 +464,12 @@ namespace ChangeOil.Services.Database
                     finishedAt = _now.AddHours(-2);
                 }
                 repair.FinishedAt = finishedAt;
+
+                // The client brought the replacement vehicle back when picking up their own car.
+                if (reservation != null && DateOnly.FromDateTime(finishedAt) < reservation.DateTo)
+                {
+                    reservation.ReturnedOn = DateOnly.FromDateTime(finishedAt);
+                }
                 repair.LabourPrice = _random.Next(profile.LabourMin / 5, profile.LabourMax / 5 + 1) * 5;
                 var total = repair.LabourPrice.Value + repair.Parts.Sum(p => p.Quantity * p.UnitPrice);
 
@@ -533,11 +539,11 @@ namespace ChangeOil.Services.Database
             }
 
             /// <summary>Longer repairs often get a replacement vehicle that is free for the whole estimated time.</summary>
-            private void AddReplacementVehicle(Repair repair, DateTime startedAt, int estimatedMax, ReplacementVehicle? fixedVehicle)
+            private ReplacementVehicleReservation? AddReplacementVehicle(Repair repair, DateTime startedAt, int estimatedMax, ReplacementVehicle? fixedVehicle)
             {
                 if (fixedVehicle == null && (estimatedMax <= 3 || _random.NextDouble() > 0.6))
                 {
-                    return;
+                    return null;
                 }
 
                 var from = DateOnly.FromDateTime(startedAt);
@@ -547,10 +553,10 @@ namespace ChangeOil.Services.Database
                     : _fleets.GetValueOrDefault(repair.Appointment.WorkshopId) ?? new List<ReplacementVehicle>();
 
                 var vehicle = candidates.FirstOrDefault(v => !_reservations.Any(r =>
-                    r.ReplacementVehicle == v && r.DateFrom <= to && r.DateTo >= from));
+                    r.ReplacementVehicle == v && r.DateFrom <= to && r.LastDay >= from));
                 if (vehicle == null)
                 {
-                    return;
+                    return null;
                 }
 
                 var reservation = new ReplacementVehicleReservation
@@ -563,6 +569,7 @@ namespace ChangeOil.Services.Database
                 };
                 _reservations.Add(reservation);
                 _db.ReplacementVehicleReservations.Add(reservation);
+                return reservation;
             }
 
             private int RandomRating(int workshopId)

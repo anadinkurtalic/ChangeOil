@@ -46,6 +46,9 @@ namespace ChangeOil.Model.Responses
         /// <summary>The client returns the replacement vehicle on this day.</summary>
         public DateOnly? ReplacementDateTo { get; set; }
 
+        /// <summary>The day the vehicle actually came back (empty while the client still has it).</summary>
+        public DateOnly? ReplacementReturnedOn { get; set; }
+
         public bool IsPaid { get; set; }
         public PaymentMethod? PaymentMethod { get; set; }
         public DateTime? PaidAt { get; set; }

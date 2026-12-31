@@ -7,6 +7,9 @@ namespace ChangeOil.Model.Enums
         AppointmentCancelled = 1,
         RepairFinished = 2,
         PaymentReceived = 3,
-        ReviewAdded = 4
+        ReviewAdded = 4,
+
+        /// <summary>A reservation was cancelled because the vehicle stays longer with another client.</summary>
+        ReplacementReservationCancelled = 5
     }
 }

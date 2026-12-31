@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
 import '../models/repair.dart';
+import '../models/reservation_conflict.dart';
 import 'base_provider.dart';
 
 class RepairProvider extends BaseProvider<Repair> {
@@ -36,6 +37,32 @@ class RepairProvider extends BaseProvider<Repair> {
   }
 
   Future<Repair> cancelReplacementVehicle(int id) => _send(http.delete, '$id/ReplacementVehicle');
+
+  /// Reservations of other clients that extending until [dateTo] would cancel.
+  Future<List<ReservationConflict>> extensionConflicts(int id, DateTime dateTo) async {
+    final day = DateFormat('yyyy-MM-dd').format(dateTo);
+    final response = await http.get(
+      Uri.parse('${BaseProvider.baseUrl}$endpoint/$id/ReplacementVehicle/Conflicts?dateTo=$day'),
+      headers: createHeaders(),
+    );
+
+    validateResponse(response);
+    return (jsonDecode(response.body) as List).map((e) => ReservationConflict.fromJson(e)).toList();
+  }
+
+  Future<ReplacementExtension> extendReplacementVehicle(int id, DateTime dateTo) async {
+    final response = await http.put(
+      Uri.parse('${BaseProvider.baseUrl}$endpoint/$id/ReplacementVehicle/Extend'),
+      headers: createHeaders(),
+      body: jsonEncode({'dateTo': DateFormat('yyyy-MM-dd').format(dateTo)}),
+    );
+
+    validateResponse(response);
+    return ReplacementExtension.fromJson(jsonDecode(response.body));
+  }
+
+  /// The client brought the replacement vehicle back today.
+  Future<Repair> returnReplacementVehicle(int id) => _send(http.put, '$id/ReplacementVehicle/Return');
 
   Future<Repair> _send(
     Future<http.Response> Function(Uri url, {Map<String, String>? headers, Object? body}) method,

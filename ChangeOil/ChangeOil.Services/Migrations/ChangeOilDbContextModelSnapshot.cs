@@ -1254,6 +1254,9 @@ namespace ChangeOil.Services.Migrations
                     b.Property<int>("ReplacementVehicleId")
                         .HasColumnType("int");
 
+                    b.Property<DateOnly?>("ReturnedOn")
+                        .HasColumnType("date");
+
                     b.HasKey("Id");
 
                     b.HasIndex("RepairId")

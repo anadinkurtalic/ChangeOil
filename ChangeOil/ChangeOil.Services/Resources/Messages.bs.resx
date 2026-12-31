@@ -456,4 +456,25 @@
   <data name="ActivityReviewAdded" xml:space="preserve">
     <value>{0} je ostavio/la recenziju s ocjenom {1}.</value>
   </data>
+  <data name="ReservationAlreadyReturned" xml:space="preserve">
+    <value>Zamjensko vozilo je već vraćeno.</value>
+  </data>
+  <data name="ReservationStartedUseReturn" xml:space="preserve">
+    <value>Klijent je već preuzeo vozilo; umjesto otkazivanja označite da je vozilo vraćeno.</value>
+  </data>
+  <data name="ReservationNotStarted" xml:space="preserve">
+    <value>Rezervacija još nije počela; umjesto toga je otkažite.</value>
+  </data>
+  <data name="ExtensionMustBeLater" xml:space="preserve">
+    <value>Novi datum vraćanja mora biti nakon {0}.</value>
+  </data>
+  <data name="ReservationExtensionTooLong" xml:space="preserve">
+    <value>Zamjensko vozilo se može posuditi na najviše 60 dana ukupno.</value>
+  </data>
+  <data name="ReplacementVehicleWithAnotherClient" xml:space="preserve">
+    <value>Drugi klijent u odabranom periodu već ima ovo vozilo, pa rezervacija ne može biti produžena.</value>
+  </data>
+  <data name="ActivityReplacementReservationCancelled" xml:space="preserve">
+    <value>Rezervacija vozila {0} za popravku #{1} ({2}) je otkazana jer vozilo duže ostaje kod drugog klijenta.</value>
+  </data>
 </root>

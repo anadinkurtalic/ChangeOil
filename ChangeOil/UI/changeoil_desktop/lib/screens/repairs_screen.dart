@@ -22,6 +22,13 @@ import '../widgets/search_field.dart';
 import '../widgets/status_chip.dart';
 import 'repair_details_dialog.dart';
 
+/// The estimate of a repair, e.g. "3–4 dana", or "1 dan" when both estimates are the same.
+String estimateText(AppLocalizations l10n, Repair repair) {
+  final min = repair.estimatedDaysMin ?? 0;
+  final max = repair.estimatedDaysMax ?? 0;
+  return min == max ? l10n.estimateDays(min) : l10n.estimateRange('$min', '$max');
+}
+
 /// Opens a repair from an approved appointment (when the vehicle arrives). Returns the opened repair.
 /// Used by the repairs screen and by the appointments screen.
 Future<Repair?> showOpenRepairDialog(BuildContext context, {Appointment? appointment}) async {
@@ -161,7 +168,7 @@ class _RepairsScreenState extends State<RepairsScreen> with SingleTickerProvider
         ),
       ),
       if (!isFinished) ...[
-        ListColumn(l10n.estimate, (r) => Text(_estimate(l10n, r))),
+        ListColumn(l10n.estimate, (r) => Text(estimateText(l10n, r))),
         ListColumn(l10n.started, (r) => Text(_formatTime(r.startedAt))),
       ] else ...[
         ListColumn(l10n.finishedOn, (r) => Text(_formatTime(r.finishedAt))),
@@ -173,9 +180,7 @@ class _RepairsScreenState extends State<RepairsScreen> with SingleTickerProvider
 
   static String _formatTime(DateTime? time) => time == null ? '' : Formatters.dateTime.format(time);
 
-  static String _estimate(AppLocalizations l10n, Repair repair) {
-    return l10n.estimateRange('${repair.estimatedDaysMin}', '${repair.estimatedDaysMax}');
-  }
+
 
   static Widget _paymentChip(AppLocalizations l10n, Repair repair) {
     if (repair.isPaid != true) return StatusChip(label: l10n.notPaid, color: AppColors.warning);

@@ -42,6 +42,9 @@ class Repair {
   final DateTime? replacementDateFrom;
   final DateTime? replacementDateTo;
 
+  /// The day the replacement vehicle actually came back (empty while the client still has it).
+  final DateTime? replacementReturnedOn;
+
   Repair({
     this.id,
     this.appointmentId,
@@ -67,6 +70,7 @@ class Repair {
     this.replacementVehicleLicensePlate,
     this.replacementDateFrom,
     this.replacementDateTo,
+    this.replacementReturnedOn,
   });
 
   factory Repair.fromJson(Map<String, dynamic> json) => _$RepairFromJson(json);

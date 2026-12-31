@@ -1152,4 +1152,62 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get saturdayShort => 'Sub';
+
+  @override
+  String get extendReservation => 'Produži';
+
+  @override
+  String get extendReservationHelp => 'Novi datum vraćanja';
+
+  @override
+  String get extendConflictTitle => 'Druge rezervacije će biti otkazane';
+
+  @override
+  String get extendConflictMessage =>
+      'Vozilo je u ovom periodu obećano drugim klijentima. Ako produžite, ove rezervacije se otkazuju:';
+
+  @override
+  String get extendAndCancel => 'Produži i otkaži';
+
+  @override
+  String reservationExtended(String vehicle, String date) {
+    return '$vehicle je sada rezervisano do $date.';
+  }
+
+  @override
+  String get cancelledReservationsTitle => 'Otkazane rezervacije';
+
+  @override
+  String get cancelledReservationsMessage =>
+      'Dodijelite ovim klijentima drugo zamjensko vozilo u detaljima njihove popravke:';
+
+  @override
+  String get markReturned => 'Vozilo vraćeno';
+
+  @override
+  String markReturnedConfirm(String vehicle) {
+    return 'Potvrditi da je klijent danas vratio $vehicle? Vozilo je ponovo slobodno od danas.';
+  }
+
+  @override
+  String vehicleReturned(String vehicle) {
+    return '$vehicle je vraćeno i ponovo je slobodno.';
+  }
+
+  @override
+  String returnedOn(String date) {
+    return 'vraćeno $date';
+  }
+
+  @override
+  String estimateDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dana',
+      few: '$days dana',
+      one: '$days dan',
+    );
+    return '$_temp0';
+  }
 }

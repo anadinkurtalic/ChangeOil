@@ -86,6 +86,7 @@ TypeAdapterConfig<Repair, RepairResponse>.NewConfig()
     .Map(dest => dest.ReplacementVehicleImageBase64, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReplacementVehicle.ImageBase64 : null)
     .Map(dest => dest.ReplacementDateFrom, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateFrom : (DateOnly?)null)
     .Map(dest => dest.ReplacementDateTo, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.DateTo : (DateOnly?)null)
+    .Map(dest => dest.ReplacementReturnedOn, src => src.ReplacementVehicleReservation != null ? src.ReplacementVehicleReservation.ReturnedOn : null)
     .Map(dest => dest.IsPaid, src => src.Payment != null)
     .Map(dest => dest.PaymentMethod, src => src.Payment != null ? src.Payment.Method : (PaymentMethod?)null)
     .Map(dest => dest.PaidAt, src => src.Payment != null ? src.Payment.PaidAt : (DateTime?)null);

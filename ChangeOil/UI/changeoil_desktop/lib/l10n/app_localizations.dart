@@ -2056,6 +2056,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sat'**
   String get saturdayShort;
+
+  /// No description provided for @extendReservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend'**
+  String get extendReservation;
+
+  /// No description provided for @extendReservationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'New return date'**
+  String get extendReservationHelp;
+
+  /// No description provided for @extendConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other reservations will be cancelled'**
+  String get extendConflictTitle;
+
+  /// No description provided for @extendConflictMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle is promised to other clients in this period. If you extend, these reservations are cancelled:'**
+  String get extendConflictMessage;
+
+  /// No description provided for @extendAndCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend and cancel'**
+  String get extendAndCancel;
+
+  /// No description provided for @reservationExtended.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} is now reserved until {date}.'**
+  String reservationExtended(String vehicle, String date);
+
+  /// No description provided for @cancelledReservationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled reservations'**
+  String get cancelledReservationsTitle;
+
+  /// No description provided for @cancelledReservationsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign these clients another replacement vehicle in the details of their repair:'**
+  String get cancelledReservationsMessage;
+
+  /// No description provided for @markReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle returned'**
+  String get markReturned;
+
+  /// No description provided for @markReturnedConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that the client returned {vehicle} today? The vehicle is free again from today.'**
+  String markReturnedConfirm(String vehicle);
+
+  /// No description provided for @vehicleReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} was returned and is free again.'**
+  String vehicleReturned(String vehicle);
+
+  /// No description provided for @returnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'returned on {date}'**
+  String returnedOn(String date);
+
+  /// No description provided for @estimateDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String estimateDays(int days);
 }
 
 class _AppLocalizationsDelegate
