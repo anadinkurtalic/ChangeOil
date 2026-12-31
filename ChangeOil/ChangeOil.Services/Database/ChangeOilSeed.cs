@@ -297,7 +297,10 @@ namespace ChangeOil.Services.Database
                 new ServiceCategory { Id = 7, NameEn = "Air conditioning", NameBs = "Klima uređaj" },
                 new ServiceCategory { Id = 8, NameEn = "Suspension", NameBs = "Ovjes" },
                 new ServiceCategory { Id = 9, NameEn = "Electrical system", NameBs = "Elektrika" },
-                new ServiceCategory { Id = 10, NameEn = "Bodywork", NameBs = "Limarija" }
+                new ServiceCategory { Id = 10, NameEn = "Bodywork", NameBs = "Limarija" },
+                // For work that fits no other service (e.g. hub centring rings, a steering rack repair kit);
+                // the client describes it in the note of the appointment.
+                new ServiceCategory { Id = 11, NameEn = "Other", NameBs = "Ostalo" }
             );
         }
 
@@ -523,7 +526,16 @@ namespace ChangeOil.Services.Database
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 2 },
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 3 },
                 new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 4 },
-                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 6 }
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 6 },
+                // Every workshop also takes work that fits no other service.
+                new WorkshopServiceCategory { WorkshopId = 1, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 2, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 3, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 4, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 5, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 6, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 7, ServiceCategoryId = 11 },
+                new WorkshopServiceCategory { WorkshopId = 8, ServiceCategoryId = 11 }
             );
         }
 

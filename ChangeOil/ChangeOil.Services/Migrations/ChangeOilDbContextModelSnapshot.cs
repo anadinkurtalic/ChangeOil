@@ -1455,6 +1455,12 @@ namespace ChangeOil.Services.Migrations
                             Id = 10,
                             NameBs = "Limarija",
                             NameEn = "Bodywork"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            NameBs = "Ostalo",
+                            NameEn = "Other"
                         });
                 });
 
@@ -2452,6 +2458,46 @@ namespace ChangeOil.Services.Migrations
                         {
                             WorkshopId = 8,
                             ServiceCategoryId = 6
+                        },
+                        new
+                        {
+                            WorkshopId = 1,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 2,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 3,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 4,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 5,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 6,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 7,
+                            ServiceCategoryId = 11
+                        },
+                        new
+                        {
+                            WorkshopId = 8,
+                            ServiceCategoryId = 11
                         });
                 });
 

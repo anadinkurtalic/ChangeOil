@@ -48,7 +48,9 @@ namespace ChangeOil.Services.Database
             [9] = new(new[] { "Akumulator se prazni preko noći; traženje kvara na elektrici.", "Trepere farovi i instrument tabla." },
                 80, 200, 2, 4, Array.Empty<(string, int)>()),
             [10] = new(new[] { "Popravka udubljenja i ogrebotina na zadnjim vratima nakon parkiranja.", "Zamjena i farbanje prednjeg branika." },
-                300, 900, 4, 7, Array.Empty<(string, int)>())
+                300, 900, 4, 7, Array.Empty<(string, int)>()),
+            [11] = new(new[] { "Ugradnja prstenova za centriranje felgi.", "Zamjena seta za reparaciju letve volana.", "Zamjena sijalica na farovima." },
+                20, 180, 1, 2, Array.Empty<(string, int)>())
         };
 
         /// <summary>Clients with an account (password "test"); three of them registered this month.</summary>
