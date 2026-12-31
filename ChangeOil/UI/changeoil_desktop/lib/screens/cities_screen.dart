@@ -223,11 +223,8 @@ class _CityFormDialogState extends State<CityFormDialog> {
           ? await provider.insert(request)
           : await provider.update(widget.city!.id!, request);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }
@@ -271,6 +268,8 @@ class _CityFormDialogState extends State<CityFormDialog> {
             onChanged: (value) {
               _countryId = value;
               _serverErrors.clear('countryId');
+              // "Already exists" is about the name in the selected country.
+              _serverErrors.clear('name');
             },
             validator: (value) =>
                 value == null ? l10n.selectCountry : _serverErrors.of('countryId'),

@@ -147,11 +147,8 @@ class _TagFormDialogState extends State<TagFormDialog> {
           ? await provider.insert(request)
           : await provider.update(widget.tag!.id!, request);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }

@@ -420,11 +420,8 @@ class _AppointmentFormDialogState extends State<AppointmentFormDialog> {
         'note': note.isEmpty ? null : note,
       });
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }

@@ -364,11 +364,8 @@ class _RepairFormDialogState extends State<RepairFormDialog> {
           ? await provider.insert({...request, 'appointmentId': _appointment!.id})
           : await provider.update(widget.repair!.id!, request);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }
@@ -506,11 +503,8 @@ class _FinishRepairDialogState extends State<FinishRepairDialog> {
     try {
       return await context.read<RepairProvider>().finish(widget.repair.id!, Formatters.parseAmount(_labourPrice.text)!);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }

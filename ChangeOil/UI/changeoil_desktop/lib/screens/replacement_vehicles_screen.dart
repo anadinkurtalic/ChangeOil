@@ -231,12 +231,12 @@ class _ReplacementVehicleFormDialogState extends State<ReplacementVehicleFormDia
     try {
       return widget.vehicle == null ? await provider.insert(request) : await provider.update(widget.vehicle!.id!, request);
     } on ApiClientException catch (e) {
+      final message = _serverErrors.apply(e, _formKey.currentState!);
       setState(() {
-        _serverErrors.setAll(e.fieldErrors);
+        // The photo has no form field, so its message is shown next to the photo instead of above the buttons.
         _photoError = _serverErrors.of('imageBase64');
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
+        _generalError = _photoError != null && message == e.message ? null : message;
       });
-      _formKey.currentState!.validate();
       return null;
     }
   }

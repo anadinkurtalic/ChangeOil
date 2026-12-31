@@ -138,11 +138,8 @@ class _VehicleBrandFormDialogState extends State<VehicleBrandFormDialog> {
           ? await provider.insert(request)
           : await provider.update(widget.vehicleBrand!.id!, request);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }

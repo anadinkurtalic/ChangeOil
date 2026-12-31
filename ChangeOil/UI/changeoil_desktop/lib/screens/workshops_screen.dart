@@ -406,11 +406,8 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
           : await provider.update(widget.workshop!.id!, request);
       return _SavedWorkshop(saved, _isNew ? _employeeUsername.text.trim() : null);
     } on ApiClientException catch (e) {
-      setState(() {
-        _serverErrors.setAll(e.fieldErrors);
-        _generalError = e.fieldErrors.isEmpty ? e.message : null;
-      });
-      _formKey.currentState!.validate();
+      final message = _serverErrors.apply(e, _formKey.currentState!);
+      setState(() => _generalError = message);
       return null;
     }
   }
@@ -568,6 +565,8 @@ class _WorkshopFormDialogState extends State<WorkshopFormDialog> {
                   onChanged: (value) {
                     _cityId = value;
                     _serverErrors.clear('cityId');
+                    // "Already exists" is about the name in the selected city.
+                    _serverErrors.clear('name');
                   },
                   validator: (value) => value == null ? l10n.selectCity : _serverErrors.of('cityId'),
                 ),
