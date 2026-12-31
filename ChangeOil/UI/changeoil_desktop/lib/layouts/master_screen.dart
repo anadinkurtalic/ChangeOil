@@ -13,6 +13,7 @@ import '../screens/login_screen.dart';
 import '../screens/parts_screen.dart';
 import '../screens/repairs_screen.dart';
 import '../screens/replacement_vehicles_screen.dart';
+import '../screens/reviews_screen.dart';
 import '../screens/service_categories_screen.dart';
 import '../screens/tags_screen.dart';
 import '../screens/vehicle_brands_screen.dart';
@@ -129,6 +130,7 @@ class MasterScreen extends StatelessWidget {
                   _menuItem(context, Icons.inventory_2_outlined, l10n.partListTitle, () => const PartsScreen()),
                   _menuItem(context, Icons.car_rental, l10n.replacementVehicleListTitle, () => const ReplacementVehiclesScreen()),
                   _menuItem(context, Icons.people_outline, l10n.clientListTitle, () => const ClientsScreen()),
+                  _menuItem(context, Icons.star_outline, l10n.reviewListTitle, () => const ReviewsScreen()),
                 ],
               ],
             ),

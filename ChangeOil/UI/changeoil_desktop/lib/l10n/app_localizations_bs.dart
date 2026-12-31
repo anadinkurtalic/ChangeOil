@@ -1059,4 +1059,38 @@ class AppLocalizationsBs extends AppLocalizations {
   String partsUsed(String parts) {
     return 'Dijelovi: $parts';
   }
+
+  @override
+  String get reviewListTitle => 'Recenzije';
+
+  @override
+  String get averageRating => 'Prosječna ocjena';
+
+  @override
+  String get rating => 'Ocjena';
+
+  @override
+  String get allRatings => 'Sve ocjene';
+
+  @override
+  String get comment => 'Komentar';
+
+  @override
+  String get searchReviews => 'Klijent ili komentar';
+
+  @override
+  String get repair => 'Popravka';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recenzija',
+      few: '$count recenzije',
+      one: '$count recenzija',
+      zero: 'Još nema recenzija',
+    );
+    return '$_temp0';
+  }
 }

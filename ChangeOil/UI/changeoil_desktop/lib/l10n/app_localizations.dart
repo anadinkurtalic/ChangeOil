@@ -1894,6 +1894,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parts: {parts}'**
   String partsUsed(String parts);
+
+  /// No description provided for @reviewListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewListTitle;
+
+  /// No description provided for @averageRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Average rating'**
+  String get averageRating;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @allRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'All ratings'**
+  String get allRatings;
+
+  /// No description provided for @comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get comment;
+
+  /// No description provided for @searchReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Client or comment'**
+  String get searchReviews;
+
+  /// No description provided for @repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get repair;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}'**
+  String reviewCount(int count);
 }
 
 class _AppLocalizationsDelegate

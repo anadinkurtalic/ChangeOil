@@ -1064,4 +1064,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String partsUsed(String parts) {
     return 'Parts: $parts';
   }
+
+  @override
+  String get reviewListTitle => 'Reviews';
+
+  @override
+  String get averageRating => 'Average rating';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get allRatings => 'All ratings';
+
+  @override
+  String get comment => 'Comment';
+
+  @override
+  String get searchReviews => 'Client or comment';
+
+  @override
+  String get repair => 'Repair';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews yet',
+    );
+    return '$_temp0';
+  }
 }

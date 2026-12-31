@@ -69,7 +69,8 @@ namespace ChangeOil.Services
             if (!string.IsNullOrWhiteSpace(search?.Text))
             {
                 var text = search.Text.Trim();
-                query = query.Where(r => r.Comment != null && r.Comment.Contains(text, StringComparison.OrdinalIgnoreCase));
+                query = query.Where(r => (r.Comment != null && r.Comment.Contains(text, StringComparison.OrdinalIgnoreCase))
+                                      || $"{r.Client.FirstName} {r.Client.LastName}".Contains(text, StringComparison.OrdinalIgnoreCase));
             }
 
             return query.OrderByDescending(r => r.CreatedAt);

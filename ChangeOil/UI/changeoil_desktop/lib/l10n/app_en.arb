@@ -829,5 +829,20 @@
         "type": "String"
       }
     }
+  },
+  "reviewListTitle": "Reviews",
+  "averageRating": "Average rating",
+  "rating": "Rating",
+  "allRatings": "All ratings",
+  "comment": "Comment",
+  "searchReviews": "Client or comment",
+  "repair": "Repair",
+  "reviewCount": "{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}",
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

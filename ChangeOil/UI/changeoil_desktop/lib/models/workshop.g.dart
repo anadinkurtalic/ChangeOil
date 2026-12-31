@@ -26,6 +26,8 @@ Workshop _$WorkshopFromJson(Map<String, dynamic> json) => Workshop(
   services: (json['services'] as List<dynamic>?)
       ?.map((e) => ServiceCategory.fromJson(e as Map<String, dynamic>))
       .toList(),
+  averageRating: (json['averageRating'] as num?)?.toDouble(),
+  reviewCount: (json['reviewCount'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$WorkshopToJson(Workshop instance) => <String, dynamic>{
@@ -44,4 +46,6 @@ Map<String, dynamic> _$WorkshopToJson(Workshop instance) => <String, dynamic>{
   'isActive': instance.isActive,
   'tags': instance.tags,
   'services': instance.services,
+  'averageRating': instance.averageRating,
+  'reviewCount': instance.reviewCount,
 };

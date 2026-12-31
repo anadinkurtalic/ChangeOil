@@ -25,6 +25,10 @@ class Workshop {
   final List<Tag>? tags;
   final List<ServiceCategory>? services;
 
+  /// Average number of stars (0 when there are no reviews) and the number of reviews.
+  final double? averageRating;
+  final int? reviewCount;
+
   Workshop({
     this.id,
     this.name,
@@ -41,6 +45,8 @@ class Workshop {
     this.isActive,
     this.tags,
     this.services,
+    this.averageRating,
+    this.reviewCount,
   });
 
   factory Workshop.fromJson(Map<String, dynamic> json) => _$WorkshopFromJson(json);
