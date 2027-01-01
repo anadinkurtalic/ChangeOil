@@ -30,6 +30,18 @@ class ReportProvider extends BaseProvider<Report> {
     return response.bodyBytes;
   }
 
+  /// Hands the PDF report over for sending to [email]; the API returns once it is in the queue.
+  Future<void> send(DateTime from, DateTime to, String email) async {
+    final day = DateFormat('yyyy-MM-dd');
+    final response = await http.post(
+      Uri.parse('${BaseProvider.baseUrl}$endpoint/Send'),
+      headers: createHeaders(),
+      body: jsonEncode({'dateFrom': day.format(from), 'dateTo': day.format(to), 'email': email}),
+    );
+
+    validateResponse(response);
+  }
+
   Uri _url(String path, DateTime from, DateTime to) {
     final day = DateFormat('yyyy-MM-dd');
     return Uri.parse('${BaseProvider.baseUrl}$endpoint$path?dateFrom=${day.format(from)}&dateTo=${day.format(to)}');

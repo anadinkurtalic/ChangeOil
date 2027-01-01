@@ -357,5 +357,12 @@
   "thisMonth": "Ovaj mjesec",
   "lastMonth": "Prošli mjesec",
   "daysAmount": "{days} dana",
-  "repairCount": "{count, plural, =0{Nema popravki} one{{count} popravka} few{{count} popravke} other{{count} popravki}}"
+  "repairCount": "{count, plural, =0{Nema popravki} one{{count} popravka} few{{count} popravke} other{{count} popravki}}",
+  "sendToAccountant": "Pošalji knjigovođi",
+  "send": "Pošalji",
+  "accountantEmail": "Email knjigovođe",
+  "sendReportHint": "PDF izvještaj se šalje emailom u pozadini, možete nastaviti s radom.",
+  "reportSent": "Izvještaj se šalje na {email}.",
+  "previousMonth": "Prethodni mjesec",
+  "nextMonth": "Sljedeći mjesec"
 }

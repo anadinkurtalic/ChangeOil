@@ -546,4 +546,17 @@
   <data name="ReportNoData" xml:space="preserve">
     <value>No data in this period.</value>
   </data>
+  <data name="ReportEmailSubject" xml:space="preserve">
+    <value>Business report – {0} – {1} – {2}</value>
+  </data>
+  <data name="ReportEmailBody" xml:space="preserve">
+    <value>Hello,
+
+attached is the business report of {0} for the period {1} – {2}.
+
+This email was sent from the ChangeOil application.</value>
+  </data>
+  <data name="ReportSendFailed" xml:space="preserve">
+    <value>The report could not be sent right now. Try again in a few minutes.</value>
+  </data>
 </root>

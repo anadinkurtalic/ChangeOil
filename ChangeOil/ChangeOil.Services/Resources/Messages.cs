@@ -495,6 +495,15 @@ namespace ChangeOil.Services.Resources
         /// <summary>No data in this period.</summary>
         public static string ReportNoData => Get(nameof(ReportNoData));
 
+        /// <summary>Business report – {0} – {1} – {2}</summary>
+        public static string ReportEmailSubject(object workshop, object from, object to) => Format(nameof(ReportEmailSubject), workshop, from, to);
+
+        /// <summary>Text of the email the business report is sent with.</summary>
+        public static string ReportEmailBody(object workshop, object from, object to) => Format(nameof(ReportEmailBody), workshop, from, to);
+
+        /// <summary>RabbitMQ is not reachable, so the report could not be handed over for sending.</summary>
+        public static string ReportSendFailed => Get(nameof(ReportSendFailed));
+
         /// <summary>Replacement vehicle '{0}' cannot be deleted because it has reservations.</summary>
         public static string ReplacementVehicleHasReservations(object plate) => Format(nameof(ReplacementVehicleHasReservations), plate);
 

@@ -7,6 +7,9 @@ namespace ChangeOil.Model.Responses
     public class ReportResponse
     {
         public string WorkshopName { get; set; } = string.Empty;
+
+        /// <summary>Where the report was sent the last time, offered again when sending.</summary>
+        public string? AccountantEmail { get; set; }
         public DateOnly DateFrom { get; set; }
         public DateOnly DateTo { get; set; }
 

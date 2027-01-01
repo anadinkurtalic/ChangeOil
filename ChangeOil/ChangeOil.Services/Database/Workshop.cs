@@ -39,6 +39,10 @@ namespace ChangeOil.Services.Database
         [MaxLength(100)]
         public string Email { get; set; } = string.Empty;
 
+        /// <summary>The accountant's address the business reports were last sent to.</summary>
+        [MaxLength(100)]
+        public string? AccountantEmail { get; set; }
+
         /// <summary>Working hours, used to offer free appointment slots.</summary>
         public TimeOnly OpensAt { get; set; }
 

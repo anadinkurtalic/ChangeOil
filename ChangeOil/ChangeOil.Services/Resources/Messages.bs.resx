@@ -546,4 +546,17 @@
   <data name="ReportNoData" xml:space="preserve">
     <value>Nema podataka u ovom periodu.</value>
   </data>
+  <data name="ReportEmailSubject" xml:space="preserve">
+    <value>Poslovni izvještaj – {0} – {1} – {2}</value>
+  </data>
+  <data name="ReportEmailBody" xml:space="preserve">
+    <value>Poštovani,
+
+u prilogu je poslovni izvještaj servisa {0} za period {1} – {2}.
+
+Ovaj email je poslan iz aplikacije ChangeOil.</value>
+  </data>
+  <data name="ReportSendFailed" xml:space="preserve">
+    <value>Izvještaj trenutno nije moguće poslati. Pokušajte ponovo za nekoliko minuta.</value>
+  </data>
 </root>

@@ -141,6 +141,7 @@ builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();
+builder.Services.AddScoped<IValidator<ReportSendRequest>, ReportSendValidator>();
 builder.Services.AddScoped<IValidator<UserUpdateRequest>, UserUpdateValidator>();
 builder.Services.AddScoped<IValidator<CountryInsertRequest>, CountryInsertValidator>();
 builder.Services.AddScoped<IValidator<CountryUpdateRequest>, CountryUpdateValidator>();

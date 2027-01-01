@@ -14,6 +14,7 @@ class FormDialog<T> extends StatefulWidget {
     required this.onSave,
     this.generalError,
     this.width = 420,
+    this.saveLabel,
   });
 
   final String title;
@@ -24,6 +25,9 @@ class FormDialog<T> extends StatefulWidget {
 
   /// Larger forms (e.g. workshops) use a wider dialog with fields side by side.
   final double width;
+
+  /// Text of the confirm button when it does something else than saving, e.g. sending the report.
+  final String? saveLabel;
 
   @override
   State<FormDialog<T>> createState() => _FormDialogState<T>();
@@ -88,7 +92,7 @@ class _FormDialogState<T> extends State<FormDialog<T>> {
                   width: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(AppLocalizations.of(context).save),
+              : Text(widget.saveLabel ?? AppLocalizations.of(context).save),
         ),
       ],
     );

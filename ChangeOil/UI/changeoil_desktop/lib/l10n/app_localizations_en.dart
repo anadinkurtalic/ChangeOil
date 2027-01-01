@@ -1284,4 +1284,28 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sendToAccountant => 'Send to accountant';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get accountantEmail => 'Accountant\'s email';
+
+  @override
+  String get sendReportHint =>
+      'The PDF report is sent by email in the background; you can keep working.';
+
+  @override
+  String reportSent(String email) {
+    return 'The report is being sent to $email.';
+  }
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
 }

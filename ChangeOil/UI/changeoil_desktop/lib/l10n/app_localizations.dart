@@ -2242,6 +2242,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}'**
   String repairCount(int count);
+
+  /// No description provided for @sendToAccountant.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to accountant'**
+  String get sendToAccountant;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @accountantEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant\'s email'**
+  String get accountantEmail;
+
+  /// No description provided for @sendReportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF report is sent by email in the background; you can keep working.'**
+  String get sendReportHint;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is being sent to {email}.'**
+  String reportSent(String email);
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
 }
 
 class _AppLocalizationsDelegate

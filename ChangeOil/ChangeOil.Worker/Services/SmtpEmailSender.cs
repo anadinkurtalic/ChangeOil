@@ -41,6 +41,12 @@ namespace ChangeOil.Worker.Services
                 Body = message.Body
             };
 
+            // The attachments keep their streams open until the mail is sent and disposed.
+            foreach (var attachment in message.Attachments)
+            {
+                mail.Attachments.Add(new Attachment(new MemoryStream(attachment.Content), attachment.FileName, attachment.ContentType));
+            }
+
             await client.SendMailAsync(mail, cancellationToken);
 
             _logger.LogInformation("Email '{Subject}' was sent to {To}.", message.Subject, message.To);

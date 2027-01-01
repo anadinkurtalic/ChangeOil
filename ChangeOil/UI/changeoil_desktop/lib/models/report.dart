@@ -6,6 +6,7 @@ part 'report.g.dart';
 @JsonSerializable()
 class Report {
   final String? workshopName;
+  final String? accountantEmail;
   final DateTime? dateFrom;
   final DateTime? dateTo;
   final double? earnings;
@@ -24,6 +25,7 @@ class Report {
 
   Report({
     this.workshopName,
+    this.accountantEmail,
     this.dateFrom,
     this.dateTo,
     this.earnings,

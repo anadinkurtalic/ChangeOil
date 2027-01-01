@@ -8,6 +8,7 @@ part of 'report.dart';
 
 Report _$ReportFromJson(Map<String, dynamic> json) => Report(
   workshopName: json['workshopName'] as String?,
+  accountantEmail: json['accountantEmail'] as String?,
   dateFrom: json['dateFrom'] == null
       ? null
       : DateTime.parse(json['dateFrom'] as String),
@@ -35,6 +36,7 @@ Report _$ReportFromJson(Map<String, dynamic> json) => Report(
 
 Map<String, dynamic> _$ReportToJson(Report instance) => <String, dynamic>{
   'workshopName': instance.workshopName,
+  'accountantEmail': instance.accountantEmail,
   'dateFrom': instance.dateFrom?.toIso8601String(),
   'dateTo': instance.dateTo?.toIso8601String(),
   'earnings': instance.earnings,

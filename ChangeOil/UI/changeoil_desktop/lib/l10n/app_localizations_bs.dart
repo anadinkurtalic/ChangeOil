@@ -1282,4 +1282,28 @@ class AppLocalizationsBs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sendToAccountant => 'Pošalji knjigovođi';
+
+  @override
+  String get send => 'Pošalji';
+
+  @override
+  String get accountantEmail => 'Email knjigovođe';
+
+  @override
+  String get sendReportHint =>
+      'PDF izvještaj se šalje emailom u pozadini, možete nastaviti s radom.';
+
+  @override
+  String reportSent(String email) {
+    return 'Izvještaj se šalje na $email.';
+  }
+
+  @override
+  String get previousMonth => 'Prethodni mjesec';
+
+  @override
+  String get nextMonth => 'Sljedeći mjesec';
 }

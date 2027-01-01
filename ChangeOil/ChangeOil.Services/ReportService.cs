@@ -1,11 +1,15 @@
 using ChangeOil.Model.Enums;
 using ChangeOil.Model.Exceptions;
+using ChangeOil.Model.Messages;
+using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Services.Database;
 using ChangeOil.Services.Localization;
 using ChangeOil.Services.Reports;
 using ChangeOil.Services.Resources;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace ChangeOil.Services
 {
@@ -20,11 +24,13 @@ namespace ChangeOil.Services
 
         private readonly ChangeOilDbContext _dbContext;
         private readonly IAuthenticatedUserAccessor _currentUser;
+        private readonly IValidator<ReportSendRequest> _sendValidator;
 
-        public ReportService(ChangeOilDbContext dbContext, IAuthenticatedUserAccessor currentUser)
+        public ReportService(ChangeOilDbContext dbContext, IAuthenticatedUserAccessor currentUser, IValidator<ReportSendRequest> sendValidator)
         {
             _dbContext = dbContext;
             _currentUser = currentUser;
+            _sendValidator = sendValidator;
         }
 
         public async Task<ReportResponse> GetAsync(DateOnly dateFrom, DateOnly dateTo)
@@ -35,7 +41,10 @@ namespace ChangeOil.Services
             }
 
             var workshopId = await _dbContext.GetCurrentWorkshopIdAsync(_currentUser);
-            var workshopName = await _dbContext.Workshops.Where(w => w.Id == workshopId).Select(w => w.Name).FirstOrDefaultAsync() ?? string.Empty;
+            var workshop = await _dbContext.Workshops
+                .Where(w => w.Id == workshopId)
+                .Select(w => new { w.Name, w.AccountantEmail })
+                .FirstAsync();
             var from = dateFrom.ToDateTime(TimeOnly.MinValue);
             var to = dateTo.AddDays(1).ToDateTime(TimeOnly.MinValue);
 
@@ -59,7 +68,8 @@ namespace ChangeOil.Services
 
             return new ReportResponse
             {
-                WorkshopName = workshopName,
+                WorkshopName = workshop.Name,
+                AccountantEmail = workshop.AccountantEmail,
                 DateFrom = dateFrom,
                 DateTo = dateTo,
                 Earnings = payments.Sum(p => p.Amount),
@@ -98,6 +108,38 @@ namespace ChangeOil.Services
         public async Task<byte[]> GeneratePdfAsync(DateOnly dateFrom, DateOnly dateTo)
         {
             return ReportDocument.Generate(await GetAsync(dateFrom, dateTo));
+        }
+
+        public async Task<EmailMessage> PrepareEmailAsync(ReportSendRequest request)
+        {
+            await _sendValidator.ValidateAndThrowAsync(request);
+
+            var report = await GetAsync(request.DateFrom, request.DateTo);
+            var email = request.Email.Trim();
+
+            var workshopId = await _dbContext.GetCurrentWorkshopIdAsync(_currentUser);
+            var workshop = await _dbContext.Workshops.FirstAsync(w => w.Id == workshopId);
+            workshop.AccountantEmail = email;
+            await _dbContext.SaveChangesAsync();
+
+            var from = request.DateFrom.ToString("dd.MM.yyyy.", CultureInfo.InvariantCulture);
+            var to = request.DateTo.ToString("dd.MM.yyyy.", CultureInfo.InvariantCulture);
+
+            return new EmailMessage
+            {
+                To = email,
+                Subject = Messages.ReportEmailSubject(report.WorkshopName, from, to),
+                Body = Messages.ReportEmailBody(report.WorkshopName, from, to),
+                Attachments =
+                {
+                    new EmailAttachment
+                    {
+                        FileName = $"ChangeOil-report-{request.DateFrom:yyyy-MM-dd}-{request.DateTo:yyyy-MM-dd}.pdf",
+                        ContentType = "application/pdf",
+                        Content = ReportDocument.Generate(report)
+                    }
+                }
+            };
         }
     }
 }

@@ -8,5 +8,8 @@ namespace ChangeOil.Model.Messages
         public string To { get; set; } = string.Empty;
         public string Subject { get; set; } = string.Empty;
         public string Body { get; set; } = string.Empty;
+
+        /// <summary>Files sent with the email, e.g. the business report as PDF.</summary>
+        public List<EmailAttachment> Attachments { get; set; } = new();
     }
 }

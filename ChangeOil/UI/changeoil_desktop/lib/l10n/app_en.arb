@@ -977,5 +977,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sendToAccountant": "Send to accountant",
+  "send": "Send",
+  "accountantEmail": "Accountant's email",
+  "sendReportHint": "The PDF report is sent by email in the background; you can keep working.",
+  "reportSent": "The report is being sent to {email}.",
+  "@reportSent": {"placeholders": {"email": {"type": "String"}}},
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month"
 }

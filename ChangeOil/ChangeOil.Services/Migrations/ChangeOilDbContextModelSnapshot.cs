@@ -2043,6 +2043,10 @@ namespace ChangeOil.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AccountantEmail")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Address")
                         .IsRequired()
                         .HasMaxLength(200)
