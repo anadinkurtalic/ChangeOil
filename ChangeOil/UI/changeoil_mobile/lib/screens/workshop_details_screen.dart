@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 import '../widgets/osm_tiles.dart';
 import '../widgets/workshop_rating.dart';
+import 'booking_screen.dart';
 
 /// Everything about one workshop: where it is, how to reach it, working hours, services it offers and its tags.
 class WorkshopDetailsScreen extends StatelessWidget {
@@ -26,7 +27,28 @@ class WorkshopDetailsScreen extends StatelessWidget {
 
     return MasterScreen(
       title: workshop.name ?? '',
-      child: ListView(
+      child: Column(
+        children: [
+          Expanded(child: _details(l10n, point, distance, description)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () =>
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => BookingScreen(workshop: workshop))),
+                icon: const Icon(Icons.event_available),
+                label: Text(l10n.bookAppointment),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _details(AppLocalizations l10n, LatLng point, double? distance, String? description) {
+    return ListView(
         padding: const EdgeInsets.all(16),
         children: [
           ClipRRect(
@@ -88,7 +110,6 @@ class WorkshopDetailsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           _chips(l10n.tags, workshop.tags),
         ],
-      ),
     );
   }
 

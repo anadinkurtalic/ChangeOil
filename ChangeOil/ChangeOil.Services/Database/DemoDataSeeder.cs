@@ -358,7 +358,10 @@ namespace ChangeOil.Services.Database
                     Vehicle = vehicle,
                     ServiceCategoryId = serviceId,
                     StartsAt = startsAt,
-                    Note = outcome.Note,
+                    // "Other" always comes with a description of the work, as the booking rules require.
+                    Note = outcome.Note ?? (serviceId == ServiceCategory.OtherId
+                        ? Profiles[serviceId].Problems[_random.Next(Profiles[serviceId].Problems.Length)]
+                        : null),
                     WalkInCustomerName = walkIn?.Name,
                     WalkInCustomerPhone = walkIn?.Phone,
                     WalkInVehicleDescription = walkIn?.Vehicle,

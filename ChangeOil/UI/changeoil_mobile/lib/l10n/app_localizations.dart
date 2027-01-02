@@ -568,6 +568,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tags'**
   String get tags;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get bookAppointment;
+
+  /// No description provided for @vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicle;
+
+  /// No description provided for @selectVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your vehicle'**
+  String get selectVehicle;
+
+  /// No description provided for @noVehiclesForBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a vehicle first'**
+  String get noVehiclesForBooking;
+
+  /// No description provided for @service.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get service;
+
+  /// No description provided for @selectService.
+  ///
+  /// In en, this message translates to:
+  /// **'What should be done?'**
+  String get selectService;
+
+  /// No description provided for @calendarLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Green days are free, red ones are booked or non-working.'**
+  String get calendarLegend;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. the car is hard to start when cold'**
+  String get noteHint;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get confirmBooking;
+
+  /// No description provided for @workshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get workshop;
+
+  /// No description provided for @dateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get dateAndTime;
+
+  /// No description provided for @bookingPendingInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The workshop confirms the appointment; until then it is pending.'**
+  String get bookingPendingInfo;
+
+  /// No description provided for @appointmentBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment was booked and is waiting for the workshop to confirm it.'**
+  String get appointmentBooked;
+
+  /// No description provided for @chooseAnotherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another time'**
+  String get chooseAnotherTime;
 }
 
 class _AppLocalizationsDelegate

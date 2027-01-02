@@ -267,4 +267,54 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get tags => 'Oznake';
+
+  @override
+  String get bookAppointment => 'Zakaži termin';
+
+  @override
+  String get vehicle => 'Vozilo';
+
+  @override
+  String get selectVehicle => 'Odaberite vozilo';
+
+  @override
+  String get noVehiclesForBooking => 'Prvo dodajte vozilo';
+
+  @override
+  String get service => 'Usluga';
+
+  @override
+  String get selectService => 'Šta treba uraditi?';
+
+  @override
+  String get calendarLegend =>
+      'Zeleni dani su slobodni, crveni su zauzeti ili neradni.';
+
+  @override
+  String get note => 'Napomena';
+
+  @override
+  String get noteHint => 'npr. auto teško pali na hladno';
+
+  @override
+  String get continueLabel => 'Nastavi';
+
+  @override
+  String get confirmBooking => 'Potvrdi termin';
+
+  @override
+  String get workshop => 'Servis';
+
+  @override
+  String get dateAndTime => 'Datum i vrijeme';
+
+  @override
+  String get bookingPendingInfo =>
+      'Servis potvrđuje termin; do tada je na čekanju.';
+
+  @override
+  String get appointmentBooked => 'Termin je zakazan i čeka potvrdu servisa.';
+
+  @override
+  String get chooseAnotherTime => 'Odaberi drugo vrijeme';
 }

@@ -559,4 +559,7 @@ Ovaj email je poslan iz aplikacije ChangeOil.</value>
   <data name="ReportSendFailed" xml:space="preserve">
     <value>Izvještaj trenutno nije moguće poslati. Pokušajte ponovo za nekoliko minuta.</value>
   </data>
+  <data name="NoteRequiredForOther" xml:space="preserve">
+    <value>Opišite šta treba uraditi; napomena je obavezna za uslugu „Ostalo“.</value>
+  </data>
 </root>

@@ -300,7 +300,7 @@ namespace ChangeOil.Services.Database
                 new ServiceCategory { Id = 10, NameEn = "Bodywork", NameBs = "Limarija" },
                 // For work that fits no other service (e.g. hub centring rings, a steering rack repair kit);
                 // the client describes it in the note of the appointment.
-                new ServiceCategory { Id = 11, NameEn = "Other", NameBs = "Ostalo" }
+                new ServiceCategory { Id = ServiceCategory.OtherId, NameEn = "Other", NameBs = "Ostalo" }
             );
         }
 

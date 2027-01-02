@@ -249,6 +249,9 @@ namespace ChangeOil.Services.Resources
         /// <summary>Note</summary>
         public static string FieldNote => Get(nameof(FieldNote));
 
+        /// <summary>The note is required for the service "Other".</summary>
+        public static string NoteRequiredForOther => Get(nameof(NoteRequiredForOther));
+
         /// <summary>Client name</summary>
         public static string FieldCustomerName => Get(nameof(FieldCustomerName));
 

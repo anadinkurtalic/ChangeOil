@@ -559,4 +559,7 @@ This email was sent from the ChangeOil application.</value>
   <data name="ReportSendFailed" xml:space="preserve">
     <value>The report could not be sent right now. Try again in a few minutes.</value>
   </data>
+  <data name="NoteRequiredForOther" xml:space="preserve">
+    <value>Describe what should be done; the note is required for the service &quot;Other&quot;.</value>
+  </data>
 </root>

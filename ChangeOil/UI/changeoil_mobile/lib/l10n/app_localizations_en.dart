@@ -273,4 +273,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tags => 'Tags';
+
+  @override
+  String get bookAppointment => 'Book an appointment';
+
+  @override
+  String get vehicle => 'Vehicle';
+
+  @override
+  String get selectVehicle => 'Select your vehicle';
+
+  @override
+  String get noVehiclesForBooking => 'Add a vehicle first';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get selectService => 'What should be done?';
+
+  @override
+  String get calendarLegend =>
+      'Green days are free, red ones are booked or non-working.';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get noteHint => 'e.g. the car is hard to start when cold';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get confirmBooking => 'Confirm booking';
+
+  @override
+  String get workshop => 'Workshop';
+
+  @override
+  String get dateAndTime => 'Date and time';
+
+  @override
+  String get bookingPendingInfo =>
+      'The workshop confirms the appointment; until then it is pending.';
+
+  @override
+  String get appointmentBooked =>
+      'The appointment was booked and is waiting for the workshop to confirm it.';
+
+  @override
+  String get chooseAnotherTime => 'Choose another time';
 }
