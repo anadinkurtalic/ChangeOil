@@ -8,6 +8,7 @@ import 'providers/locale_provider.dart';
 import 'providers/user_provider.dart';
 import 'providers/vehicle_brand_provider.dart';
 import 'providers/vehicle_provider.dart';
+import 'providers/workshop_provider.dart';
 import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -24,6 +25,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => VehicleProvider()),
         ChangeNotifierProvider(create: (_) => VehicleBrandProvider()),
         ChangeNotifierProvider(create: (_) => FuelTypeProvider()),
+        ChangeNotifierProvider(create: (_) => WorkshopProvider()),
       ],
       child: const ChangeOilApp(),
     ),

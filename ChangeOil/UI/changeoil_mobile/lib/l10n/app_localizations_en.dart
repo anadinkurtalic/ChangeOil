@@ -231,4 +231,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicleDeleted => 'The vehicle was deleted.';
+
+  @override
+  String get workshops => 'Workshops';
+
+  @override
+  String get nearbyWorkshops => 'Workshops near you';
+
+  @override
+  String get searchWorkshops => 'Search workshops...';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationUnavailable =>
+      'Your location is not available, so distances are not shown.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get noWorkshopsFound => 'No workshops found.';
+
+  @override
+  String get noReviewsYet => 'No reviews yet';
+
+  @override
+  String get pinBelow => 'below 3.5';
+
+  @override
+  String get pinNoReviews => 'no reviews';
+
+  @override
+  String workingHoursValue(String hours) {
+    return 'Open $hours';
+  }
+
+  @override
+  String get services => 'Services';
+
+  @override
+  String get tags => 'Tags';
 }

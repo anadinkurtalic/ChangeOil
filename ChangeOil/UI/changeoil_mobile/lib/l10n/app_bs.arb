@@ -65,5 +65,18 @@
   "deleteVehicle": "Obriši vozilo",
   "deleteVehicleConfirm": "Obrisati {name} ({plate})?",
   "delete": "Obriši",
-  "vehicleDeleted": "Vozilo je obrisano."
+  "vehicleDeleted": "Vozilo je obrisano.",
+  "workshops": "Servisi",
+  "nearbyWorkshops": "Servisi u blizini",
+  "searchWorkshops": "Pretraži servise...",
+  "myLocation": "Moja lokacija",
+  "locationUnavailable": "Vaša lokacija nije dostupna, pa se udaljenost ne prikazuje.",
+  "tryAgain": "Pokušaj ponovo",
+  "noWorkshopsFound": "Nema pronađenih servisa.",
+  "noReviewsYet": "Još nema recenzija",
+  "pinBelow": "ispod 3,5",
+  "pinNoReviews": "bez recenzija",
+  "workingHoursValue": "Radno vrijeme {hours}",
+  "services": "Usluge",
+  "tags": "Oznake"
 }

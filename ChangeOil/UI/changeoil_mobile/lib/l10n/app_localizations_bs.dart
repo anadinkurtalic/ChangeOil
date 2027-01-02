@@ -225,4 +225,46 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get vehicleDeleted => 'Vozilo je obrisano.';
+
+  @override
+  String get workshops => 'Servisi';
+
+  @override
+  String get nearbyWorkshops => 'Servisi u blizini';
+
+  @override
+  String get searchWorkshops => 'Pretraži servise...';
+
+  @override
+  String get myLocation => 'Moja lokacija';
+
+  @override
+  String get locationUnavailable =>
+      'Vaša lokacija nije dostupna, pa se udaljenost ne prikazuje.';
+
+  @override
+  String get tryAgain => 'Pokušaj ponovo';
+
+  @override
+  String get noWorkshopsFound => 'Nema pronađenih servisa.';
+
+  @override
+  String get noReviewsYet => 'Još nema recenzija';
+
+  @override
+  String get pinBelow => 'ispod 3,5';
+
+  @override
+  String get pinNoReviews => 'bez recenzija';
+
+  @override
+  String workingHoursValue(String hours) {
+    return 'Radno vrijeme $hours';
+  }
+
+  @override
+  String get services => 'Usluge';
+
+  @override
+  String get tags => 'Oznake';
 }

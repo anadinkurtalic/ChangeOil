@@ -93,5 +93,19 @@
   "deleteVehicleConfirm": "Delete {name} ({plate})?",
   "@deleteVehicleConfirm": {"placeholders": {"name": {"type": "String"}, "plate": {"type": "String"}}},
   "delete": "Delete",
-  "vehicleDeleted": "The vehicle was deleted."
+  "vehicleDeleted": "The vehicle was deleted.",
+  "workshops": "Workshops",
+  "nearbyWorkshops": "Workshops near you",
+  "searchWorkshops": "Search workshops...",
+  "myLocation": "My location",
+  "locationUnavailable": "Your location is not available, so distances are not shown.",
+  "tryAgain": "Try again",
+  "noWorkshopsFound": "No workshops found.",
+  "noReviewsYet": "No reviews yet",
+  "pinBelow": "below 3.5",
+  "pinNoReviews": "no reviews",
+  "workingHoursValue": "Open {hours}",
+  "@workingHoursValue": {"placeholders": {"hours": {"type": "String"}}},
+  "services": "Services",
+  "tags": "Tags"
 }

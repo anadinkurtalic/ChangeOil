@@ -490,6 +490,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The vehicle was deleted.'**
   String get vehicleDeleted;
+
+  /// No description provided for @workshops.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshops'**
+  String get workshops;
+
+  /// No description provided for @nearbyWorkshops.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshops near you'**
+  String get nearbyWorkshops;
+
+  /// No description provided for @searchWorkshops.
+  ///
+  /// In en, this message translates to:
+  /// **'Search workshops...'**
+  String get searchWorkshops;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is not available, so distances are not shown.'**
+  String get locationUnavailable;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @noWorkshopsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No workshops found.'**
+  String get noWorkshopsFound;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviewsYet;
+
+  /// No description provided for @pinBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'below 3.5'**
+  String get pinBelow;
+
+  /// No description provided for @pinNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'no reviews'**
+  String get pinNoReviews;
+
+  /// No description provided for @workingHoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {hours}'**
+  String workingHoursValue(String hours);
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
 }
 
 class _AppLocalizationsDelegate

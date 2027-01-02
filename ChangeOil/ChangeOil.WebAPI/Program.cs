@@ -6,6 +6,7 @@ using ChangeOil.Services;
 using ChangeOil.Services.Database;
 using ChangeOil.Model.Enums;
 using ChangeOil.Services.Localization;
+using ChangeOil.Services.Geo;
 using ChangeOil.Services.Payments;
 using ChangeOil.Services.Validators;
 using ChangeOil.WebAPI.Filters;
@@ -138,6 +139,7 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddSingleton(PayPalSettings.FromConfiguration(configuration));
 builder.Services.AddHttpClient<IPayPalClient, PayPalClient>();
+builder.Services.AddHttpClient<IRoadDistanceClient, OsrmRoadDistanceClient>();
 
 // Validators
 builder.Services.AddScoped<IValidator<UserInsertRequest>, UserInsertValidator>();

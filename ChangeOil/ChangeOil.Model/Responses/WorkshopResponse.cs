@@ -21,5 +21,8 @@ namespace ChangeOil.Model.Responses
         /// <summary>Average number of stars, rounded to one decimal (0 when there are no reviews).</summary>
         public double AverageRating { get; set; }
         public int ReviewCount { get; set; }
+
+        /// <summary>Distance from the client's position in km, when the search gives one.</summary>
+        public double? DistanceKm { get; set; }
     }
 }

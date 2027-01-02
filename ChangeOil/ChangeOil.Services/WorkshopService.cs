@@ -5,6 +5,7 @@ using ChangeOil.Model.Requests;
 using ChangeOil.Model.Responses;
 using ChangeOil.Model.SearchObjects;
 using ChangeOil.Services.Database;
+using ChangeOil.Services.Geo;
 using ChangeOil.Services.Resources;
 using FluentValidation;
 using FluentValidation.Results;
@@ -23,6 +24,7 @@ namespace ChangeOil.Services
     {
         private readonly ICryptoService _cryptoService;
         private readonly IAuthenticatedUserAccessor _currentUser;
+        private readonly IRoadDistanceClient _roadDistance;
 
         public WorkshopService(
             ChangeOilDbContext dbContext,
@@ -30,11 +32,13 @@ namespace ChangeOil.Services
             IValidator<WorkshopInsertRequest> insertValidator,
             IValidator<WorkshopUpdateRequest> updateValidator,
             ICryptoService cryptoService,
-            IAuthenticatedUserAccessor currentUser)
+            IAuthenticatedUserAccessor currentUser,
+            IRoadDistanceClient roadDistance)
             : base(dbContext, mapper, insertValidator, updateValidator)
         {
             _cryptoService = cryptoService;
             _currentUser = currentUser;
+            _roadDistance = roadDistance;
         }
 
         protected override Task<IQueryable<Workshop>> IncludeRelatedEntitiesAsync(WorkshopSearch? search, IQueryable<Workshop> query)
@@ -51,8 +55,51 @@ namespace ChangeOil.Services
                 .Include(w => w.Reviews));
         }
 
+        public override async Task<PageResult<WorkshopResponse>> GetAllAsync(WorkshopSearch? search = null)
+        {
+            var result = await base.GetAllAsync(search);
+
+            if (!TryGetPosition(search, out var latitude, out var longitude) || result.Items.Count == 0)
+            {
+                return result;
+            }
+
+            // Distance by road; a straight line only when the routing service is not available or finds no road.
+            var road = await _roadDistance.GetKilometresAsync(
+                new GeoPoint(latitude, longitude),
+                result.Items.Select(w => new GeoPoint(w.Latitude, w.Longitude)).ToList());
+
+            for (var i = 0; i < result.Items.Count; i++)
+            {
+                var workshop = result.Items[i];
+                var km = road?[i] ?? GeoDistance.Kilometres(latitude, longitude, workshop.Latitude, workshop.Longitude);
+                workshop.DistanceKm = Math.Round(km, 1);
+            }
+
+            // The page was ordered by straight line; the road can change who is nearest.
+            result.Items = result.Items.OrderBy(w => w.DistanceKm).ToList();
+            return result;
+        }
+
+        /// <summary>A position is used only when both coordinates are given and valid.</summary>
+        private static bool TryGetPosition(WorkshopSearch? search, out double latitude, out double longitude)
+        {
+            latitude = search?.Latitude ?? 0;
+            longitude = search?.Longitude ?? 0;
+            return search?.Latitude.HasValue == true && search.Longitude.HasValue
+                && latitude is >= -90 and <= 90 && longitude is >= -180 and <= 180;
+        }
+
         protected override IEnumerable<Workshop> ApplyFilters(IEnumerable<Workshop> query, WorkshopSearch? search)
         {
+            if (!string.IsNullOrWhiteSpace(search?.Text))
+            {
+                var text = search.Text.Trim();
+                query = query.Where(w => w.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+                                      || w.City.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+                                      || w.Address.Contains(text, StringComparison.OrdinalIgnoreCase));
+            }
+
             if (!string.IsNullOrWhiteSpace(search?.Name))
             {
                 query = query.Where(w => w.Name.Contains(search.Name.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -76,6 +123,11 @@ namespace ChangeOil.Services
             if (search?.IsActive.HasValue == true)
             {
                 query = query.Where(w => w.IsActive == search.IsActive.Value);
+            }
+
+            if (TryGetPosition(search, out var latitude, out var longitude))
+            {
+                return query.OrderBy(w => GeoDistance.Kilometres(latitude, longitude, w.Latitude, w.Longitude));
             }
 
             return query.OrderBy(w => w.Name);

@@ -5,6 +5,17 @@ namespace ChangeOil.Model.SearchObjects
         /// <summary>Search by name (partial match, case-insensitive).</summary>
         public string? Name { get; set; }
 
+        /// <summary>Search by name, city or address (partial match, case-insensitive); used by the mobile app.</summary>
+        public string? Text { get; set; }
+
+        /// <summary>
+        /// The client's position (mobile app). When both are given, every workshop gets its distance
+        /// and the nearest come first.
+        /// </summary>
+        public double? Latitude { get; set; }
+
+        public double? Longitude { get; set; }
+
         /// <summary>Only workshops in the given city.</summary>
         public int? CityId { get; set; }
 

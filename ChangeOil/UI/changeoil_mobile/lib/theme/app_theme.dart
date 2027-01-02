@@ -14,6 +14,12 @@ class AppColors {
   static const Color textPrimary = Color(0xFF1A2233);
   static const Color textSecondary = Color(0xFF6B7385);
   static const Color success = Color(0xFF1E8E3E);
+  static const Color star = Color(0xFFF5B301);
+  static const Color starText = Color(0xFFB7791F);
+
+  /// Pins of workshops rated below 3.5 and of workshops without reviews.
+  static const Color pinLow = Color(0xFFE0562B);
+  static const Color pinNew = Color(0xFF8A94A6);
 }
 
 /// Application theme: white cards with thin borders on a light grey background, rounded inputs and buttons.
