@@ -340,6 +340,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid phone number, e.g. +387 61 123 456 or 061/123-456.'**
   String get validationPhone;
+
+  /// No description provided for @vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get vehicles;
+
+  /// No description provided for @myVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'My vehicles'**
+  String get myVehicles;
+
+  /// No description provided for @addVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get addVehicle;
+
+  /// No description provided for @editVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vehicle'**
+  String get editVehicle;
+
+  /// No description provided for @noVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no vehicles yet. Add your first one to book an appointment.'**
+  String get noVehicles;
+
+  /// No description provided for @vehicleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get vehicleBrand;
+
+  /// No description provided for @selectVehicleBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the brand.'**
+  String get selectVehicleBrand;
+
+  /// No description provided for @vehicleModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get vehicleModel;
+
+  /// No description provided for @vehicleModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Golf 7'**
+  String get vehicleModelHint;
+
+  /// No description provided for @licensePlate.
+  ///
+  /// In en, this message translates to:
+  /// **'License plate'**
+  String get licensePlate;
+
+  /// No description provided for @validationLicensePlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid license plate (letters, digits, spaces and dashes, e.g. A12-B-345).'**
+  String get validationLicensePlate;
+
+  /// No description provided for @fuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get fuelType;
+
+  /// No description provided for @selectFuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the fuel.'**
+  String get selectFuelType;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get year;
+
+  /// No description provided for @validationYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from {min} to {max}.'**
+  String validationYear(int min, int max);
+
+  /// No description provided for @validationMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} can have at most {max} characters.'**
+  String validationMaxLength(String field, int max);
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture can be at most {megabytes} MB.'**
+  String imageTooLarge(int megabytes);
+
+  /// No description provided for @vehicleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle was saved.'**
+  String get vehicleSaved;
+
+  /// No description provided for @deleteVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete vehicle'**
+  String get deleteVehicle;
+
+  /// No description provided for @deleteVehicleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name} ({plate})?'**
+  String deleteVehicleConfirm(String name, String plate);
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @vehicleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle was deleted.'**
+  String get vehicleDeleted;
 }
 
 class _AppLocalizationsDelegate

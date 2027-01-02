@@ -146,4 +146,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get validationPhone =>
       'Enter a valid phone number, e.g. +387 61 123 456 or 061/123-456.';
+
+  @override
+  String get vehicles => 'Vehicles';
+
+  @override
+  String get myVehicles => 'My vehicles';
+
+  @override
+  String get addVehicle => 'Add vehicle';
+
+  @override
+  String get editVehicle => 'Edit vehicle';
+
+  @override
+  String get noVehicles =>
+      'You have no vehicles yet. Add your first one to book an appointment.';
+
+  @override
+  String get vehicleBrand => 'Brand';
+
+  @override
+  String get selectVehicleBrand => 'Select the brand.';
+
+  @override
+  String get vehicleModel => 'Model';
+
+  @override
+  String get vehicleModelHint => 'e.g. Golf 7';
+
+  @override
+  String get licensePlate => 'License plate';
+
+  @override
+  String get validationLicensePlate =>
+      'Enter a valid license plate (letters, digits, spaces and dashes, e.g. A12-B-345).';
+
+  @override
+  String get fuelType => 'Fuel';
+
+  @override
+  String get selectFuelType => 'Select the fuel.';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String validationYear(int min, int max) {
+    return 'Enter a year from $min to $max.';
+  }
+
+  @override
+  String validationMaxLength(String field, int max) {
+    return '$field can have at most $max characters.';
+  }
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String imageTooLarge(int megabytes) {
+    return 'The picture can be at most $megabytes MB.';
+  }
+
+  @override
+  String get vehicleSaved => 'The vehicle was saved.';
+
+  @override
+  String get deleteVehicle => 'Delete vehicle';
+
+  @override
+  String deleteVehicleConfirm(String name, String plate) {
+    return 'Delete $name ($plate)?';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get vehicleDeleted => 'The vehicle was deleted.';
 }

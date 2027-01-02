@@ -140,4 +140,89 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get validationPhone =>
       'Unesite ispravan broj telefona, npr. +387 61 123 456 ili 061/123-456.';
+
+  @override
+  String get vehicles => 'Vozila';
+
+  @override
+  String get myVehicles => 'Moja vozila';
+
+  @override
+  String get addVehicle => 'Dodaj vozilo';
+
+  @override
+  String get editVehicle => 'Uredi vozilo';
+
+  @override
+  String get noVehicles =>
+      'Još nemate vozila. Dodajte prvo vozilo da biste mogli zakazati termin.';
+
+  @override
+  String get vehicleBrand => 'Marka';
+
+  @override
+  String get selectVehicleBrand => 'Odaberite marku.';
+
+  @override
+  String get vehicleModel => 'Model';
+
+  @override
+  String get vehicleModelHint => 'npr. Golf 7';
+
+  @override
+  String get licensePlate => 'Registarske tablice';
+
+  @override
+  String get validationLicensePlate =>
+      'Unesite ispravne tablice (slova, brojevi, razmaci i crtice, npr. A12-B-345).';
+
+  @override
+  String get fuelType => 'Gorivo';
+
+  @override
+  String get selectFuelType => 'Odaberite gorivo.';
+
+  @override
+  String get year => 'Godište';
+
+  @override
+  String validationYear(int min, int max) {
+    return 'Unesite godinu od $min do $max.';
+  }
+
+  @override
+  String validationMaxLength(String field, int max) {
+    return '$field može imati najviše $max znakova.';
+  }
+
+  @override
+  String get addPhoto => 'Dodaj sliku';
+
+  @override
+  String get changePhoto => 'Promijeni sliku';
+
+  @override
+  String get removePhoto => 'Ukloni sliku';
+
+  @override
+  String imageTooLarge(int megabytes) {
+    return 'Slika može imati najviše $megabytes MB.';
+  }
+
+  @override
+  String get vehicleSaved => 'Vozilo je spremljeno.';
+
+  @override
+  String get deleteVehicle => 'Obriši vozilo';
+
+  @override
+  String deleteVehicleConfirm(String name, String plate) {
+    return 'Obrisati $name ($plate)?';
+  }
+
+  @override
+  String get delete => 'Obriši';
+
+  @override
+  String get vehicleDeleted => 'Vozilo je obrisano.';
 }

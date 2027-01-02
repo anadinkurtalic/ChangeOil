@@ -3,8 +3,11 @@ import 'package:provider/provider.dart';
 
 import 'l10n/app_localizations.dart';
 import 'providers/auth_provider.dart';
+import 'providers/fuel_type_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/user_provider.dart';
+import 'providers/vehicle_brand_provider.dart';
+import 'providers/vehicle_provider.dart';
 import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -18,6 +21,9 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => VehicleProvider()),
+        ChangeNotifierProvider(create: (_) => VehicleBrandProvider()),
+        ChangeNotifierProvider(create: (_) => FuelTypeProvider()),
       ],
       child: const ChangeOilApp(),
     ),

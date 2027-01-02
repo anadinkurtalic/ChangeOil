@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/home_screen.dart';
 import '../screens/profile_screen.dart';
+import '../screens/vehicles_screen.dart';
 
 /// Main screen after login with bottom navigation. New screens (services, vehicles, appointments...)
 /// are added as new items in `_screens` and `BottomNavigationBar`.
@@ -16,7 +17,7 @@ class ContainerScreen extends StatefulWidget {
 class _ContainerScreenState extends State<ContainerScreen> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _screens = [HomeScreen(), ProfileScreen()];
+  static const List<Widget> _screens = [HomeScreen(), VehiclesScreen(), ProfileScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,7 @@ class _ContainerScreenState extends State<ContainerScreen> {
         onTap: (index) => setState(() => _selectedIndex = index),
         items: [
           BottomNavigationBarItem(icon: const Icon(Icons.home_outlined), label: l10n.home),
+          BottomNavigationBarItem(icon: const Icon(Icons.directions_car_outlined), label: l10n.vehicles),
           BottomNavigationBarItem(icon: const Icon(Icons.person_outline), label: l10n.profile),
         ],
       ),

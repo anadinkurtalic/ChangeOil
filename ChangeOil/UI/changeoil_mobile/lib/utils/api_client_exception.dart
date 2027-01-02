@@ -2,9 +2,13 @@ import 'dart:convert';
 
 /// An error that can be shown to the user (e.g. the message from the API for HTTP 400).
 class ApiClientException implements Exception {
-  ApiClientException(this.message);
+  ApiClientException(this.message, {this.fieldErrors = const {}});
 
   final String message;
+
+  /// Validation messages per form field returned by the API, e.g. `{'licensePlate': 'Enter a valid license plate.'}`.
+  /// Keys use the same lowerCamelCase names as the JSON request fields.
+  final Map<String, String> fieldErrors;
 
   @override
   String toString() => message;
@@ -56,6 +60,31 @@ class ApiErrorParser {
       return null;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Returns the first validation message of every request field, without `clientError` and `serverError`.
+  static Map<String, String> fieldErrorsFromBody(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is! Map || decoded['errors'] is! Map) {
+        return {};
+      }
+
+      final result = <String, String>{};
+      final errors = Map<String, dynamic>.from(decoded['errors']);
+      for (final entry in errors.entries) {
+        if (entry.key == 'clientError' || entry.key == 'serverError' || entry.key.isEmpty) {
+          continue;
+        }
+        final messages = _messagesFromValue(entry.value);
+        if (messages.isNotEmpty) {
+          result[entry.key[0].toLowerCase() + entry.key.substring(1)] = messages.first;
+        }
+      }
+      return result;
+    } catch (_) {
+      return {};
     }
   }
 

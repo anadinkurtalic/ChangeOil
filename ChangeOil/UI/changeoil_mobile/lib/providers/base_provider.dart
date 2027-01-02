@@ -105,6 +105,7 @@ abstract class BaseProvider<T> with ChangeNotifier {
 
     throw ApiClientException(
       parsed ?? currentL10n.requestFailed,
+      fieldErrors: ApiErrorParser.fieldErrorsFromBody(response.body),
     );
   }
 
